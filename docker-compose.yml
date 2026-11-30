@@ -23,7 +23,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     restart: unless-stopped
-    # 启动时入库与导出在后台跑(backend/Dockerfile 的 CMD),由 init 进程回收,不留僵尸进程
+    # 启动时入库与导出在后台跑(backend/Dockerfile 的 CMD 让它成为孤儿),由 init 进程回收,不留僵尸进程
     init: true
     depends_on:
       db:

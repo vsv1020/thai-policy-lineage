@@ -44,7 +44,8 @@ def test_concurrent_refreshes_do_not_overlap(tmp_path):
 def test_container_serves_before_refreshing():
     """Dockerfile 先拉起 uvicorn、刷新放后台;sync.sh 的数据分支走同一个带锁入口;compose 开 init 回收子进程。"""
     cmd = [x for x in (ROOT / "backend" / "Dockerfile").read_text().splitlines() if x.startswith("CMD")][0]
-    assert "python -m app.refresh &" in cmd and "exec uvicorn" in cmd
+    assert "(python -m app.refresh &);" in cmd and "exec uvicorn" in cmd, \
+        "刷新要先成为孤儿(子 shell 里放后台)才会被 init 回收;直接 & 后 exec 会挂在 uvicorn 下成僵尸"
     assert "app.ingest &&" not in cmd, "不能再等入库导出做完才启动网站"
     assert "exec -T app python -m app.refresh" in (ROOT / "deploy" / "sync.sh").read_text()
     import re
