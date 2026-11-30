@@ -36,5 +36,6 @@ else
   echo "只有数据变动,重新入库并导出"
   # index.html / privacy.html 打在镜像里、没挂载:先拷进容器,导出会重写其中的 SEO 受管区块
   $DC cp index.html app:/srv/index.html && $DC cp privacy.html app:/srv/privacy.html && $DC cp about.html app:/srv/about.html
-  $DC exec -T app sh -c "python -m app.ingest && python -m app.export"
+  # app.refresh = 入库 + 导出,带锁:刚重建完、容器启动时的后台刷新还没跑完的话,等它做完再做
+  $DC exec -T app python -m app.refresh
 fi
