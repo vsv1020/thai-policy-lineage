@@ -32,4 +32,6 @@ EXPOSE 8000
 # 启动时先对外服务,入库(建表 + 载入事实层,幂等)与重新导出派生产物放到后台(app/refresh.py,带锁)。
 # 原先等两步做完才启动 uvicorn,每次重建镜像整站 502 三到五分钟;页面文件挂载在宿主机、
 # 数据库是持久卷,上一份先顶着,刷新完原地替换。刷新失败只记日志,网站继续用上一份
-CMD ["sh", "-c", "python -m app.refresh & exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+# 刷新多套一层子 shell:子 shell 立刻退出,刷新进程成了孤儿归 docker-init(compose 的 init: true)接管,
+# 跑完会被回收。直接 `… & exec uvicorn` 的话它的父进程是 uvicorn,不回收,每次启动留下一个僵尸进程
+CMD ["sh", "-c", "(python -m app.refresh &); exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
