@@ -1,12 +1,12 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-11-30T07:08:14+07:00",
+ "updated_at": "2026-12-01T07:07:47+07:00",
  "stats": {
-  "total": 2649,
+  "total": 2654,
   "research": 0,
   "demo": 0,
-  "with_points": 2526,
+  "with_points": 2531,
   "date_from": "2023-06-02",
   "date_to": "2026-11-24",
   "gazette_to": "2026-04-22",
@@ -15,22 +15,22 @@
    {
     "id": "biz",
     "zh": "公司投资",
-    "n": 813
+    "n": 814
    },
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 542
+    "n": 543
    },
    {
     "id": "customs",
     "zh": "海关贸易",
-    "n": 276
+    "n": 278
    },
    {
     "id": "finance",
     "zh": "金融外汇",
-    "n": 270
+    "n": 271
    },
    {
     "id": "health",
@@ -68,22 +68,22 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.13,
-   "n": 122,
+   "score": 0.1,
+   "n": 118,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
-   "score": 0.18,
-   "n": 56,
-   "direction": "loose"
+   "score": 0.13,
+   "n": 53,
+   "direction": "neutral"
   },
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.44,
-   "n": 47,
+   "score": 0.45,
+   "n": 46,
    "direction": "loose"
   },
   {
@@ -96,8 +96,15 @@
   {
    "domain": "customs",
    "label": "海关贸易",
-   "score": -0.29,
-   "n": 23,
+   "score": -0.25,
+   "n": 25,
+   "direction": "tight"
+  },
+  {
+   "domain": "health",
+   "label": "医疗",
+   "score": -0.18,
+   "n": 18,
    "direction": "tight"
   },
   {
@@ -108,17 +115,10 @@
    "direction": "loose"
   },
   {
-   "domain": "health",
-   "label": "医疗",
-   "score": -0.06,
-   "n": 17,
-   "direction": "neutral"
-  },
-  {
    "domain": "digital",
    "label": "数字与数据",
-   "score": 0.31,
-   "n": 13,
+   "score": 0.32,
+   "n": 12,
    "direction": "loose"
   },
   {
@@ -222,6 +222,68 @@
      "party_id": "foreign_investor",
      "stance": "neutral",
      "label": "外资投资者"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261124-0E351DDE5B",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "customs",
+   "domain_label": "海关贸易",
+   "direction": "neutral",
+   "title_zh": "商务部公告草案:关于依据泰国与欧洲自由贸易联盟自由贸易协定、将泰国在世贸组织农业协定下承担义务的商品输入泰王国(佛历....年)",
+   "title_th": "ร่างประกาศกระทรวงพาณิชย์ เรื่อง การนำสินค้าที่ประเทศไทยมีพันธกรณีตามความตกลงการเกษตรภายใต้องค์การการค้าโลกเข้ามาในราชอาณาจักรตามความตกลงการค้าเสรีระหว่างราชอาณาจักรไทยกับสมาคมการค้าเสรีแห่งยุโรป พ.ศ. ....",
+   "summary_zh": "内阁会议于2026年11月25日审议了商务部提交的公告草案,原则上批准该草案,并交由法律草案与次级法规审查委员会紧急审议后继续推进。草案涉及将泰国在世贸组织农业协定下承担义务的商品,依据泰国与欧洲自由贸易联盟的自由贸易协定输入泰王国。内阁同时要求商务部、农业与合作社部、奶牛及奶制品委员会和相关机构,就财政部与工业部提出的意见,在各自职责范围内研究落实。",
+   "key_points": [
+    "内阁原则上批准商务部关于自贸协定项下农产品进口的公告草案",
+    "草案涉及泰国在世贸组织农业协定下承担义务的商品",
+    "草案交由法律草案与次级法规审查委员会紧急审议",
+    "商务部、农业与合作社部、奶牛及奶制品委员会须研究财政部与工业部意见"
+   ],
+   "org": "内阁 · 商务部 (MOC) · 农业与合作社部 (MOAC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "商务部 (MOC) · 农业与合作社部 (MOAC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416864",
+   "doc_no_label": "文号",
+   "legal_form": "公告 · ประกาศ 层级",
+   "stability": 2,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416864_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "importer",
+     "party_id": "importer",
+     "stance": "neutral",
+     "label": "进口商与经销商"
     }
    ],
    "featured": true
@@ -523,6 +585,62 @@
    "featured": true
   },
   {
+   "uid": "TH-CABX-20261124-2570",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "loose",
+   "title_zh": "关于批准曼谷大众运输机构2027财年（佛历2570年）补充流动性贷款（收入不足以覆盖支出情形）的申请",
+   "title_th": "ขออนุมัติกู้เงินเพื่อเสริมสภาพคล่องทางการเงิน (กรณีรายได้ไม่พอสำหรับรายจ่าย) ประจำปีงบประมาณ พ.ศ. 2570 ขององค์การขนส่งมวลชนกรุงเทพ",
+   "summary_zh": "内阁会议于2026年11月24日审议，批准交通部提出的曼谷大众运输机构2027财年补充流动性贷款申请，以解决收入不足以覆盖支出的问题。会议要求交通部、曼谷大众运输机构及相关单位一并考虑财政部、预算局和国家经济与社会发展委员会的意见。会议还要求曼谷大众运输机构在清洁能源（EV）公交车租赁项目中，评估采用高耐久、抗冲击、不起火不爆炸的高效电池，以最大程度保障乘客安全。",
+   "key_points": [
+    "批准曼谷大众运输机构2027财年补充流动性贷款申请",
+    "要求交通部、曼谷大众运输机构等采纳财政部、预算局、国家经济与社会发展委员会意见",
+    "EV公交车租赁项目须评估采用高效、抗冲击、不起火爆炸的电池",
+    "贷款用于弥补收入不足以覆盖支出的流动性缺口"
+   ],
+   "org": "内阁 · 交通部 (MOT) · 财政部 (MOF)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT) · 财政部 (MOF)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416854",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416854_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    }
+   ],
+   "featured": true
+  },
+  {
    "uid": "TH-CABX-20261124-38C63FFC88",
    "issue_id": null,
    "date": "2026-11-24",
@@ -706,7 +824,7 @@
      "label": "外籍长居个人"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-50-2561-30-2569",
@@ -766,7 +884,7 @@
      "label": "外资投资者"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-5046E1E05D",
@@ -820,6 +938,75 @@
      "party_id": "foreign_company",
      "stance": "neutral",
      "label": "外资企业"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261124-53418799E6",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "tight",
+   "title_zh": "关于预防和解决水源中有毒物质污染问题",
+   "title_th": "การป้องกันและแก้ไขปัญหาการปนเปื้อนของสารพิษในแหล่งน้ำ",
+   "summary_zh": "内阁会议就北部和东北部7个府（清迈、清莱、夜丰颂、黎府、廊开、汶干、那空拍侬）水源受砷、重金属污染问题作出决议，污染涉及湄公河等主要河流，起因与缅甸采矿活动有关。决议要求国防部严格管控边境化学品进出口，由主管北部灾害防治的副总理负责统筹处置并加快推进受影响地区水质监测站安装，同时与缅甸、中国开展合作。",
+   "key_points": [
+    "污染涉及清迈、清莱、夜丰颂、黎府、廊开、汶干、那空拍侬7府水源",
+    "国防部须严格管控边境化学品进出口及走私",
+    "由主管北部灾害防治的副总理统筹处置污染问题",
+    "加快完成受影响地区水质监测站安装",
+    "通过泰缅中联合工作组推动跨境合作"
+   ],
+   "org": "内阁 · 国防部 (MOD) · 自然资源与环境部 (MNRE) · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "国防部 (MOD) · 自然资源与环境部 (MNRE) · 内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416860",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416860_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    },
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "constrain",
+     "label": "外资企业"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
     }
    ],
    "featured": false
@@ -992,6 +1179,69 @@
    "featured": false
   },
   {
+   "uid": "TH-CABX-20261124-C2AD876DCB",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "tight",
+   "title_zh": "解决电子垃圾问题",
+   "title_th": "การแก้ไขปัญหาขยะอิเล็กทรอนิกส์",
+   "summary_zh": "内阁会议审议总理提出的电子垃圾问题报告,指出多家电子垃圾相关工厂未遵守工厂法等法规,并引发周边居民关于环境、健康和生活的投诉。内阁决议要求工业部联合自然资源与环境部、内政部、农业与合作社部等按职权严格执法,查处违法工厂和人员,并制定明确措施减轻对居民的影响,各相关部门须持续跟踪并向内阁定期报告进展。",
+   "key_points": [
+    "多家电子垃圾相关工厂被查未遵守工厂法等法规",
+    "要求工业部联合自然资源与环境部、内政部、农业与合作社部严格执法",
+    "对违法工厂和人员立即依法查处",
+    "须制定明确措施减轻对周边居民环境与健康的影响",
+    "各相关部门持续跟踪并向内阁定期报告进展"
+   ],
+   "org": "内阁 · 工业部 (MOI-IND) · 自然资源与环境部 (MNRE) · 内政部 (MOI) · 农业与合作社部 (MOAC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "工业部 (MOI-IND) · 自然资源与环境部 (MNRE) · 内政部 (MOI) · 农业与合作社部 (MOAC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416862",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416862_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    },
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "constrain",
+     "label": "外资企业"
+    }
+   ],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261124-D318D813EF",
    "issue_id": null,
    "date": "2026-11-24",
@@ -1042,6 +1292,68 @@
      "party_id": "foreign_company",
      "stance": "neutral",
      "label": "外资企业"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261124-FCA666C2AC",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "customs",
+   "domain_label": "海关贸易",
+   "direction": "loose",
+   "title_zh": "商务部公告草案:根据泰国与不丹自由贸易协定进口商品入境(佛历....年)",
+   "title_th": "ร่างประกาศกระทรวงพาณิชย์ เรื่อง การนำสินค้าเข้ามาในราชอาณาจักรตามความตกลงการค้าเสรีระหว่างราชอาณาจักรไทยและราชอาณาจักรภูฏาน พ.ศ. ....",
+   "summary_zh": "内阁原则上批准商务部提出的公告草案,规定依据泰国与不丹自由贸易协定将商品进口入境泰国的相关事项。内阁同时要求将该草案送交法律法规审查委员会紧急审议,并要求商务部及相关机构研究国家经济与社会发展委员会办公室的意见。具体税率、商品清单及生效日期尚未在正文中明确。",
+   "key_points": [
+    "内阁原则上批准商务部关于泰不自贸协定项下商品进口的公告草案",
+    "草案送交法律法规审查委员会紧急审议后再推进",
+    "商务部及相关机构须研究国家经济与社会发展委员会办公室的意见",
+    "具体税率、商品清单及生效日期正文未载明"
+   ],
+   "org": "内阁 · 商务部 (MOC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "商务部 (MOC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416859",
+   "doc_no_label": "文号",
+   "legal_form": "公告 · ประกาศ 层级",
+   "stability": 2,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416859_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "importer",
+     "party_id": "importer",
+     "stance": "support",
+     "label": "进口商与经销商"
     }
    ],
    "featured": false

@@ -17,9 +17,9 @@
   {
    "id": "import-control",
    "zh": "进口管制、配额与贸易救济",
-   "n": 107,
+   "n": 108,
    "href": "p/t/import-control.html",
-   "date": "2026-11-10"
+   "date": "2026-11-24"
   },
   {
    "id": "boi",
@@ -101,7 +101,7 @@
   {
    "id": "environment",
    "zh": "环境与碳排放",
-   "n": 37,
+   "n": 38,
    "href": "p/t/environment.html",
    "date": "2026-11-24"
   }
@@ -110,14 +110,14 @@
   {
    "id": "consumer",
    "zh": "消费者",
-   "n": 603,
+   "n": 606,
    "href": "p/who/consumer.html",
    "date": "2026-11-24"
   },
   {
    "id": "foreign_company",
    "zh": "外资企业",
-   "n": 1616,
+   "n": 1620,
    "href": "p/who/foreign_company.html",
    "date": "2026-11-24"
   },
@@ -138,14 +138,14 @@
   {
    "id": "importer",
    "zh": "进口商与经销商",
-   "n": 388,
+   "n": 390,
    "href": "p/who/importer.html",
    "date": "2026-11-24"
   },
   {
    "id": "local_government",
    "zh": "府级与地方政府",
-   "n": 455,
+   "n": 456,
    "href": "p/who/local_government.html",
    "date": "2026-11-24"
   },
