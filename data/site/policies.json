@@ -1,14 +1,14 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-02T07:10:04+07:00",
+ "updated_at": "2026-12-03T04:44:07+07:00",
  "stats": {
-  "total": 2658,
+  "total": 2664,
   "research": 0,
   "demo": 0,
-  "with_points": 2535,
+  "with_points": 2541,
   "date_from": "2023-06-02",
-  "date_to": "2026-11-24",
+  "date_to": "2026-12-01",
   "gazette_to": "2026-04-22",
   "agency_n": 116,
   "by_domain": [
@@ -20,7 +20,7 @@
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 546
+    "n": 549
    },
    {
     "id": "customs",
@@ -40,12 +40,12 @@
    {
     "id": "labor",
     "zh": "劳工用工",
-    "n": 139
+    "n": 141
    },
    {
     "id": "tax",
     "zh": "税务",
-    "n": 139
+    "n": 140
    },
    {
     "id": "digital",
@@ -68,15 +68,15 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.1,
-   "n": 118,
+   "score": 0.09,
+   "n": 119,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
    "score": 0.12,
-   "n": 56,
+   "n": 59,
    "direction": "neutral"
   },
   {
@@ -89,8 +89,8 @@
   {
    "domain": "tax",
    "label": "税务",
-   "score": 0.53,
-   "n": 27,
+   "score": 0.48,
+   "n": 28,
    "direction": "loose"
   },
   {
@@ -101,31 +101,31 @@
    "direction": "tight"
   },
   {
-   "domain": "health",
-   "label": "医疗",
-   "score": -0.18,
-   "n": 18,
-   "direction": "tight"
-  },
-  {
    "domain": "labor",
    "label": "劳工用工",
-   "score": 0.26,
-   "n": 18,
+   "score": 0.24,
+   "n": 20,
    "direction": "loose"
+  },
+  {
+   "domain": "health",
+   "label": "医疗",
+   "score": -0.17,
+   "n": 19,
+   "direction": "tight"
   },
   {
    "domain": "digital",
    "label": "数字与数据",
-   "score": 0.32,
-   "n": 12,
+   "score": 0.31,
+   "n": 13,
    "direction": "loose"
   },
   {
    "domain": "visa",
    "label": "签证居留",
-   "score": 0.41,
-   "n": 8,
+   "score": 0.38,
+   "n": 9,
    "direction": "loose"
   },
   {
@@ -163,6 +163,362 @@
   }
  ],
  "policies": [
+  {
+   "uid": "TH-CABX-20261201-5-2560",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "关于国家机关未依《泰王国宪法》佛历2560年第五章国家职责正确完整履职的报告提交内阁（议题：养殖猪经营造成社区滋扰的民众困扰问题研究）",
+   "title_th": "รายงานเสนอต่อคณะรัฐมนตรีกรณีที่หน่วยงานของรัฐยังมิได้ปฏิบัติให้ถูกต้องครบถ้วนตามหมวด 5 หน้าที่ของรัฐ ของรัฐธรรมนูญแห่งราชอาณาจักรไทย พุทธศักราช 2560 (เรื่อง ปัญหาความเดือดร้อนของประชาชนจากการประกอบกิจการที่ก่อให้เกิดความเดือดร้อนรำคาญต่อชุมชน ศึกษากรณีการประกอบกิจการเลี้ยงสุกร)",
+   "summary_zh": "内阁于2026年12月1日决议，知悉监察专员办公室就国家机关未依宪法第五章国家职责履职所提交的报告，该报告研究养殖猪经营对社区造成滋扰的问题。内阁指定内政部为主责机关，会同农业与合作社部、自然资源与环境部、公共卫生部及相关单位共同审议监察专员的建议，并由内政部汇总审议结果、执行情况与总体意见，自收到内阁秘书处通知之日起30日内报送内阁秘书处，以便继续提交内阁。",
+   "key_points": [
+    "内阁知悉监察专员关于国家机关未依宪法第五章履职的报告",
+    "指定内政部为主责机关，会同农业与合作社部、自然资源与环境部、公共卫生部等审议建议",
+    "内政部须汇总审议结果、执行情况与总体意见",
+    "自收到内阁秘书处通知起30日内报送内阁秘书处"
+   ],
+   "org": "内阁 · 监察专员办公室 · 内政部 (MOI) · 农业与合作社部 (MOAC) · 自然资源与环境部 (MNRE) · 公共卫生部 (MOPH)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "监察专员办公室 · 内政部 (MOI) · 农业与合作社部 (MOAC) · 自然资源与环境部 (MNRE) · 公共卫生部 (MOPH)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416880",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416880_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261201-65",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "tax",
+   "domain_label": "税务",
+   "direction": "tight",
+   "title_zh": "关于计算净利润时不得列为费用的支出（第..号）佛历....年皇家法令草案（规定贿赂支出不得依税法典第65条之三在计算净利润时列为费用）",
+   "title_th": "ร่างพระราชกฤษฎีกาออกตามความในประมวลรัษฎากร ว่าด้วยรายจ่ายที่ไม่ให้ถือเป็นรายจ่ายในการคำนวณกำไรสุทธิ (ฉบับที่ ..) พ.ศ. .... (การกำหนดให้รายจ่ายที่เป็นสินบนไม่ถือเป็นรายจ่ายในการคำนวณกำไรสุทธิตามมาตรา 65 ตรี แห่งประมวลรัษฎากร)",
+   "summary_zh": "内阁于2026年12月1日会议批准财政部提出的皇家法令草案原则，规定贿赂支出不得在计算企业所得税净利润时列为费用扣除，依税法典第65条之三处理。草案随后送交法律委员会办公室紧急审议，并须结合该办公室的意见继续办理。",
+   "key_points": [
+    "贿赂支出不得在企业所得税计算中作为费用扣除",
+    "适用对象为缴纳企业所得税的法人及经营主体",
+    "内阁已批准原则并送法律委员会办公室紧急审议"
+   ],
+   "org": "内阁 · 财政部 (MOF) · 税务厅 (RD)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF) · 税务厅 (RD)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416881",
+   "doc_no_label": "文号",
+   "legal_form": "皇家法令 · พ.ร.ฎ. 层级",
+   "stability": 4,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416881_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "constrain",
+     "label": "外资企业"
+    },
+    {
+     "id": "sme",
+     "party_id": "sme",
+     "stance": "constrain",
+     "label": "中小企业"
+    },
+    {
+     "id": "thai_employer",
+     "party_id": "thai_employer",
+     "stance": "constrain",
+     "label": "本地雇主"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261201-80E03351CD",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "labor",
+   "domain_label": "劳工用工",
+   "direction": "neutral",
+   "title_zh": "参议院劳工委员会关于解决非法入境外籍劳工问题及外籍人士从事泰国人保留职业问题研究结果的报告：以龙仔厝府为案例",
+   "title_th": "รายงานผลการพิจารณาศึกษา เรื่อง แนวทางในการแก้ไขปัญหาแรงงานต่างด้าวเข้าเมืองโดยผิดกฎหมายและปัญหาคนต่างด้าวประกอบอาชีพสงวนสำหรับคนไทย กรณีศึกษาจังหวัดสมุทรสาคร ของคณะกรรมาธิการการแรงงาน วุฒิสภา",
+   "summary_zh": "内阁于2026年12月1日会议决定，知悉参议院劳工委员会关于解决非法入境外籍劳工问题及外籍人士从事泰国人保留职业问题的研究报告（以龙仔厝府为案例），该报告由劳工部提出审议意见。内阁要求将结果告知参议院秘书处，并由劳工部直接向参议院秘书处提交审议结果。本文件为总理府秘书处致参议院秘书处的知会函。",
+   "key_points": [
+    "内阁知悉参议院劳工委员会关于非法外籍劳工及保留职业问题的研究报告",
+    "报告以龙仔厝府为案例研究",
+    "劳工部已提出审议意见并提交内阁",
+    "劳工部将直接向参议院秘书处提交审议结果"
+   ],
+   "org": "内阁 · 劳工部 (MOL)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "劳工部 (MOL)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416873",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416873_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "neutral",
+     "label": "外籍长居个人"
+    },
+    {
+     "id": "thai_employer",
+     "party_id": "thai_employer",
+     "stance": "neutral",
+     "label": "本地雇主"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261201-A5F829C20C",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "内阁会议对参议院经济、金融与财政委员会《以数字技术改革泰国土地制度》研究报告审议结果的通知",
+   "title_th": "ผลการพิจารณารายงานการพิจารณาศึกษา เรื่อง การปฏิรูปที่ดินไทยด้วยเทคโนโลยีดิจิทัลของคณะกรรมาธิการการเศรษฐกิจ การเงิน และการคลัง วุฒิสภา",
+   "summary_zh": "总理府秘书处通知参议院秘书处,国家土地政策委员会办公室已就参议院经济、金融与财政委员会《以数字技术改革泰国土地制度》研究报告提交审议结果。内阁于2026年12月1日会议决议知悉该审议结果,并已通知参议院秘书处;同时已请国家土地政策委员会办公室将审议结果直接送交参议院秘书处。",
+   "key_points": [
+    "内阁2026年12月1日会议知悉土地制度数字技术改革研究报告的审议结果",
+    "国家土地政策委员会办公室已提交审议结果",
+    "审议结果将直接送交参议院秘书处"
+   ],
+   "org": "内阁 · 总理府 (OPM)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "总理府 (OPM)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416877",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416877_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261201-DA870BB2CB",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "labor",
+   "domain_label": "劳工用工",
+   "direction": "neutral",
+   "title_zh": "参议院劳工委员会关于「为缓解不公平解雇问题提供保护与救助的指导方针」的研究审议结果报告",
+   "title_th": "รายงานผลการพิจารณาศึกษา เรื่อง แนวทางการให้ความคุ้มครองและช่วยเหลือเพื่อบรรเทาปัญหาการเลิกจ้างโดยไม่เป็นธรรม ของคณะกรรมาธิการการแรงงาน วุฒิสภา",
+   "summary_zh": "内阁于 2026 年 12 月 1 日会议决议，知悉参议院劳工委员会关于缓解不公平解雇问题的保护与救助指导方针研究报告，以及劳工部就此提出的审议意见。该报告由参议院秘书处转交劳工部审议，劳工部已提交意见。内阁要求将结果告知参议院秘书处，并由劳工部直接向参议院秘书处提交审议结果。",
+   "key_points": [
+    "内阁知悉参议院劳工委员会关于不公平解雇保护与救助的研究报告",
+    "劳工部已就该报告提交审议意见",
+    "劳工部须直接向参议院秘书处提交审议结果"
+   ],
+   "org": "内阁 · 劳工部 (MOL)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "劳工部 (MOL)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416872",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416872_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "thai_employer",
+     "party_id": "thai_employer",
+     "stance": "neutral",
+     "label": "本地雇主"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261201-DC76FE7BB9",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "关于撤销那空是贪玛叻府那空是贪玛叻县纳肯区国有公共用地的皇家法令草案",
+   "title_th": "ร่างพระราชกฤษฎีกาถอนสภาพที่ดินอันเป็นสาธารณสมบัติของแผ่นดินสำหรับพลเมืองใช้ร่วมกัน ในท้องที่ตำบลนาเคียน อำเภอเมืองนครศรีธรรมราช จังหวัดนครศรีธรรมราช พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月1日会议批准内政部提交的皇家法令草案原则，该草案旨在撤销那空是贪玛叻府那空是贪玛叻县纳肯区部分国有公共用地的公共用地性质。内阁同时要求内政部采纳国家经济与社会发展委员会办公室的意见，并将草案送交法律委员会办公室审议后继续推进。",
+   "key_points": [
+    "内阁批准撤销那空是贪玛叻府纳肯区国有公共用地性质的皇家法令草案原则",
+    "草案由内政部提出，将送法律委员会办公室审议后继续推进",
+    "内政部须采纳国家经济与社会发展委员会办公室的意见"
+   ],
+   "org": "内阁 · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416879",
+   "doc_no_label": "文号",
+   "legal_form": "皇家法令 · พ.ร.ฎ. 层级",
+   "stability": 4,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416879_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
   {
    "uid": "TH-BOI-20261124-139724",
    "issue_id": null,
@@ -478,7 +834,7 @@
      "label": "进口商与经销商"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-23C696D8FB",
@@ -539,7 +895,7 @@
      "label": "短期入境者"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-2565",
@@ -595,7 +951,7 @@
      "label": "府级与地方政府"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-2569",
@@ -650,7 +1006,7 @@
      "label": "外资企业"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-2570",
@@ -706,7 +1062,7 @@
      "label": "消费者"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-38C63FFC88",
@@ -761,7 +1117,7 @@
      "label": "外资企业"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-49-2569",

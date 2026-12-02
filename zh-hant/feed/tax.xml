@@ -5,8 +5,16 @@
   <link href="https://www.thaipolicy.com/zh-hant/feed/tax.xml" rel="self"/>
   <link href="https://www.thaipolicy.com/zh-hant/p/topic/tax.html"/>
   <id>https://www.thaipolicy.com/zh-hant/feed/tax.xml</id>
-  <updated>2026-11-24T00:00:00+07:00</updated>
+  <updated>2026-12-01T00:00:00+07:00</updated>
   <author><name>政策脈絡 · 泰國</name></author>
+  <entry>
+    <title>關於計算淨利潤時不得列為費用的支出（第..號）佛曆....年皇家法令草案（規定賄賂支出不得依稅法典第65條之三在計算淨利潤時列為費用）</title>
+    <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20261201-65.html"/>
+    <id>https://www.thaipolicy.com/zh-hant/p/th-cabx-20261201-65.html</id>
+    <updated>2026-12-01T00:00:00+07:00</updated>
+    <category term="稅務"/>
+    <summary>內閣於2026年12月1日會議批准財政部提出的皇家法令草案原則，規定賄賂支出不得在計算企業所得稅淨利潤時列為費用扣除，依稅法典第65條之三處理。草案隨後送交法律委員會辦公室緊急審議，並須結合該辦公室的意見繼續辦理。</summary>
+  </entry>
   <entry>
     <title>部令草案（第..號，佛曆....年）依據《稅法典》關於稅款繳納的規定【增加電子預扣稅系統（e-Withholding Tax）服務提供商】</title>
     <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20261124-e-withholding-tax.html"/>
@@ -398,13 +406,5 @@
     <updated>2026-03-02T00:00:00+07:00</updated>
     <category term="稅務"/>
     <summary>該皇家法令規定對向泰國空軍捐款以支持在清邁府建造佛骨舍利塔項目的個人和法人給予稅收豁免。個人捐款可在扣除費用和減免額後的應納稅所得額中扣除，但與《稅法典》第47條(3)項捐款合計不得超過應納稅所得額的10%；公司或合夥法人捐款扣除額與第65條之三(3)(ข)項公益慈善支出合計不得超過淨利潤的2%。豁免適用於2026年1月1日至12月31日期間的捐款，具體規則由稅務廳廳長公告規定。</summary>
-  </entry>
-  <entry>
-    <title>稅務廳指令 第 ท.ป. 365/2569 號：規定個人所得稅申報表接收及稅款繳納地點</title>
-    <link href="https://www.thaipolicy.com/zh-hant/p/th-gaz-20260225-365-2569.html"/>
-    <id>https://www.thaipolicy.com/zh-hant/p/th-gaz-20260225-365-2569.html</id>
-    <updated>2026-02-25T00:00:00+07:00</updated>
-    <category term="稅務"/>
-    <summary>稅務廳廳長依據《稅法典》第11條發布指令，指定位於曼谷杜實區納空叻差是瑪路、原安帕拉王宮內的杜實區稅務分局稅款繳納服務點，作為除杜實區稅務分局之外另一個接收個人所得稅申報表和稅款的場所，適用於任何戶籍地的個人所得稅納稅人。該指令自2026年2月20日起至2026年2月24日止適用。</summary>
   </entry>
 </feed>

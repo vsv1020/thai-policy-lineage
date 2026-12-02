@@ -3,16 +3,16 @@
   {
    "id": "land-property",
    "zh": "土地与房产",
-   "n": 118,
+   "n": 119,
    "href": "p/t/land-property.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "land-use",
    "zh": "变更土地用途与城市规划",
-   "n": 188,
+   "n": 189,
    "href": "p/t/land-use.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "import-control",
@@ -59,9 +59,9 @@
   {
    "id": "social-security",
    "zh": "社会保障与劳工",
-   "n": 44,
+   "n": 46,
    "href": "p/t/social-security.html",
-   "date": "2026-11-10"
+   "date": "2026-12-01"
   },
   {
    "id": "data-protection",
@@ -110,30 +110,30 @@
   {
    "id": "consumer",
    "zh": "消费者",
-   "n": 606,
+   "n": 607,
    "href": "p/who/consumer.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "foreign_company",
    "zh": "外资企业",
-   "n": 1623,
+   "n": 1624,
    "href": "p/who/foreign_company.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "foreign_investor",
    "zh": "外资投资者",
-   "n": 751,
+   "n": 752,
    "href": "p/who/foreign_investor.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "foreign_resident",
    "zh": "外籍长居个人",
-   "n": 578,
+   "n": 579,
    "href": "p/who/foreign_resident.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "importer",
@@ -145,23 +145,23 @@
   {
    "id": "local_government",
    "zh": "府级与地方政府",
-   "n": 458,
+   "n": 460,
    "href": "p/who/local_government.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "sme",
    "zh": "中小企业",
-   "n": 300,
+   "n": 301,
    "href": "p/who/sme.html",
-   "date": "2026-11-17"
+   "date": "2026-12-01"
   },
   {
    "id": "thai_employer",
    "zh": "本地雇主",
-   "n": 296,
+   "n": 299,
    "href": "p/who/thai_employer.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "traveller",
