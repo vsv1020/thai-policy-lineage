@@ -5,8 +5,16 @@
   <link href="https://www.thaipolicy.com/feed/tax.xml" rel="self"/>
   <link href="https://www.thaipolicy.com/p/topic/tax.html"/>
   <id>https://www.thaipolicy.com/feed/tax.xml</id>
-  <updated>2026-11-17T00:00:00+07:00</updated>
+  <updated>2026-11-24T00:00:00+07:00</updated>
   <author><name>政策脉络 · 泰国</name></author>
+  <entry>
+    <title>部令草案（第..号，佛历....年）依据《税法典》关于税款缴纳的规定【增加电子预扣税系统（e-Withholding Tax）服务提供商】</title>
+    <link href="https://www.thaipolicy.com/p/th-cabx-20261124-e-withholding-tax.html"/>
+    <id>https://www.thaipolicy.com/p/th-cabx-20261124-e-withholding-tax.html</id>
+    <updated>2026-11-24T00:00:00+07:00</updated>
+    <category term="税务"/>
+    <summary>内阁批准财政部提交的部令草案原则，该草案依据《税法典》关于税款缴纳的规定，增加电子预扣税系统（e-Withholding Tax）服务提供商。草案将送交法律委员会办公室审议，并须吸纳国家经济与社会发展委员会的意见及泰国央行的意见。受影响方为提供预扣税电子申报服务的主体及相关税务申报人。</summary>
+  </entry>
   <entry>
     <title>关于救助洪灾受灾所得税措施的法律草案（2025年7月21日至2025年12月31日期间）</title>
     <link href="https://www.thaipolicy.com/p/th-cabx-20261117-2568-21-2568-31-2568.html"/>
@@ -398,13 +406,5 @@
     <updated>2026-02-25T00:00:00+07:00</updated>
     <category term="税务"/>
     <summary>税务厅厅长依据《税法典》第11条发布指令，指定位于曼谷杜实区纳空叻差是玛路、原安帕拉王宫内的杜实区税务分局税款缴纳服务点，作为除杜实区税务分局之外另一个接收个人所得税申报表和税款的场所，适用于任何户籍地的个人所得税纳税人。该指令自2026年2月20日起至2026年2月24日止适用。</summary>
-  </entry>
-  <entry>
-    <title>税务厅厅长关于所得税的公告（第467号）：规定公司或法人合伙企业在国内培训研讨会支出免征所得税的准则、方法和条件</title>
-    <link href="https://www.thaipolicy.com/p/th-gaz-20260223-467.html"/>
-    <id>https://www.thaipolicy.com/p/th-gaz-20260223-467.html</id>
-    <updated>2026-02-23T00:00:00+07:00</updated>
-    <category term="税务"/>
-    <summary>本公告依据相关皇家法令授权，规定公司或法人合伙企业为提升员工能力、且有利于本企业业务而举办国内培训研讨会所支付费用的所得税免征准则、方法和条件。可免税的支出包括研讨会场地费、住宿费、交通费及相关支出，以及依法注册的旅行社和导游服务费，但须为2026年10月25日至12月15日期间发生的研讨会支出。企业须编制培训项目并留存文件备查，且已依相关法令享受免税者不得重复享受。电子发票或电子收据须由增值税登记经营者或规定出票人开具。</summary>
   </entry>
 </feed>

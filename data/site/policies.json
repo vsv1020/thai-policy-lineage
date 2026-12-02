@@ -1,12 +1,12 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-01T07:07:47+07:00",
+ "updated_at": "2026-12-02T07:10:04+07:00",
  "stats": {
-  "total": 2654,
+  "total": 2658,
   "research": 0,
   "demo": 0,
-  "with_points": 2531,
+  "with_points": 2535,
   "date_from": "2023-06-02",
   "date_to": "2026-11-24",
   "gazette_to": "2026-04-22",
@@ -20,7 +20,7 @@
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 543
+    "n": 546
    },
    {
     "id": "customs",
@@ -45,7 +45,7 @@
    {
     "id": "tax",
     "zh": "税务",
-    "n": 138
+    "n": 139
    },
    {
     "id": "digital",
@@ -75,8 +75,8 @@
   {
    "domain": "land",
    "label": "房产土地",
-   "score": 0.13,
-   "n": 53,
+   "score": 0.12,
+   "n": 56,
    "direction": "neutral"
   },
   {
@@ -89,8 +89,8 @@
   {
    "domain": "tax",
    "label": "税务",
-   "score": 0.52,
-   "n": 26,
+   "score": 0.53,
+   "n": 27,
    "direction": "loose"
   },
   {
@@ -346,6 +346,74 @@
      "party_id": "foreign_investor",
      "stance": "neutral",
      "label": "外资投资者"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261124-1749979E43",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "内政部公告草案:关于施行信武里府城市综合规划",
+   "title_th": "ร่างประกาศกระทรวงมหาดไทย เรื่อง การให้ใช้บังคับผังเมืองรวมเมืองสิงห์บุรี พ.ศ. ....",
+   "summary_zh": "内阁于2026年11月24日决议批准内政部提交的《关于施行信武里府城市综合规划的内政部公告草案》, 并允许继续推进。内阁同时要求内政部吸纳交通部、自然资源与环境部、国家经济与社会发展委员会办公室、国家水资源办公室的意见, 以及工业部的意见, 一并考虑执行。内政部须签署该公告并确定日期, 连同公告附件清单和附件地图的电子数据送交内阁秘书处, 以便在政府公报上刊登。",
+   "key_points": [
+    "内阁批准信武里府城市综合规划公告草案, 允许继续推进",
+    "内政部须吸纳交通部、自然资源与环境部等部门的意见",
+    "内政部须签署公告并确定日期, 送内阁秘书处刊登公报",
+    "送交时须附公告附件清单和附件地图的电子数据"
+   ],
+   "org": "内阁 · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416867",
+   "doc_no_label": "文号",
+   "legal_form": "公告 · ประกาศ 层级",
+   "stability": 2,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416867_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
     }
    ],
    "featured": true
@@ -762,7 +830,7 @@
      "label": "进口商与经销商"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-5-2560",
@@ -1179,6 +1247,74 @@
    "featured": false
   },
   {
+   "uid": "TH-CABX-20261124-C2037C93F8",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "关于将北柳府邦巴功县颂空镇、邦巴功镇、塔坎镇及春武里府春武里市空塔鲁镇划定为环境保护区的部令草案",
+   "title_th": "ร่างกฎกระทรวงกำหนดให้พื้นที่ตำบลสองคลอง ตำบลบางปะกง ตำบลท่าข้าม อำเภอบางปะกง จังหวัดฉะเชิงเทรา และตำบลคลองตำหรุ อำเภอเมืองชลบุรี จังหวัดชลบุรี เป็นเขตพื้นที่คุ้มครองสิ่งแวดล้อม พ.ศ. ....",
+   "summary_zh": "内阁于2026年11月24日会议批准该部令草案的原则,将北柳府邦巴功县颂空镇、邦巴功镇、塔坎镇及春武里府春武里市空塔鲁镇划定为环境保护区。草案由自然资源与环境部提出,内阁要求送法律发展委员会办公室审查,并吸收农业与合作社部、交通部的意见;同时要求自然资源与环境部研究农业与合作社部、交通部、内政部及东部经济走廊办公室的意见。具体管制措施与生效日期待正式部令公布。",
+   "key_points": [
+    "内阁批准将北柳府邦巴功县3镇及春武里府空塔鲁镇划为环境保护区",
+    "草案由自然资源与环境部提出,送法律发展委员会办公室审查",
+    "要求吸收农业与合作社部、交通部意见后再推进",
+    "自然资源与环境部须研究内政部及东部经济走廊办公室的意见"
+   ],
+   "org": "内阁 · 自然资源与环境部 (MNRE)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "自然资源与环境部 (MNRE)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416868",
+   "doc_no_label": "文号",
+   "legal_form": "部令 · กฎ 层级",
+   "stability": 3,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416868_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261124-C2AD876DCB",
    "issue_id": null,
    "date": "2026-11-24",
@@ -1292,6 +1428,130 @@
      "party_id": "foreign_company",
      "stance": "neutral",
      "label": "外资企业"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261124-E-WITHHOLDING-TAX",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "tax",
+   "domain_label": "税务",
+   "direction": "loose",
+   "title_zh": "部令草案（第..号，佛历....年）依据《税法典》关于税款缴纳的规定【增加电子预扣税系统（e-Withholding Tax）服务提供商】",
+   "title_th": "ร่างกฎกระทรวง ฉบับที่ .. (พ.ศ. ....) ออกตามความในประมวลรัษฎากร ว่าด้วยการนำส่งเงินภาษี [การเพิ่มผู้ให้บริการระบบภาษีหัก ณ ที่จ่ายอิเล็กทรอนิกส์ (e-Withholding Tax)]",
+   "summary_zh": "内阁批准财政部提交的部令草案原则，该草案依据《税法典》关于税款缴纳的规定，增加电子预扣税系统（e-Withholding Tax）服务提供商。草案将送交法律委员会办公室审议，并须吸纳国家经济与社会发展委员会的意见及泰国央行的意见。受影响方为提供预扣税电子申报服务的主体及相关税务申报人。",
+   "key_points": [
+    "内阁批准增加电子预扣税系统服务提供商的原则",
+    "草案送交法律委员会办公室审议",
+    "财政部（税务厅）须吸纳国家经济与社会发展委员会意见",
+    "须一并考虑泰国央行的意见"
+   ],
+   "org": "内阁 · 财政部 (MOF) · 税务厅 (RD) · 泰国央行 (BOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF) · 税务厅 (RD) · 泰国央行 (BOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416865",
+   "doc_no_label": "文号",
+   "legal_form": "部令 · กฎ 层级",
+   "stability": 3,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416865_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "thai_employer",
+     "party_id": "thai_employer",
+     "stance": "neutral",
+     "label": "本地雇主"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261124-EDC5F0A15A",
+   "issue_id": null,
+   "date": "2026-11-24",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "关于在普吉府他朗县迈考镇与贴帕卡萨里镇划定征用土地范围的皇家法令草案",
+   "title_th": "ร่างพระราชกฤษฎีกากำหนดเขตที่ดินที่จะเวนคืน ในท้องที่ตำบลไม้ขาว และตำบลเทพกระษัตรี อำเภอถลาง จังหวัดภูเก็ต พ.ศ. ....",
+   "summary_zh": "内阁于2026年11月24日批准交通部提交的皇家法令草案原则，该草案拟在普吉府他朗县迈考镇与贴帕卡萨里镇划定征用土地范围。内阁同时要求交通部采纳自然资源与环境部及法律委员会办公室的意见，并将草案送法律委员会办公室审查后继续推进。",
+   "key_points": [
+    "内阁批准在普吉府他朗县迈考镇与贴帕卡萨里镇划定征用土地范围的草案原则",
+    "草案由交通部提交，涉及两镇特定区域的土地征用",
+    "交通部须采纳自然资源与环境部及法律委员会办公室意见",
+    "草案送法律委员会办公室审查后再继续推进"
+   ],
+   "org": "内阁 · 交通部 (MOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416870",
+   "doc_no_label": "文号",
+   "legal_form": "皇家法令 · พ.ร.ฎ. 层级",
+   "stability": 4,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416870_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-11-24",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    },
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "neutral",
+     "label": "外籍长居个人"
     }
    ],
    "featured": false
