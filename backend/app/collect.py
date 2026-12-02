@@ -1017,6 +1017,13 @@ def run_collection(trigger: str = "manual", dry_run: bool = False, backfill: boo
             enrich_result = {"status": "error"}
 
     if not dry_run and settings.export_after_collect:
+        # 分批放出:导出前把今天这一批页面放进收录(app/release.py;同一天只放一次,失败不影响采集)
+        from .release import advance
+        try:
+            with session_scope() as s:
+                advance(s, datetime.now(BKK).date())
+        except Exception:
+            log.exception("分批放出失败,沿用已放出的页面")
         from .export import export_all
         export_all()
 

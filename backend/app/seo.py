@@ -29,7 +29,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import analytics as A, issuer as ISSUER
+from . import analytics as A, issuer as ISSUER, release as RELEASE
 from .config import DATA_DIR, REPO_ROOT, SITE_DIR, settings
 from .ingest import split_summary
 from .models import Agency, Document, Domain, Party
@@ -79,6 +79,12 @@ HANT_DIR = "zh-hant"
 OG_IMAGE_HANT = "assets/og-hant.png"
 # 用 ContextVar 而不是模块级全局:服务进程里的采集线程导出时,别的线程调用 page_url 等不会读到繁体状态
 _HANT: contextvars.ContextVar[bool] = contextvars.ContextVar("seo_hant", default=False)
+# 分批放出(app/release.py):这次导出里哪些页面可以被收录。默认不控制,只有 build() 期间按状态文件设置
+_INDEX: contextvars.ContextVar[RELEASE.IndexPolicy] = contextvars.ContextVar("seo_index", default=RELEASE.OPEN)
+
+
+def indexable(url: str) -> bool:
+    return _INDEX.get().indexable(url)
 
 
 class _variant:
@@ -153,8 +159,8 @@ def _alternates(canonical: str) -> tuple[str, str]:
 
 def hreflang_links(canonical: str) -> str:
     """简繁互指 + x-default(指简体)。两种字形的页面上写的完全一样。没有对应繁体页时返回空串。"""
-    if not _has_hant(canonical):
-        return ""
+    if not _has_hant(canonical) or not _INDEX.get().hant:
+        return ""            # 繁体版不参与收录(release.json 的 hant=false)时,不指向 noindex 的页面
     hans, hant = _alternates(canonical)
     return (f'<link rel="alternate" hreflang="zh-Hans" href="{e(hans)}">\n'
             f'<link rel="alternate" hreflang="zh-Hant" href="{e(hant)}">\n'
@@ -236,6 +242,8 @@ def _head(title: str, desc: str, canonical: str, jsonld: list[dict] | dict | Non
     if not aside:
         active = _side_active(canonical)
         aside = hant_aside(up, active) if _is_hant() else simp_aside(up, active)
+    if robots == ROBOTS_INDEX and canonical and not indexable(canonical):
+        robots = ROBOTS_NOINDEX              # 分批放出:还没轮到的页面先不收录(照常生成、可访问)
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "\n".join(x for x in [extra, *(_ld(x) for x in lds)] if x)
     img = f"{settings.site_url}/{_og_image()}"
@@ -1219,7 +1227,8 @@ def _static_head(text: str, fname: str, name: str, kind: str) -> str:
              if kind == "AboutPage" else {})}
     t = re.search(r"<title>(.*?)</title>", text, re.S)
     dsc = re.search(r'<meta name="description" content="([^"]*)"', text)
-    og = [f'<link rel="canonical" href="{e(url)}">',
+    og = [*([f'<meta name="robots" content="{ROBOTS_NOINDEX}">'] if not indexable(url) else []),
+          f'<link rel="canonical" href="{e(url)}">',
           hreflang_links(url),
           f'<meta property="og:url" content="{e(url)}">',
           '<meta property="og:type" content="website">',
@@ -1490,6 +1499,16 @@ def render_hant_static(text: str, fname: str, name: str, kind: str) -> str:
 
 
 def build(s: Session, overview: dict | None = None) -> dict[str, int]:
+    """overview:A.overview(s) 的结果(app.export 已经算过,传进来省一次);首页预渲染用其中 featured 的条目。
+    整次导出(简繁两遍、sitemap、首页受管区块)按同一份分批放出状态判断能否收录。"""
+    token = _INDEX.set(RELEASE.load())
+    try:
+        return _build(s, overview)
+    finally:
+        _INDEX.reset(token)
+
+
+def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
     """overview:A.overview(s) 的结果(app.export 已经算过,传进来省一次);首页预渲染用其中 featured 的条目。"""
     from . import hant, seo_guide
     today = A._today(s)
@@ -1689,6 +1708,9 @@ def build(s: Session, overview: dict | None = None) -> dict[str, int]:
             rel = hu[len(f"{settings.site_url}/{HANT_DIR}/"):] or "index.html"
             if rel in have:
                 urls.append((hu, lm))
+
+        # 分批放出:还没放出的政策页、周汇总页与不参与收录的繁体页不进 sitemap
+        urls = [(u, lm) for u, lm in urls if indexable(u)]
 
         # ── 写盘:渲染全部成功之后才动目录 ──
         clear_dir(PAGES_DIR)
