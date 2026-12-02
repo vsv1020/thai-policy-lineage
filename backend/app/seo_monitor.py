@@ -471,8 +471,8 @@ def gsc_token(raw: str) -> str:
 # 每日曝光:28 天合计是滚动值,看不出「哪一天开始掉」。2026-12 站长怀疑大批放出页面
 # (11-19…11-22 sitemap 从 679 涨到 5512)招致 Google 降权,要按天看才能判断有没有断崖
 DAILY_DAYS = 90
-DROP_RECENT, DROP_BASE = 7, 21           # 最近 7 天日均 vs 之前 21 天日均
-DROP_RATIO, DROP_MIN_BASE = 0.7, 5       # 低于基线 70% 告警;基线日均不足 5 次曝光时波动太大,不判断
+DROP_RECENT, DROP_BASE = 7, 21           # 最近 7 天 vs 之前 21 天(各取每日曝光的中位数)
+DROP_RATIO, DROP_MIN_BASE = 0.7, 5       # 低于基线 70% 告警;基线每日不足 5 次曝光时波动太大,不判断
 
 
 def gsc_daily(rows: list[dict], end: date, days: int = DAILY_DAYS) -> list[dict]:
@@ -487,18 +487,25 @@ def gsc_daily(rows: list[dict], end: date, days: int = DAILY_DAYS) -> list[dict]
     return out
 
 
+def _median(xs: list[int]) -> float:
+    xs = sorted(xs)
+    n = len(xs)
+    return float(xs[n // 2]) if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
 def visibility_drop(daily: list[dict]) -> dict | None:
-    """最近 DROP_RECENT 天日均曝光比之前 DROP_BASE 天低于 DROP_RATIO 时返回明细,否则 None。"""
+    """最近 DROP_RECENT 天的曝光中位数比之前 DROP_BASE 天低于 DROP_RATIO 时返回明细,否则 None。
+    用中位数不用均值:大批放出页面后 Google 常先给两三天的尖峰再断崖(2026-11-23/24 曝光 106、119,
+    之后四天 4、2、1、3),均值被尖峰抬高,正好把要抓的断崖盖住。"""
     if len(daily) < DROP_RECENT + DROP_BASE:
         return None
-    recent = daily[-DROP_RECENT:]
-    base = daily[-(DROP_RECENT + DROP_BASE):-DROP_RECENT]
-    r = sum(x["impr"] for x in recent) / DROP_RECENT
-    b = sum(x["impr"] for x in base) / DROP_BASE
+    recent = [x["impr"] for x in daily[-DROP_RECENT:]]
+    base = [x["impr"] for x in daily[-(DROP_RECENT + DROP_BASE):-DROP_RECENT]]
+    r, b = _median(recent), _median(base)
     if b < DROP_MIN_BASE or r >= DROP_RATIO * b:
         return None
-    return {"recent_avg": round(r, 1), "base_avg": round(b, 1), "drop_pct": round(100 * (1 - r / b)),
-            "since": recent[0]["date"]}
+    return {"recent_median": r, "base_median": b, "drop_pct": round(100 * (1 - r / b)),
+            "since": daily[-DROP_RECENT]["date"]}
 
 
 def weekly(daily: list[dict]) -> list[dict]:
@@ -562,8 +569,8 @@ def gsc(client: httpx.Client, rep: Report, env: dict, urls: list[str], sitemap_u
             drop = visibility_drop(out["daily"])
             if drop:
                 rep.issue("warn", "gsc_visibility_drop",
-                          f"Google 曝光近 7 天日均 {drop['recent_avg']},比之前 3 周日均 {drop['base_avg']} "
-                          f"低 {drop['drop_pct']}%(自 {drop['since']} 起)",
+                          f"Google 每日曝光近 7 天的中位数 {drop['recent_median']:g},比之前 3 周的中位数 "
+                          f"{drop['base_median']:g} 低 {drop['drop_pct']}%(自 {drop['since']} 起)",
                           "先对照这段时间有没有大批新增页面、改版或下线:大批程序化页面同时放出可能招致 Google 整站降权,"
                           "可暂停新页面进 sitemap、给低价值页面加 noindex;在 Search Console 效果报告里按页面、搜索词对比前后两段找掉的部分")
         rep.metrics.update({"gsc_clicks_28d": out["totals_28d"]["clicks"],

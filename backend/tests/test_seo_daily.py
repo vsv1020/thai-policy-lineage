@@ -33,7 +33,7 @@ def test_visibility_drop_needs_a_real_fall_from_a_real_baseline():
     assert M.visibility_drop(flat) is None
     cliff = M.gsc_daily(_rows(_series(90, lambda i: 20 if i < 83 else 8)), END)   # 最近 7 天 20 → 8
     drop = M.visibility_drop(cliff)
-    assert drop == {"recent_avg": 8.0, "base_avg": 20.0, "drop_pct": 60,
+    assert drop == {"recent_median": 8.0, "base_median": 20.0, "drop_pct": 60,
                     "since": (END - timedelta(days=6)).isoformat()}
     mild = M.gsc_daily(_rows(_series(90, lambda i: 20 if i < 83 else 15)), END)   # 降 25%,不到 30%
     assert M.visibility_drop(mild) is None
@@ -74,6 +74,21 @@ def test_gsc_reports_daily_series_metrics_and_drop(monkeypatch):
     assert ["date"] in seen and len(out["daily"]) == 90
     assert rep.metrics["gsc_impr_7d_avg"] == 6.0 and rep.metrics["gsc_impr_prev21_avg"] == 20.0
     issue = {i["code"]: i for i in rep.issues}["gsc_visibility_drop"]
-    assert issue["level"] == "warn" and "低 70%" in issue["msg"]
+    assert issue["level"] == "warn" and "低 70%" in issue["msg"] and "中位数" in issue["msg"]
     md = M.render_md(dict(rep.to_dict(), sections={"gsc": out}), None)
     assert "## Google 每周曝光(近 90 天" in md and "Google 日均曝光(近 7 天)" in md
+
+
+# 2026-11 的真实曲线(Search Console 每日曝光,11-02…11-29):大批放出页面后两天尖峰,随后断崖。
+# 均值算法被尖峰盖住(近 7 天均值 37 > 之前 12),中位数能抓到
+REAL_NOV = [12, 14, 11, 14, 4, 0, 3, 17, 6, 13, 10, 8, 5, 7, 15, 9, 10, 13, 19, 20, 43,
+            106, 119, 26, 4, 2, 1, 3]
+
+
+def test_spike_then_cliff_after_bulk_launch_is_caught():
+    end = date(2026, 11, 29)
+    daily = M.gsc_daily(_rows({(end - timedelta(days=len(REAL_NOV) - 1 - i)).isoformat(): n
+                               for i, n in enumerate(REAL_NOV)}), end, days=len(REAL_NOV))
+    assert sum(x["impr"] for x in daily[-7:]) / 7 > sum(x["impr"] for x in daily[:21]) / 21, "均值会漏报"
+    drop = M.visibility_drop(daily)
+    assert drop == {"recent_median": 4, "base_median": 11, "drop_pct": 64, "since": "2026-11-23"}
