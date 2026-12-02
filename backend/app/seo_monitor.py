@@ -468,6 +468,52 @@ def gsc_token(raw: str) -> str:
     return creds.token
 
 
+# 每日曝光:28 天合计是滚动值,看不出「哪一天开始掉」。2026-12 站长怀疑大批放出页面
+# (11-19…11-22 sitemap 从 679 涨到 5512)招致 Google 降权,要按天看才能判断有没有断崖
+DAILY_DAYS = 90
+DROP_RECENT, DROP_BASE = 7, 21           # 最近 7 天日均 vs 之前 21 天日均
+DROP_RATIO, DROP_MIN_BASE = 0.7, 5       # 低于基线 70% 告警;基线日均不足 5 次曝光时波动太大,不判断
+
+
+def gsc_daily(rows: list[dict], end: date, days: int = DAILY_DAYS) -> list[dict]:
+    """GSC 按 date 维度的结果 → 连续的每日序列(没数据的日子 GSC 不返回,补 0)。"""
+    by = {x["keys"][0]: x for x in rows or []}
+    out = []
+    for i in range(days - 1, -1, -1):
+        d = (end - timedelta(days=i)).isoformat()
+        x = by.get(d) or {}
+        out.append({"date": d, "clicks": int(x.get("clicks", 0)), "impr": int(x.get("impressions", 0)),
+                    "pos": round(x["position"], 1) if x.get("impressions") else None})
+    return out
+
+
+def visibility_drop(daily: list[dict]) -> dict | None:
+    """最近 DROP_RECENT 天日均曝光比之前 DROP_BASE 天低于 DROP_RATIO 时返回明细,否则 None。"""
+    if len(daily) < DROP_RECENT + DROP_BASE:
+        return None
+    recent = daily[-DROP_RECENT:]
+    base = daily[-(DROP_RECENT + DROP_BASE):-DROP_RECENT]
+    r = sum(x["impr"] for x in recent) / DROP_RECENT
+    b = sum(x["impr"] for x in base) / DROP_BASE
+    if b < DROP_MIN_BASE or r >= DROP_RATIO * b:
+        return None
+    return {"recent_avg": round(r, 1), "base_avg": round(b, 1), "drop_pct": round(100 * (1 - r / b)),
+            "since": recent[0]["date"]}
+
+
+def weekly(daily: list[dict]) -> list[dict]:
+    """每日序列按周(周一开始)汇总,给日报的表格用;不满一周的首尾两段照实标出天数。"""
+    weeks: dict[str, dict] = {}
+    for x in daily:
+        d = date.fromisoformat(x["date"])
+        k = (d - timedelta(days=d.weekday())).isoformat()
+        w = weeks.setdefault(k, {"week": k, "days": 0, "impr": 0, "clicks": 0})
+        w["days"] += 1
+        w["impr"] += x["impr"]
+        w["clicks"] += x["clicks"]
+    return list(weeks.values())
+
+
 def gsc(client: httpx.Client, rep: Report, env: dict, urls: list[str], sitemap_url: str,
         state: dict, submit: bool, n_inspect: int) -> dict | None:
     raw = env.get("GSC_SERVICE_ACCOUNT_JSON", "")
@@ -504,6 +550,22 @@ def gsc(client: httpx.Client, rep: Report, env: dict, urls: list[str], sitemap_u
                                "pos": round(x["position"], 1)} for x in (q(["query"]).json().get("rows") or [])]
         out["top_pages"] = [{"page": x["keys"][0], "clicks": x["clicks"], "impr": x["impressions"],
                              "pos": round(x["position"], 1)} for x in (q(["page"]).json().get("rows") or [])]
+        rd = client.post(base + "/searchAnalytics/query", headers=h, json={
+            "startDate": (end - timedelta(days=DAILY_DAYS - 1)).isoformat(), "endDate": end.isoformat(),
+            "dimensions": ["date"], "rowLimit": DAILY_DAYS + 10})
+        if rd.status_code == 200:
+            out["daily"] = gsc_daily(rd.json().get("rows") or [], end)
+            recent = out["daily"][-DROP_RECENT:]
+            base_days = out["daily"][-(DROP_RECENT + DROP_BASE):-DROP_RECENT]
+            rep.metrics["gsc_impr_7d_avg"] = round(sum(x["impr"] for x in recent) / DROP_RECENT, 1)
+            rep.metrics["gsc_impr_prev21_avg"] = round(sum(x["impr"] for x in base_days) / max(len(base_days), 1), 1)
+            drop = visibility_drop(out["daily"])
+            if drop:
+                rep.issue("warn", "gsc_visibility_drop",
+                          f"Google 曝光近 7 天日均 {drop['recent_avg']},比之前 3 周日均 {drop['base_avg']} "
+                          f"低 {drop['drop_pct']}%(自 {drop['since']} 起)",
+                          "先对照这段时间有没有大批新增页面、改版或下线:大批程序化页面同时放出可能招致 Google 整站降权,"
+                          "可暂停新页面进 sitemap、给低价值页面加 noindex;在 Search Console 效果报告里按页面、搜索词对比前后两段找掉的部分")
         rep.metrics.update({"gsc_clicks_28d": out["totals_28d"]["clicks"],
                             "gsc_impressions_28d": out["totals_28d"]["impressions"],
                             # 没有曝光时没有排名可言,不要显示成 0
@@ -829,6 +891,7 @@ METRIC_ZH = [("sitemap_urls", "sitemap 页面数"), ("pages_checked", "今日抽
              ("gsc_indexed", "Google 已确认收录(简体)"), ("gsc_checked", "Google 已检查(简体)"),
              ("gsc_hant_indexed", "Google 已确认收录(繁体)"), ("gsc_hant_checked", "Google 已检查(繁体)"),
              ("gsc_impressions_28d", "Google 曝光(28 天)"), ("gsc_clicks_28d", "Google 点击(28 天)"),
+             ("gsc_impr_7d_avg", "Google 日均曝光(近 7 天)"), ("gsc_impr_prev21_avg", "Google 日均曝光(之前 21 天)"),
              ("gsc_position", "Google 平均排名"), ("bing_in_index", "Bing 已收录"),
              ("bing_impressions", "Bing 曝光"), ("googlebot_7d", "Googlebot 抓取(7 天)"),
              ("bingbot_7d", "Bingbot 抓取(7 天)"), ("baiduspider_7d", "百度蜘蛛抓取(7 天)"),
@@ -882,6 +945,11 @@ def render_md(d: dict, prev: dict | None) -> str:
     out += [f"| {zh} | {m[k]} {_delta(m[k], pm.get(k))} |" for k, zh in METRIC_ZH if m.get(k) is not None]
     sec = d["sections"]
     g = sec.get("gsc") or {}
+    if g.get("daily"):
+        out += ["", f"## Google 每周曝光(近 {len(g['daily'])} 天,按周一开始的自然周;GSC 数据晚 3 天)", "",
+                "| 周 | 天数 | 曝光 | 日均曝光 | 点击 |", "|---|---|---|---|---|"]
+        out += [f"| {w['week']} | {w['days']} | {w['impr']} | {w['impr'] / w['days']:.1f} | {w['clicks']} |"
+                for w in weekly(g["daily"])]
     if g.get("top_queries"):
         out += ["", "## Google 搜索词(28 天)", "", "| 搜索词 | 曝光 | 点击 | 排名 |", "|---|---|---|---|"]
         out += [f"| {x['q']} | {x['impr']} | {x['clicks']} | {x['pos']} |" for x in g["top_queries"][:15]]
