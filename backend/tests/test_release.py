@@ -133,3 +133,15 @@ def test_traditional_pages_noindex_and_no_hreflang(gated_site):
         t = f.read_text(encoding="utf-8")
         assert 'hreflang="zh-Hant" href=' not in t.split("</head>")[0], f"{f.name}:不指向 noindex 的繁体页"
     assert 'class="lang-switch"' in (root / keep).read_text(encoding="utf-8"), "页头的语言切换照常可用"
+
+
+def test_audit_accepts_missing_hreflang_only_while_traditional_is_not_indexed(gated_site):
+    """繁体版整体 noindex 时页面有意不写 hreflang:日报体检不该报「hreflang 不全」;写了一半仍要报。"""
+    from app import seo_monitor as M
+    root, keep = gated_site
+    t = (root / keep).read_text(encoding="utf-8")
+    url = f"{SITE}/{keep}"
+    assert "hreflang 不全(应有 zh-Hans / zh-Hant / x-default 三条)" in M.audit_html(url, t, {})["problems"]
+    assert M.audit_html(url, t, {}, expect_hreflang=False)["problems"] == []
+    half = t.replace("</head>", f'<link rel="alternate" hreflang="zh-Hans" href="{url}">\n</head>', 1)
+    assert any("hreflang 不全" in p for p in M.audit_html(url, half, {}, expect_hreflang=False)["problems"])
