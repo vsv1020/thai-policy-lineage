@@ -98,8 +98,10 @@ def _attr(html: str, tag_re: str, attr: str) -> str | None:
     return a.group(1) if a else None
 
 
-def audit_html(url: str, html: str, headers: dict) -> dict:
-    """单页体检,返回 {problems: [...], thin: bool, title_len, ...}。纯函数,便于测试。"""
+def audit_html(url: str, html: str, headers: dict, expect_hreflang: bool = True) -> dict:
+    """单页体检,返回 {problems: [...], thin: bool, title_len, ...}。纯函数,便于测试。
+    expect_hreflang:繁体版参与收录时页面应有简繁互指的 hreflang;繁体版整体 noindex 时(分批放出,
+    data/policies/index_release.json 的 hant=false)页面有意不写,不算问题,写了也不该只写一半。"""
     probs = []
     title_m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
     title = (title_m.group(1).strip() if title_m else "")
@@ -127,7 +129,7 @@ def audit_html(url: str, html: str, headers: dict) -> dict:
         probs.append(f"<html lang> 不是 {want}({lang_m.group(1) if lang_m else '缺'})")
     if canon:
         alts = set(re.findall(r'<link rel="alternate" hreflang="([^"]+)"', html))
-        if not {"zh-Hans", "zh-Hant", "x-default"} <= alts:
+        if (expect_hreflang or alts) and not {"zh-Hans", "zh-Hant", "x-default"} <= alts:
             probs.append("hreflang 不全(应有 zh-Hans / zh-Hant / x-default 三条)")
     h1 = len(re.findall(r"<h1[\s>]", html, re.I))
     if h1 != 1:
@@ -278,6 +280,8 @@ def pick_pages(urls: list[str], lastmods: dict, state: dict, n: int, today: date
 
 
 def audit_pages(client: httpx.Client, rep: Report, urls: list[str], state: dict) -> dict:
+    from .release import load as release_policy
+    hant_indexed = release_policy().hant          # 繁体版不参与收录时页面不写 hreflang,不算问题
     problems: dict[str, list[str]] = {}
     thin, fail, slow = [], [], []
     for u in urls:
@@ -290,7 +294,7 @@ def audit_pages(client: httpx.Client, rep: Report, urls: list[str], state: dict)
             slow.append(u)
         # 页面里的 canonical 写的是正式域名;本地试跑时按正式域名比对
         a = audit_html(u.replace(rep.site, settings.site_url, 1), r.text,
-                       {k.lower(): v for k, v in r.headers.items()})
+                       {k.lower(): v for k, v in r.headers.items()}, expect_hreflang=hant_indexed)
         if a["problems"]:
             problems[u] = a["problems"]
         if a["thin"]:
