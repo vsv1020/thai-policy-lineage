@@ -202,13 +202,33 @@ def clip(text: str, n: int = 150) -> str:
     return (cut[:soft] if soft >= n * 0.55 else cut[:n - 1]) + "…"
 
 
-def clear_dir(path: Path) -> None:
-    """清空目录内容但保留目录本身(可能是挂载点)。"""
-    path.mkdir(parents=True, exist_ok=True)
-    for f in path.iterdir():
+def sync_dir(root: Path, files: dict[str, str]) -> None:
+    """把目录内容换成 files(相对路径 → 文本),全程不出现「文件暂时不在」的空档。
+
+    服务器是在站点照常服务时重新导出的(deploy/sync.sh → app.refresh)。原先先清空目录再逐个写回,
+    几千个页面写完之前,爬虫抓到还没写回的地址就是 404(2026-11-30 Applebot 在 /zh-hant/ 下遇到 3 个)。
+    现在:内容没变的不动;变了的先写临时文件再原子替换;最后才删掉不该再有的文件。
+    目录本身始终保留(可能是 docker 挂载点,删它会 EBUSY)。
+    """
+    root.mkdir(parents=True, exist_ok=True)
+    keep = set()
+    for rel, text in files.items():
+        path = root / rel
+        keep.add(path)
+        data = text.encode("utf-8")
+        if path.is_dir() and not path.is_symlink():      # 以前是目录、现在是文件
+            shutil.rmtree(path)
+        elif path.is_file() and path.read_bytes() == data:
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f".{path.name}.tmp")
+        tmp.write_bytes(data)
+        os.replace(tmp, path)
+    for f in sorted(root.rglob("*"), key=lambda x: len(x.parts), reverse=True):   # 先子后父
         if f.is_dir() and not f.is_symlink():
-            shutil.rmtree(f)
-        else:
+            if not any(f.iterdir()):
+                f.rmdir()
+        elif f not in keep:
             f.unlink()
 
 
@@ -1713,14 +1733,14 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
         urls = [(u, lm) for u, lm in urls if indexable(u)]
 
         # ── 写盘:渲染全部成功之后才动目录 ──
-        clear_dir(PAGES_DIR)
-        clear_dir(REPO_ROOT / "feed")
+        # 不先清空:站点在服务时重新导出,清空到写完之间的地址会是 404(见 sync_dir)
+        sync_dir(PAGES_DIR, {rel[2:]: t for rel, t in hans.items() if rel.startswith("p/")})
+        sync_dir(REPO_ROOT / "feed", {rel[5:]: t for rel, t in hans.items() if rel.startswith("feed/")})
         for rel, text in hans.items():
-            write(PAGES_DIR / rel[2:] if rel.startswith("p/") else REPO_ROOT / rel, text)
+            if not rel.startswith(("p/", "feed/")):
+                write(REPO_ROOT / rel, text)
         if hant_pages is not None:
-            clear_dir(hant_root)
-            for rel, text in hant_pages.items():
-                write(hant_root / rel, text)
+            sync_dir(hant_root, hant_pages)
 
         (SITE_DIR / "collections.json").write_text(json.dumps(
             {"topics": topic_pages, "who": who_pages}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
