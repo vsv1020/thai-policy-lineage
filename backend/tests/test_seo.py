@@ -97,16 +97,44 @@ def test_build_is_reproducible(built):
     assert before == after, "同样的数据两次导出必须逐字节一致,否则 CI 漂移检查会误报"
 
 
-def test_clear_dir_keeps_directory_itself(tmp_path):
-    """生产环境 p/ 是 docker 挂载点:只能清内容,删目录本身会 EBUSY 让容器起不来。"""
+def test_sync_dir_keeps_directory_itself(tmp_path):
+    """生产环境 p/ 是 docker 挂载点:只能换内容,删目录本身会 EBUSY 让容器起不来。"""
     d = tmp_path / "p"
     (d / "sub").mkdir(parents=True)
+    (d / "old").mkdir()
     (d / "stale.html").write_text("x")
+    (d / "old" / "gone.html").write_text("x")
     (d / "sub" / "x.html").write_text("x")
     ino = d.stat().st_ino
-    seo.clear_dir(d)
+    seo.sync_dir(d, {"a.html": "甲", "sub/x.html": "y"})
     assert d.is_dir() and d.stat().st_ino == ino, "目录本身必须保留(同一个 inode)"
-    assert list(d.iterdir()) == []
+    assert sorted(str(p.relative_to(d)) for p in d.rglob("*")) == ["a.html", "sub", "sub/x.html"]
+    assert (d / "a.html").read_text(encoding="utf-8") == "甲" and (d / "sub" / "x.html").read_text() == "y"
+    seo.sync_dir(d, {})
+    assert d.is_dir() and list(d.iterdir()) == []
+
+
+def test_sync_dir_never_leaves_a_page_missing(monkeypatch, tmp_path):
+    """站点在服务时重新导出:已有的页面在整个过程中必须一直读得到(原先先清空再写,中途是 404)。"""
+    d = tmp_path / "p"
+    d.mkdir()
+    (d / "a.html").write_text("old")
+    (d / "b.html").write_text("same")
+    stat_b = (d / "b.html").stat()
+    seen = []
+    real = seo.os.replace
+
+    def replace(src, dst):
+        seen.append(sorted(p.name for p in d.glob("[!.]*.html")))
+        real(src, dst)
+
+    monkeypatch.setattr(seo.os, "replace", replace)
+    seo.sync_dir(d, {"a.html": "new", "b.html": "same", "c.html": "c"})
+    assert seen and all({"a.html", "b.html"} <= set(names) for names in seen)
+    assert (d / "a.html").read_text() == "new"
+    after_b = (d / "b.html").stat()
+    assert (after_b.st_ino, after_b.st_mtime_ns) == (stat_b.st_ino, stat_b.st_mtime_ns), "内容没变的文件不重写"
+    assert not list(d.glob(".*")), "不留临时文件"
 
 
 def test_build_never_removes_pages_dir(monkeypatch, tmp_path):
