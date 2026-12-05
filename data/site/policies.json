@@ -1,7 +1,7 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-04T07:10:46+07:00",
+ "updated_at": "2026-12-05T07:07:52+07:00",
  "stats": {
   "total": 2664,
   "research": 0,
@@ -137,12 +137,6 @@
   }
  ],
  "calendar": [
-  {
-   "date": "2026-12-04",
-   "text": "海事厅公告第8/2569号：关于油轮货油舱防火焰进入装置的设计、测试 · 生效",
-   "uid": "TH-GAZ-20260216-8-2569",
-   "kind": "document"
-  },
   {
    "date": "2026-12-20",
    "text": "财政部关于所得税与增值税的公告（第863号）：依据《税法典》第47条 · 生效",
