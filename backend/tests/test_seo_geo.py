@@ -496,7 +496,8 @@ def test_conventional_crawler_paths_redirect_instead_of_404():
     from app.main import app
     with TestClient(app) as c:
         for path, dst in (("/favicon.ico", "/favicon.svg"), ("/feed", "/feed.xml"), ("/feed/", "/feed.xml"),
-                          ("/rss.xml", "/feed.xml")):
+                          ("/rss.xml", "/feed.xml"), ("/sitemaps.xml", "/sitemap.xml"),
+                          ("/sitemap_index.xml", "/sitemap.xml")):
             r = c.get(path, follow_redirects=False)
             assert r.status_code == 301 and r.headers["location"] == dst, path
         assert c.get("/comments/feed/", follow_redirects=False).status_code == 410

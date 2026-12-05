@@ -183,9 +183,11 @@ def admin_page() -> FileResponse:
 # 爬虫按惯例会探测的地址:给它们指到真实文件,而不是在抓取报告里留一串 404
 # (/favicon.ico 是浏览器与 Google 的默认图标地址;/feed 是 WordPress 等博客的订阅地址)
 # /zh-hant 不带斜杠时会先被下面的 /{name} 接住(返回 404),这里显式 301 到繁体首页
+# /sitemaps.xml、/sitemap_index.xml 是 Bingbot 等按别的站的习惯猜的 sitemap 地址,本站只有 /sitemap.xml
 CONVENTIONAL_REDIRECTS = {"/favicon.ico": "/favicon.svg", "/zh-hant": "/zh-hant/",
                           "/feed": "/feed.xml", "/feed/": "/feed.xml",
-                          "/rss": "/feed.xml", "/rss.xml": "/feed.xml", "/atom.xml": "/feed.xml"}
+                          "/rss": "/feed.xml", "/rss.xml": "/feed.xml", "/atom.xml": "/feed.xml",
+                          "/sitemaps.xml": "/sitemap.xml", "/sitemap_index.xml": "/sitemap.xml"}
 
 
 @app.get("/favicon.ico", include_in_schema=False)
@@ -195,6 +197,8 @@ CONVENTIONAL_REDIRECTS = {"/favicon.ico": "/favicon.svg", "/zh-hant": "/zh-hant/
 @app.get("/rss", include_in_schema=False)
 @app.get("/rss.xml", include_in_schema=False)
 @app.get("/atom.xml", include_in_schema=False)
+@app.get("/sitemaps.xml", include_in_schema=False)
+@app.get("/sitemap_index.xml", include_in_schema=False)
 def conventional_redirect(request: Request) -> RedirectResponse:
     return RedirectResponse(CONVENTIONAL_REDIRECTS[request.url.path], status_code=301)
 
