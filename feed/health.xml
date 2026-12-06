@@ -5,8 +5,16 @@
   <link href="https://www.thaipolicy.com/feed/health.xml" rel="self"/>
   <link href="https://www.thaipolicy.com/p/topic/health.html"/>
   <id>https://www.thaipolicy.com/feed/health.xml</id>
-  <updated>2026-11-17T00:00:00+07:00</updated>
+  <updated>2026-12-01T00:00:00+07:00</updated>
   <author><name>政策脉络 · 泰国</name></author>
+  <entry>
+    <title>内阁会议审议参议院关于PM 2.5粉尘问题动议的结果</title>
+    <link href="https://www.thaipolicy.com/p/th-cabx-20261201-pm-2-5.html"/>
+    <id>https://www.thaipolicy.com/p/th-cabx-20261201-pm-2-5.html</id>
+    <updated>2026-12-01T00:00:00+07:00</updated>
+    <category term="医疗"/>
+    <summary>内阁于2026年12月1日会议决定，知悉自然资源与环境部就参议院PM 2.5粉尘问题动议提交的审议结果，并转告参议院秘书处。该文件为内阁秘书处致参议院秘书长的通报函，说明后续由自然资源与环境部直接向参议院秘书处提交审议结果。</summary>
+  </entry>
   <entry>
     <title>北部地区自来水质量监管</title>
     <link href="https://www.thaipolicy.com/p/th-cabx-20261117-7766132983.html"/>
@@ -398,13 +406,5 @@
     <updated>2026-04-09T00:00:00+07:00</updated>
     <category term="医疗"/>
     <summary>该命令撤销此前对Chure Victory (Thailand)有限公司一款UVC辐射商品（Gaabor品牌CW-10E01A型号除螨吸尘器）的临时销售禁令。该公司已向消费者保护委员会办公室申请对该产品进行检测，检测结果显示其紫外线辐射对眼睛和皮肤的暴露限值符合规定标准。因此，委员会决定自命令生效之日起，允许该公司销售、生产、进口或为销售而进口该款产品。</summary>
-  </entry>
-  <entry>
-    <title>商品与服务安全委员会命令第5/2569号：撤销对Baby Gift（泰国）有限公司UVC辐射商品或设备的销售禁令</title>
-    <link href="https://www.thaipolicy.com/p/th-gaz-20260409-5-2569-uvc.html"/>
-    <id>https://www.thaipolicy.com/p/th-gaz-20260409-5-2569-uvc.html</id>
-    <updated>2026-04-09T00:00:00+07:00</updated>
-    <category term="医疗"/>
-    <summary>该命令撤销此前对Baby Gift（泰国）有限公司旗下1类UVC辐射商品（PRINCE&amp;PRINCESS品牌UV Tech型号紫外线烘干机）的临时销售禁令。该公司已向消费者保护委员会办公室提交检测，结果显示紫外线辐射对眼睛和皮肤的伤害限值符合规定标准。自本命令生效之日起，该公司可继续销售、生产、进口该类商品。</summary>
   </entry>
 </feed>

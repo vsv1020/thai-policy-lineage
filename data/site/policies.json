@@ -1,12 +1,12 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-05T07:07:52+07:00",
+ "updated_at": "2026-12-06T07:07:47+07:00",
  "stats": {
-  "total": 2664,
+  "total": 2672,
   "research": 0,
   "demo": 0,
-  "with_points": 2541,
+  "with_points": 2549,
   "date_from": "2023-06-02",
   "date_to": "2026-12-01",
   "gazette_to": "2026-04-22",
@@ -15,12 +15,12 @@
    {
     "id": "biz",
     "zh": "公司投资",
-    "n": 814
+    "n": 818
    },
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 549
+    "n": 552
    },
    {
     "id": "customs",
@@ -35,7 +35,7 @@
    {
     "id": "health",
     "zh": "医疗",
-    "n": 238
+    "n": 239
    },
    {
     "id": "labor",
@@ -68,15 +68,15 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.09,
-   "n": 119,
+   "score": 0.07,
+   "n": 125,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
-   "score": 0.12,
-   "n": 59,
+   "score": 0.1,
+   "n": 62,
    "direction": "neutral"
   },
   {
@@ -101,18 +101,18 @@
    "direction": "tight"
   },
   {
+   "domain": "health",
+   "label": "医疗",
+   "score": -0.16,
+   "n": 20,
+   "direction": "tight"
+  },
+  {
    "domain": "labor",
    "label": "劳工用工",
    "score": 0.24,
    "n": 20,
    "direction": "loose"
-  },
-  {
-   "domain": "health",
-   "label": "医疗",
-   "score": -0.17,
-   "n": 19,
-   "direction": "tight"
   },
   {
    "domain": "digital",
@@ -157,6 +157,185 @@
   }
  ],
  "policies": [
+  {
+   "uid": "TH-CABX-20261201-0DF395F8F7",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "关于在春武里府是拉差县考坎颂镇辖区内征用土地范围的法令草案",
+   "title_th": "ร่างพระราชกฤษฎีกากำหนดเขตที่ดินที่จะเวนคืน ในท้องที่ตำบลเขาคันทรง อำเภอศรีราชา จังหวัดชลบุรี พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月1日批准交通部提交的征用土地范围法令草案原则,该草案拟在春武里府是拉差县考坎颂镇辖区内征用土地。内阁同时要求交通部考虑文化部的意见,并将草案送交法律委员会办公室审查后继续办理。",
+   "key_points": [
+    "内阁批准交通部提交的征用土地范围法令草案原则",
+    "征用范围位于春武里府是拉差县考坎颂镇",
+    "草案送法律委员会办公室审查后继续办理",
+    "要求交通部考虑文化部提出的意见"
+   ],
+   "org": "内阁 · 交通部 (MOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416894",
+   "doc_no_label": "文号",
+   "legal_form": "皇家法令 · พ.ร.ฎ. 层级",
+   "stability": 4,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416894_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261201-27D364E77B",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "（草案）关于救助受菠萝枯萎病疫情影响菠萝种植户的政策建议",
+   "title_th": "(ร่าง) ข้อเสนอเชิงนโยบายเพื่อช่วยเหลือเกษตรกรผู้ปลูกสับปะรดที่ได้รับผลกระทบจากการแพร่ระบาดของโรคเหี่ยวในสัปปะรด",
+   "summary_zh": "内阁于2026年12月1日会议决议,知悉（草案）关于救助受菠萝枯萎病疫情影响菠萝种植户的政策建议,并责成农业与合作社部会同相关机构共同审议,同时纳入高等教育、科学、研究与创新部、商务部、公共卫生部及国家经济与社会发展委员会办公室的补充意见,以便酌情推进。该文件为政策建议的审议阶段,尚未规定具体救助措施、金额或期限。",
+   "key_points": [
+    "内阁知悉救助菠萝种植户的政策建议草案",
+    "责成农业与合作社部牵头会同相关机构审议",
+    "须纳入高教科研创新部、商务部、卫生部及国家经社委办意见",
+    "文件未规定具体救助金额、措施或期限"
+   ],
+   "org": "内阁 · 农业与合作社部 (MOAC) · 商务部 (MOC) · 公共卫生部 (MOPH) · 工业部 (MOI-IND) · 高等教育、科学、研究与创新部 (MHESI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "农业与合作社部 (MOAC) · 商务部 (MOC) · 公共卫生部 (MOPH) · 工业部 (MOI-IND) · 高等教育、科学、研究与创新部 (MHESI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416913",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416913_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "sme",
+     "party_id": "sme",
+     "stance": "neutral",
+     "label": "中小企业"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261201-48931654D4",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "tight",
+   "title_zh": "关于曼谷市工程局各区办公室建筑许可证发放的政府反腐败措施",
+   "title_th": "มาตรการป้องกันและปราบปรามการทุจริตในภาครัฐเกี่ยวกับการออกใบอนุญาตก่อสร้างอาคารของสำนักงานเขต สำนักการโยธา กรุงเทพมหานคร",
+   "summary_zh": "内阁于2026年12月1日通过决议，批准国家反腐败委员会提出的、针对曼谷市工程局各区办公室建筑许可证发放环节的政府反腐败措施。决议要求曼谷市、内政部、国家反腐败委员会及其他相关机构，研究法律事务委员会办公室的观察意见以及曼谷市的建议，并在各自职责范围内落实。总理府秘书处已将此事通知相关机构。",
+   "key_points": [
+    "内阁批准国家反腐败委员会提出的建筑许可证发放反腐败措施",
+    "曼谷市、内政部、国家反腐败委员会等相关机构须研究法律事务委员会办公室的观察意见",
+    "相关机构还须研究曼谷市提出的建议，并在各自职责范围内落实"
+   ],
+   "org": "内阁 · 国家反腐败委员会 (NACC) · 曼谷市 (BMA) · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "国家反腐败委员会 (NACC) · 曼谷市 (BMA) · 内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416907",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416907_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "constrain",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
   {
    "uid": "TH-CABX-20261201-5-2560",
    "issue_id": null,
@@ -215,6 +394,62 @@
      "party_id": "local_government",
      "stance": "neutral",
      "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261201-6-GMS-28",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "大湄公河次区域六国(GMS)经济合作计划第28次部长级会议成果文件",
+   "title_th": "เอกสารผลลัพธ์การประชุมระดับรัฐมนตรีแผนงานความร่วมมือทางเศรษฐกิจในอนุภูมิภาคลุ่มแม่น้ำโขง 6 ประเทศ (GMS) ครั้งที่ 28",
+   "summary_zh": "内阁于2026年12月1日会议通过国家经济与社会发展委员会办公室提交的GMS第28次部长级会议成果文件共3份。如日后需对成果文件作不影响实质内容、不违背内阁原则的补充修改,可先行办理,但须事后报内阁知悉,并按2026年5月26日内阁决议说明理由、必要性与泰国所获利益。国家经济与社会发展委员会办公室及相关机构须一并考虑预算办公室的意见。",
+   "key_points": [
+    "内阁通过GMS第28次部长级会议成果文件共3份",
+    "成果文件如需补充修改,须不影响实质内容且不违背内阁原则",
+    "修改后须报内阁知悉,并说明理由、必要性与泰国所获利益",
+    "相关机构须考虑预算办公室的意见并跟进落实"
+   ],
+   "org": "内阁 · 总理府 (OPM)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "总理府 (OPM)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416886",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416886_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
     }
    ],
    "featured": true
@@ -287,6 +522,62 @@
    "featured": true
   },
   {
+   "uid": "TH-CABX-20261201-6D50D337FE",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "关于确定联合票务系统经营许可证费用及豁免费用的部令草案",
+   "title_th": "ร่างกฎกระทรวงกำหนดค่าธรรมเนียมและยกเว้นค่าธรรมเนียมใบอนุญาตประกอบกิจการระบบตั๋วร่วม พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月1日批准交通部提交的部令草案原则,该草案依据《联合票务系统管理法》规定联合票务系统经营许可证的收费与豁免。内阁要求交交通部尽快推进该法各项次级法规的制定,并将草案送交法律委员会办公室紧急审议,同时要求交通部采纳国家经济与社会发展委员会的意見。",
+   "key_points": [
+    "内阁批准联合票务系统经营许可证费用部令草案原则",
+    "草案规定许可证费用标准及豁免情形",
+    "草案送法律委员会办公室紧急审议",
+    "要求交通部尽快出台该法各项次级法规"
+   ],
+   "org": "内阁 · 交通部 (MOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416906",
+   "doc_no_label": "文号",
+   "legal_form": "部令 · กฎ 层级",
+   "stability": 3,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416906_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    }
+   ],
+   "featured": true
+  },
+  {
    "uid": "TH-CABX-20261201-80E03351CD",
    "issue_id": null,
    "date": "2026-12-01",
@@ -349,6 +640,68 @@
    "featured": true
   },
   {
+   "uid": "TH-CABX-20261201-9811B4329D",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "tight",
+   "title_zh": "关于规定住宅及类似用途带过流保护装置的剩余电流断路器工业产品须符合标准的部令草案",
+   "title_th": "ร่างกฎกระทรวงกำหนดให้ผลิตภัณฑ์อุตสาหกรรมเครื่องตัดวงจรกระแสเหลือแบบมีอุปกรณ์ป้องกันกระแสเกินสำหรับใช้ในที่อยู่อาศัยและใช้ในลักษณะที่คล้ายกันต้องเป็นไปตามมาตรฐาน พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月1日通过工业部提交的部令草案,规定住宅及类似用途的带过流保护装置的剩余电流断路器(漏电断路器)工业产品必须符合指定标准。该草案经法律委员会办公室和消费者保护委员会办公室审议,下一步由工业部长签署并刊登公报后生效。具体标准编号、生效日期等待刊登文本确认。",
+   "key_points": [
+    "内阁通过草案,要求住宅用带过流保护的剩余电流断路器符合工业标准",
+    "适用对象为生产及进口该类电气产品的经营者",
+    "由工业部长签署后在公报公布生效",
+    "具体标准编号与生效日期待刊登文本确认"
+   ],
+   "org": "内阁 · 工业部 (MOI-IND) · 商品与服务安全委员会",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "工业部 (MOI-IND) · 商品与服务安全委员会",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416883",
+   "doc_no_label": "文号",
+   "legal_form": "部令 · กฎ 层级",
+   "stability": 3,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416883_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    },
+    {
+     "id": "importer",
+     "party_id": "importer",
+     "stance": "constrain",
+     "label": "进口商与经销商"
+    }
+   ],
+   "featured": true
+  },
+  {
    "uid": "TH-CABX-20261201-A5F829C20C",
    "issue_id": null,
    "date": "2026-12-01",
@@ -404,6 +757,62 @@
    "featured": true
   },
   {
+   "uid": "TH-CABX-20261201-D10D48A7A2",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "loose",
+   "title_zh": "（草案）政策建议：因外国武装力量（泰国—柬埔寨）行为对农民实施救济、恢复与安全保障的措施",
+   "title_th": "(ร่าง) ข้อเสนอเชิงนโยบาย มาตรการเยียวยา ฟื้นฟู และคุ้มครองความมั่นคงของเกษตรกรอันเนื่องมาจากกระทำของกองกำลังนอกประเทศ (ไทย-กัมพูชา)",
+   "summary_zh": "内阁于2026年12月1日决议知悉该政策建议草案，内容为因外国武装力量（泰国—柬埔寨）行为而对农民实施救济、恢复与安全保障。内阁指定内政部为主责机关，与国防部及其他相关机关共同审议，并纳入旅游与体育部、农业与合作社部、自然资源与环境部、商务部、公共卫生部、工业部、国家经济与社会发展委员会办公室及国家土地政策委员会办公室的意见。",
+   "key_points": [
+    "内阁知悉因外国武装力量（泰国—柬埔寨）行为对农民救济与恢复的政策建议草案",
+    "指定内政部为主责机关，与国防部及相关机关共同审议",
+    "要求纳入旅游与体育部、农业与合作社部、商务部等多个部门的意见",
+    "由内政部视必要与适当性继续推进落实"
+   ],
+   "org": "内阁 · 内政部 (MOI) · 农业与合作社部 (MOAC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI) · 农业与合作社部 (MOAC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416890",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416890_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261201-DA870BB2CB",
    "issue_id": null,
    "date": "2026-12-01",
@@ -456,7 +865,7 @@
      "label": "本地雇主"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261201-DC76FE7BB9",
@@ -511,7 +920,62 @@
      "label": "府级与地方政府"
     }
    ],
-   "featured": true
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261201-PM-2-5",
+   "issue_id": null,
+   "date": "2026-12-01",
+   "domain": "health",
+   "domain_label": "医疗",
+   "direction": "neutral",
+   "title_zh": "内阁会议审议参议院关于PM 2.5粉尘问题动议的结果",
+   "title_th": "ผลการพิจารณาญัตติ เรื่อง ปัญหาฝุ่น PM 2.5 ของวุฒิสภา",
+   "summary_zh": "内阁于2026年12月1日会议决定，知悉自然资源与环境部就参议院PM 2.5粉尘问题动议提交的审议结果，并转告参议院秘书处。该文件为内阁秘书处致参议院秘书长的通报函，说明后续由自然资源与环境部直接向参议院秘书处提交审议结果。",
+   "key_points": [
+    "内阁于2026年12月1日会议知悉自然资源与环境部对参议院PM 2.5动议的审议结果",
+    "审议结果由自然资源与环境部直接提交参议院秘书处",
+    "内阁秘书处负责将结果转告参议院秘书处"
+   ],
+   "org": "内阁 · 自然资源与环境部 (MNRE)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "自然资源与环境部 (MNRE)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416888",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "待刊公报后生效",
+   "status": "draft",
+   "status_label": "待刊公报",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416888_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-01",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "neutral",
+     "label": "外籍长居个人"
+    }
+   ],
+   "featured": false
   },
   {
    "uid": "TH-BOI-20261124-139724",
@@ -574,7 +1038,7 @@
      "label": "外资投资者"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-0E351DDE5B",
@@ -636,7 +1100,7 @@
      "label": "进口商与经销商"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-10-2569-2569",
@@ -698,7 +1162,7 @@
      "label": "外资投资者"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-1749979E43",
@@ -766,7 +1230,7 @@
      "label": "府级与地方政府"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261124-22-3-MCCPS",

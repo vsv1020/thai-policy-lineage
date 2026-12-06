@@ -5,8 +5,16 @@
   <link href="https://www.thaipolicy.com/zh-hant/feed/health.xml" rel="self"/>
   <link href="https://www.thaipolicy.com/zh-hant/p/topic/health.html"/>
   <id>https://www.thaipolicy.com/zh-hant/feed/health.xml</id>
-  <updated>2026-11-17T00:00:00+07:00</updated>
+  <updated>2026-12-01T00:00:00+07:00</updated>
   <author><name>政策脈絡 · 泰國</name></author>
+  <entry>
+    <title>內閣會議審議參議院關於PM 2.5粉塵問題動議的結果</title>
+    <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20261201-pm-2-5.html"/>
+    <id>https://www.thaipolicy.com/zh-hant/p/th-cabx-20261201-pm-2-5.html</id>
+    <updated>2026-12-01T00:00:00+07:00</updated>
+    <category term="醫療"/>
+    <summary>內閣於2026年12月1日會議決定，知悉自然資源與環境部就參議院PM 2.5粉塵問題動議提交的審議結果，並轉告參議院秘書處。該文件為內閣秘書處致參議院秘書長的通報函，說明後續由自然資源與環境部直接向參議院秘書處提交審議結果。</summary>
+  </entry>
   <entry>
     <title>北部地區自來水質量監管</title>
     <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20261117-7766132983.html"/>
@@ -398,13 +406,5 @@
     <updated>2026-04-09T00:00:00+07:00</updated>
     <category term="醫療"/>
     <summary>該命令撤銷此前對Chure Victory (Thailand)有限公司一款UVC輻射商品（Gaabor品牌CW-10E01A型號除蟎吸塵器）的臨時銷售禁令。該公司已向消費者保護委員會辦公室申請對該產品進行檢測，檢測結果顯示其紫外線輻射對眼睛和皮膚的暴露限值符合規定標準。因此，委員會決定自命令生效之日起，允許該公司銷售、生產、進口或為銷售而進口該款產品。</summary>
-  </entry>
-  <entry>
-    <title>商品與服務安全委員會命令第5/2569號：撤銷對Baby Gift（泰國）有限公司UVC輻射商品或設備的銷售禁令</title>
-    <link href="https://www.thaipolicy.com/zh-hant/p/th-gaz-20260409-5-2569-uvc.html"/>
-    <id>https://www.thaipolicy.com/zh-hant/p/th-gaz-20260409-5-2569-uvc.html</id>
-    <updated>2026-04-09T00:00:00+07:00</updated>
-    <category term="醫療"/>
-    <summary>該命令撤銷此前對Baby Gift（泰國）有限公司旗下1類UVC輻射商品（PRINCE&amp;PRINCESS品牌UV Tech型號紫外線烘乾機）的臨時銷售禁令。該公司已向消費者保護委員會辦公室提交檢測，結果顯示紫外線輻射對眼睛和皮膚的傷害限值符合規定標準。自本命令生效之日起，該公司可繼續銷售、生產、進口該類商品。</summary>
   </entry>
 </feed>

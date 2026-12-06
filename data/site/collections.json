@@ -3,7 +3,7 @@
   {
    "id": "land-property",
    "zh": "土地与房产",
-   "n": 119,
+   "n": 120,
    "href": "p/t/land-property.html",
    "date": "2026-12-01"
   },
@@ -110,49 +110,49 @@
   {
    "id": "consumer",
    "zh": "消费者",
-   "n": 607,
+   "n": 608,
    "href": "p/who/consumer.html",
    "date": "2026-12-01"
   },
   {
    "id": "foreign_company",
    "zh": "外资企业",
-   "n": 1624,
+   "n": 1626,
    "href": "p/who/foreign_company.html",
    "date": "2026-12-01"
   },
   {
    "id": "foreign_investor",
    "zh": "外资投资者",
-   "n": 752,
+   "n": 754,
    "href": "p/who/foreign_investor.html",
    "date": "2026-12-01"
   },
   {
    "id": "foreign_resident",
    "zh": "外籍长居个人",
-   "n": 579,
+   "n": 580,
    "href": "p/who/foreign_resident.html",
    "date": "2026-12-01"
   },
   {
    "id": "importer",
    "zh": "进口商与经销商",
-   "n": 390,
+   "n": 391,
    "href": "p/who/importer.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   },
   {
    "id": "local_government",
    "zh": "府级与地方政府",
-   "n": 460,
+   "n": 463,
    "href": "p/who/local_government.html",
    "date": "2026-12-01"
   },
   {
    "id": "sme",
    "zh": "中小企业",
-   "n": 301,
+   "n": 302,
    "href": "p/who/sme.html",
    "date": "2026-12-01"
   },
