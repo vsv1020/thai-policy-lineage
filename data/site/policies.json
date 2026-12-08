@@ -1,7 +1,7 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-07T07:08:07+07:00",
+ "updated_at": "2026-12-08T07:07:46+07:00",
  "stats": {
   "total": 2672,
   "research": 0,
@@ -68,22 +68,22 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.07,
-   "n": 125,
+   "score": 0.04,
+   "n": 114,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
-   "score": 0.1,
-   "n": 62,
+   "score": 0.09,
+   "n": 59,
    "direction": "neutral"
   },
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.45,
-   "n": 46,
+   "score": 0.42,
+   "n": 44,
    "direction": "loose"
   },
   {
@@ -96,22 +96,22 @@
   {
    "domain": "customs",
    "label": "海关贸易",
-   "score": -0.25,
-   "n": 25,
+   "score": -0.28,
+   "n": 24,
    "direction": "tight"
   },
   {
    "domain": "health",
    "label": "医疗",
-   "score": -0.16,
-   "n": 20,
+   "score": -0.21,
+   "n": 18,
    "direction": "tight"
   },
   {
    "domain": "labor",
    "label": "劳工用工",
-   "score": 0.24,
-   "n": 20,
+   "score": 0.22,
+   "n": 18,
    "direction": "loose"
   },
   {
@@ -124,8 +124,8 @@
   {
    "domain": "visa",
    "label": "签证居留",
-   "score": 0.38,
-   "n": 9,
+   "score": 0.41,
+   "n": 8,
    "direction": "loose"
   },
   {
