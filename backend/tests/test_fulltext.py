@@ -326,3 +326,44 @@ def test_cabinet_resolution_keeps_effective_date_after_resolution():
     later = E.apply_enrichment(json.loads(json.dumps(rec)), {**out, "effective_date": "2026-11-01"},
                                E._vocab(), "m", basis="fulltext")
     assert later["dates"]["effective_from"] == "2026-11-01"
+
+
+# ---------- 一条记录附多个官方 PDF:第一个读不出时换下一个 ----------
+
+def _cabinet(notes, **prov):
+    rec = E.apply_enrichment(_raw(uid="TH-CABX-20260113-32"), GOOD, E._vocab(), "m")
+    rec["provenance"] = {**rec["provenance"], "pipeline": "cabinet_json", **prov}
+    rec["sources"] = [{"role": "official", "url": f"https://resolution.soc.go.th/PDF_UPLOAD/2569/P_1_{i}.pdf",
+                       "note": f"决议附件:P_1_{i}.pdf ({n})"} for i, n in enumerate(notes, 1)]
+    return rec
+
+
+def test_cabinet_fallback_only_uses_secretariat_letters():
+    rec = _cabinet(["นร 0505/904", "นร 0505/ว(ล)905", "คค (ปคร) 0203/337"])
+    assert [u[-7:] for u in E.fulltext_urls(rec)] == ["1_1.pdf", "1_2.pdf"], "提案部委的来文不是决议结果,不当正文"
+    assert E.fulltext_urls({"sources": [{"role": "official", "url": "https://example.com/a.pdf"}]}) == []
+    gaz = {"sources": [{"role": "official", "url": f"https://x.go.th/{i}.pdf"} for i in range(5)]}
+    assert len(E.fulltext_urls(gaz)) == E.FULLTEXT_MAX_FILES
+
+
+def test_fetch_falls_back_to_next_pdf():
+    rec = _cabinet(["นร 0505/1", "นร 0505/2", "นร 0505/3"])
+    tried = []
+
+    def fetch_one(one, url):
+        tried.append(url)
+        assert [s["url"] for s in one["sources"]] == [url]
+        return (THAI, "ocr") if url.endswith("_2.pdf") else ("", "")
+
+    assert E.fetch_first_readable(rec, fetch_one) == (THAI, "ocr")
+    assert [u[-7:] for u in tried] == ["1_1.pdf", "1_2.pdf"], "读到就停,不多下载"
+    assert E.fetch_first_readable(rec, lambda one, url: ("", "")) == ("", "")
+
+
+def test_records_with_alternative_pdfs_get_one_more_round():
+    spent = {"fulltext_attempts": E.UPGRADE_MAX_ATTEMPTS}
+    assert E.needs_fulltext_upgrade(_cabinet(["นร 0505/1", "นร 0505/2"], **spent)), "此前几轮只试过第一份"
+    assert not E.needs_fulltext_upgrade(_cabinet(["นร 0505/1", "นร 0505/2"],
+                                                 fulltext_attempts=E.UPGRADE_MAX_ATTEMPTS + 1))
+    assert not E.needs_fulltext_upgrade(_cabinet(["นร 0505/1"], **spent))
+    assert not E.needs_fulltext_upgrade(_cabinet(["นร 0505/1", "คค 0203/337"], **spent))
