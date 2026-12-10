@@ -96,6 +96,7 @@ def _vocab() -> dict:
 
 EFFECTIVE_RULES = ["none", "on_publication", "day_after_publication", "explicit_date"]
 UPGRADE_MAX_ATTEMPTS = 3     # 正文拿不到的条目最多重试几轮,之后不再占用每日额度
+FULLTEXT_MAX_FILES = 3       # 一条记录最多试几个官方 PDF(第一个读不出时换下一个)
 
 
 def output_schema(v: dict) -> dict:
@@ -146,15 +147,41 @@ def vocab_brief(v: dict) -> str:
     return "\n".join(lines)
 
 
+def fulltext_urls(rec: dict) -> list[str]:
+    """正文可以从哪几个官方 PDF 读,按尝试顺序;第一个读不出(扫描质量差、OCR 超时、链接失效)再换下一个。
+
+    内阁决议一条常附三份函件,早先只读第一份:它读不出,整条就只能凭标题写摘要,尽管另外两份多半读得出。
+    决议的备选只认内阁秘书处自己发的函(文号以 นร 开头,即决议确认函与通函);提案部委的来文(กค、คค……)
+    写的是提请事项而不是决议结果,不拿来当正文。"""
+    from .fulltext import pdf_url
+    first = pdf_url(rec)
+    if not first:
+        return []
+    urls = [first]
+    cabinet = (rec.get("provenance") or {}).get("pipeline") == "cabinet_json"
+    for s in rec.get("sources") or []:
+        url = pdf_url({"sources": [s]})
+        if not url or url in urls:
+            continue
+        if cabinet and "(นร " not in (s.get("note") or ""):
+            continue
+        urls.append(url)
+    return urls[:FULLTEXT_MAX_FILES]
+
+
+def upgrade_attempt_limit(rec: dict) -> int:
+    """重做最多试几轮。有备选 PDF 的多给一轮:它们此前的几轮都只试了第一份。"""
+    return UPGRADE_MAX_ATTEMPTS + (1 if len(fulltext_urls(rec)) > 1 else 0)
+
+
 def needs_fulltext_upgrade(rec: dict) -> bool:
     """早先只凭标题翻译的相关条目:有 PDF 原文、还没用正文重做过、重试没超过上限。"""
-    from .fulltext import pdf_url
     prov = rec.get("provenance") or {}
     return (bool((rec.get("titles") or {}).get("zh")) and not (rec.get("flags") or {}).get("skip")
             and not (rec.get("flags") or {}).get("red_line")
             and bool(prov.get("enriched_by")) and prov.get("summary_basis") != "fulltext"
-            and int(prov.get("fulltext_attempts", 0) or 0) < UPGRADE_MAX_ATTEMPTS
-            and bool(pdf_url(rec)))
+            and bool(fulltext_urls(rec))
+            and int(prov.get("fulltext_attempts", 0) or 0) < upgrade_attempt_limit(rec))
 
 
 def is_pending(rec: dict) -> bool:
@@ -509,11 +536,25 @@ def _default_fetcher():
     if not settings.enrich_fulltext:
         return None
     from .collect import direct_client, needs_egress, source_client
-    from .fulltext import fetch_fulltext, pdf_url
+    from .fulltext import fetch_fulltext
     headers = {"User-Agent": "ThaiPolicyLineage/1.0 (+https://www.thaipolicy.com)"}
     proxied, direct = source_client(headers), direct_client(headers)
     # 公报、决议的 PDF 经泰国出口;税务厅、BOI 的 PDF 直连
-    return lambda rec: fetch_fulltext(rec, proxied if needs_egress(pdf_url(rec)) else direct)
+    return lambda rec: fetch_first_readable(
+        rec, lambda one, url: fetch_fulltext(one, proxied if needs_egress(url) else direct))
+
+
+def fetch_first_readable(rec: dict, fetch_one) -> tuple[str, str]:
+    """按 fulltext_urls 的顺序逐个读,返回第一个读得出的 (正文, 方式);都读不出返回 ("", "")。
+    fetch_one(只含这一个 PDF 的记录, url) -> (正文, 方式)。"""
+    urls = fulltext_urls(rec)
+    if not urls:
+        return fetch_one(rec, "")              # 没有 PDF:交给 fetch_fulltext 记一笔「没有官方 PDF 链接」
+    for url in urls:
+        text, how = fetch_one({**rec, "sources": [{"role": "official", "url": url}]}, url)
+        if text:
+            return text, how
+    return "", ""
 
 
 def run_enrichment(limit: int | None = None, dry_run: bool = False, client=None,
