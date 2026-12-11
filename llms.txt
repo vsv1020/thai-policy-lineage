@@ -12,22 +12,22 @@
 
 ## 按领域浏览
 
-- [泰国公司投资政策](https://www.thaipolicy.com/p/topic/biz.html): 公司设立、外资准入、投资促进(BOI)与营商规则;818 条,最新 2026-12-01
-- [泰国房产土地政策](https://www.thaipolicy.com/p/topic/land.html): 土地、公寓、建筑与城市规划;552 条,最新 2026-12-01
-- [泰国海关贸易政策](https://www.thaipolicy.com/p/topic/customs.html): 进出口管制、配额、关税与贸易救济;278 条,最新 2026-11-24
-- [泰国金融外汇政策](https://www.thaipolicy.com/p/topic/finance.html): 银行、证券、保险、外汇与支付;271 条,最新 2026-11-24
-- [泰国医疗政策](https://www.thaipolicy.com/p/topic/health.html): 药品、食品、医疗器械、医疗服务与卫生管理;239 条,最新 2026-12-01
+- [泰国公司投资政策](https://www.thaipolicy.com/p/topic/biz.html): 公司设立、外资准入、投资促进(BOI)与营商规则;817 条,最新 2026-12-01
+- [泰国房产土地政策](https://www.thaipolicy.com/p/topic/land.html): 土地、公寓、建筑与城市规划;554 条,最新 2026-12-01
+- [泰国海关贸易政策](https://www.thaipolicy.com/p/topic/customs.html): 进出口管制、配额、关税与贸易救济;277 条,最新 2026-11-24
+- [泰国金融外汇政策](https://www.thaipolicy.com/p/topic/finance.html): 银行、证券、保险、外汇与支付;272 条,最新 2026-11-24
+- [泰国医疗政策](https://www.thaipolicy.com/p/topic/health.html): 药品、食品、医疗器械、医疗服务与卫生管理;238 条,最新 2026-12-01
 - [泰国劳工用工政策](https://www.thaipolicy.com/p/topic/labor.html): 工作许可、最低工资、社会保险与用工规定;141 条,最新 2026-12-01
-- [泰国税务政策](https://www.thaipolicy.com/p/topic/tax.html): 个人所得税、企业所得税、增值税、消费税等税费;140 条,最新 2026-12-01
+- [泰国税务政策](https://www.thaipolicy.com/p/topic/tax.html): 个人所得税、企业所得税、增值税、消费税等税费;141 条,最新 2026-12-01
 - [泰国数字与数据政策](https://www.thaipolicy.com/p/topic/digital.html): 个人资料保护(PDPA)、电子交易与数字平台;115 条,最新 2026-11-24
-- [泰国签证居留政策](https://www.thaipolicy.com/p/topic/visa.html): 签证、居留许可、入境与停留规定;80 条,最新 2026-11-17
+- [泰国签证居留政策](https://www.thaipolicy.com/p/topic/visa.html): 签证、居留许可、入境与停留规定;79 条,最新 2026-11-17
 - [泰国教育政策](https://www.thaipolicy.com/p/topic/education.html): 学校、学历与留学相关规定;38 条,最新 2026-11-10
 
 ## 专题汇总(附泰文原文链接)
 
 - [泰国土地与房产](https://www.thaipolicy.com/p/t/land-property.html): 收录标题涉及土地、地契、公寓的公报,包括土地办公室业务、土地使用费率与地方土地规定;120 条,最新 2026-12-01
 - [泰国变更土地用途与城市规划](https://www.thaipolicy.com/p/t/land-use.html): 收录涉及变更土地用途的公报:城市总体规划(ผังเมืองรวม)的施行与修订、禁止建造或改变建筑用途的区域、土地整理、农业改革用地(ส.ป.ก.)的使用与转让、国家森林保护区内的土地使用与撤销、国有与公共土地的转用、工业园区的设立与边界变更,以及按土地用途计税的土地与建筑物税;189 条,最新 2026-12-01
-- [泰国进口管制、配额与贸易救济](https://www.thaipolicy.com/p/t/import-control.html): 收录标题涉及进口、配额、关税与反倾销的公报;108 条,最新 2026-11-24
+- [泰国进口管制、配额与贸易救济](https://www.thaipolicy.com/p/t/import-control.html): 收录标题涉及进口、配额、关税与反倾销的公报;109 条,最新 2026-11-24
 - [泰国投资促进(BOI)](https://www.thaipolicy.com/p/t/boi.html): 收录投资促进委员会及其办公室发布的公告;97 条,最新 2026-11-24
 - [泰国消费税](https://www.thaipolicy.com/p/t/excise.html): 收录消费税厅与消费税相关的公报,包括酒类、烟草等商品的征管规定;43 条,最新 2026-11-03
 - [泰国金融监管:央行与证监会](https://www.thaipolicy.com/p/t/financial-regulation.html): 收录泰国央行、证券交易委员会及金融机构监管相关的公告;31 条,最新 2026-11-17
@@ -36,22 +36,22 @@
 - [泰国社会保障与劳工](https://www.thaipolicy.com/p/t/social-security.html): 收录社会保障办公室、劳工部门及工资相关的公报;46 条,最新 2026-12-01
 - [泰国个人资料保护与网络安全](https://www.thaipolicy.com/p/t/data-protection.html): 收录标题涉及个人资料保护、网络安全与数字平台的公报;10 条,最新 2026-08-05
 - [泰国所得税](https://www.thaipolicy.com/p/t/income-tax.html): 收录标题涉及所得税的公报、皇家法令、部令与税务厅公告,包括个人所得税与法人所得税;20 条,最新 2026-11-17
-- [泰国电动汽车与汽车产业](https://www.thaipolicy.com/p/t/ev-auto.html): 收录标题涉及电动汽车、混合动力汽车、汽车产业与汽车零部件的公报与政策委员会文件;41 条,最新 2026-10-06
+- [泰国电动汽车与汽车产业](https://www.thaipolicy.com/p/t/ev-auto.html): 收录标题涉及电动汽车、混合动力汽车、汽车产业与汽车零部件的公报与政策委员会文件;42 条,最新 2026-10-06
 - [泰国工业产品标准(TIS)](https://www.thaipolicy.com/p/t/industrial-standards.html): 收录标题涉及工业产品标准(TIS)的公报,包括标准的制定、修订、废止与强制执行;196 条,最新 2026-04-10
 - [泰国能源与电力](https://www.thaipolicy.com/p/t/energy.html): 收录标题涉及能源、太阳能、石油、天然气、电网与燃料供应的公报;92 条,最新 2026-11-24
 - [泰国环境与碳排放](https://www.thaipolicy.com/p/t/environment.html): 收录标题涉及环境管理、环境影响、污染、碳定价、碳捕集与温室气体的公报;38 条,最新 2026-11-24
 
 ## 按影响对象(外资企业、长居外国人、进口商等)
 
-- [影响消费者的泰国政策](https://www.thaipolicy.com/p/who/consumer.html): 本站标注为影响「消费者」的公报与决议(含约束与利好);608 条,最新 2026-12-01
-- [影响外资企业的泰国政策](https://www.thaipolicy.com/p/who/foreign_company.html): 本站标注为影响「外资企业」的公报与决议(含约束与利好);1626 条,最新 2026-12-01
-- [影响外资投资者的泰国政策](https://www.thaipolicy.com/p/who/foreign_investor.html): 本站标注为影响「外资投资者」的公报与决议(含约束与利好);754 条,最新 2026-12-01
-- [影响外籍长居个人的泰国政策](https://www.thaipolicy.com/p/who/foreign_resident.html): 本站标注为影响「外籍长居个人」的公报与决议(含约束与利好);580 条,最新 2026-12-01
-- [影响进口商与经销商的泰国政策](https://www.thaipolicy.com/p/who/importer.html): 本站标注为影响「进口商与经销商」的公报与决议(含约束与利好);391 条,最新 2026-12-01
-- [影响府级与地方政府的泰国政策](https://www.thaipolicy.com/p/who/local_government.html): 本站标注为影响「府级与地方政府」的公报与决议(含约束与利好);463 条,最新 2026-12-01
-- [影响中小企业的泰国政策](https://www.thaipolicy.com/p/who/sme.html): 本站标注为影响「中小企业」的公报与决议(含约束与利好);302 条,最新 2026-12-01
-- [影响本地雇主的泰国政策](https://www.thaipolicy.com/p/who/thai_employer.html): 本站标注为影响「本地雇主」的公报与决议(含约束与利好);299 条,最新 2026-12-01
-- [影响短期入境者的泰国政策](https://www.thaipolicy.com/p/who/traveller.html): 本站标注为影响「短期入境者」的公报与决议(含约束与利好);171 条,最新 2026-11-24
+- [影响消费者的泰国政策](https://www.thaipolicy.com/p/who/consumer.html): 本站标注为影响「消费者」的公报与决议(含约束与利好);613 条,最新 2026-12-01
+- [影响外资企业的泰国政策](https://www.thaipolicy.com/p/who/foreign_company.html): 本站标注为影响「外资企业」的公报与决议(含约束与利好);1647 条,最新 2026-12-01
+- [影响外资投资者的泰国政策](https://www.thaipolicy.com/p/who/foreign_investor.html): 本站标注为影响「外资投资者」的公报与决议(含约束与利好);772 条,最新 2026-12-01
+- [影响外籍长居个人的泰国政策](https://www.thaipolicy.com/p/who/foreign_resident.html): 本站标注为影响「外籍长居个人」的公报与决议(含约束与利好);586 条,最新 2026-12-01
+- [影响进口商与经销商的泰国政策](https://www.thaipolicy.com/p/who/importer.html): 本站标注为影响「进口商与经销商」的公报与决议(含约束与利好);392 条,最新 2026-12-01
+- [影响府级与地方政府的泰国政策](https://www.thaipolicy.com/p/who/local_government.html): 本站标注为影响「府级与地方政府」的公报与决议(含约束与利好);469 条,最新 2026-12-01
+- [影响中小企业的泰国政策](https://www.thaipolicy.com/p/who/sme.html): 本站标注为影响「中小企业」的公报与决议(含约束与利好);305 条,最新 2026-12-01
+- [影响本地雇主的泰国政策](https://www.thaipolicy.com/p/who/thai_employer.html): 本站标注为影响「本地雇主」的公报与决议(含约束与利好);301 条,最新 2026-12-01
+- [影响短期入境者的泰国政策](https://www.thaipolicy.com/p/who/traveller.html): 本站标注为影响「短期入境者」的公报与决议(含约束与利好);174 条,最新 2026-11-24
 
 ## 指南
 
@@ -98,7 +98,7 @@
 - [取消石油特许权附加第9号作业义务并以石油特许权附加第10号替代——石油特许权编号1/2527/24陆上勘探区块SW1](https://www.thaipolicy.com/p/th-cabx-20261124-9-10-1-2527-24.html): 2026-11-24 · 416857 · 内阁会议审议并批准能源部提出的方案，取消石油特许权编号1/2527/24陆上勘探区块SW1的附加第9号作业义务，改以附加第10号特许权替代。
 - [关于将北柳府邦巴功县颂空镇、邦巴功镇、塔坎镇及春武里府春武里市空塔鲁镇划定为环境保护区的部令草案](https://www.thaipolicy.com/p/th-cabx-20261124-c2037c93f8.html): 2026-11-24 · 416868 · 内阁于2026年11月24日会议批准该部令草案的原则,将北柳府邦巴功县颂空镇、邦巴功镇、塔坎镇及春武里府春武里市空塔鲁镇划定为环境保护区。
 - [解决电子垃圾问题](https://www.thaipolicy.com/p/th-cabx-20261124-c2ad876dcb.html): 2026-11-24 · 416862 · 内阁会议审议总理提出的电子垃圾问题报告,指出多家电子垃圾相关工厂未遵守工厂法等法规,并引发周边居民关于环境、健康和生活的投诉。
-- [2028—2030财年云服务系统采购或租赁服务指引](https://www.thaipolicy.com/p/th-cabx-20261124-cloud-2571-2573.html): 2026-11-24 · 416858 · 据标题，本文件涉及2028—2030财年政府云服务系统采购或租赁服务的指引；具体条款待原文核对。
+- [2028-2030财年云系统(Cloud)采购或租赁服务指引](https://www.thaipolicy.com/p/th-cabx-20261124-cloud-2571-2573.html): 2026-11-24 · 416858 · 内阁于2026年11月24日会议决议,知悉并批准数字经济与社会部提出的三项内容:知悉2027财年云服务采购指引(已用于该年度预算申请);
 - [关于轨道或专用线路互联以开展联合铁路运输的准则、方法和条件部令草案](https://www.thaipolicy.com/p/th-cabx-20261124-d318d813ef.html): 2026-11-24 · 416836 · 内阁于2026年11月24日批准交通部提交的部令草案原则，该草案规定轨道或专用线路互联以开展联合铁路运输的准则、方法和条件。
 - [部令草案（第..号，佛历....年）依据《税法典》关于税款缴纳的规定【增加电子预扣税系统（e-Withholding Tax）服务提供商】](https://www.thaipolicy.com/p/th-cabx-20261124-e-withholding-tax.html): 2026-11-24 · 416865 · 内阁批准财政部提交的部令草案原则，该草案依据《税法典》关于税款缴纳的规定，增加电子预扣税系统（e-Withholding Tax）服务提供商。
 - [关于在普吉府他朗县迈考镇与贴帕卡萨里镇划定征用土地范围的皇家法令草案](https://www.thaipolicy.com/p/th-cabx-20261124-edc5f0a15a.html): 2026-11-24 · 416870 · 内阁于2026年11月24日批准交通部提交的皇家法令草案原则，该草案拟在普吉府他朗县迈考镇与贴帕卡萨里镇划定征用土地范围。

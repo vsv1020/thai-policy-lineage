@@ -17,7 +17,7 @@
   {
    "id": "import-control",
    "zh": "进口管制、配额与贸易救济",
-   "n": 108,
+   "n": 109,
    "href": "p/t/import-control.html",
    "date": "2026-11-24"
   },
@@ -80,7 +80,7 @@
   {
    "id": "ev-auto",
    "zh": "电动汽车与汽车产业",
-   "n": 41,
+   "n": 42,
    "href": "p/t/ev-auto.html",
    "date": "2026-10-06"
   },
@@ -110,63 +110,63 @@
   {
    "id": "consumer",
    "zh": "消费者",
-   "n": 608,
+   "n": 613,
    "href": "p/who/consumer.html",
    "date": "2026-12-01"
   },
   {
    "id": "foreign_company",
    "zh": "外资企业",
-   "n": 1626,
+   "n": 1647,
    "href": "p/who/foreign_company.html",
    "date": "2026-12-01"
   },
   {
    "id": "foreign_investor",
    "zh": "外资投资者",
-   "n": 754,
+   "n": 772,
    "href": "p/who/foreign_investor.html",
    "date": "2026-12-01"
   },
   {
    "id": "foreign_resident",
    "zh": "外籍长居个人",
-   "n": 580,
+   "n": 586,
    "href": "p/who/foreign_resident.html",
    "date": "2026-12-01"
   },
   {
    "id": "importer",
    "zh": "进口商与经销商",
-   "n": 391,
+   "n": 392,
    "href": "p/who/importer.html",
    "date": "2026-12-01"
   },
   {
    "id": "local_government",
    "zh": "府级与地方政府",
-   "n": 463,
+   "n": 469,
    "href": "p/who/local_government.html",
    "date": "2026-12-01"
   },
   {
    "id": "sme",
    "zh": "中小企业",
-   "n": 302,
+   "n": 305,
    "href": "p/who/sme.html",
    "date": "2026-12-01"
   },
   {
    "id": "thai_employer",
    "zh": "本地雇主",
-   "n": 299,
+   "n": 301,
    "href": "p/who/thai_employer.html",
    "date": "2026-12-01"
   },
   {
    "id": "traveller",
    "zh": "短期入境者",
-   "n": 171,
+   "n": 174,
    "href": "p/who/traveller.html",
    "date": "2026-11-24"
   }

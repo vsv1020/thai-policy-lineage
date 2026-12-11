@@ -4,17 +4,17 @@
  "kpis": {
   "total": 2672,
   "avg_stability": 1.94,
-  "binding_pct": 17.9,
+  "binding_pct": 17.8,
   "in_force_pct": 3.7,
   "high_tier_pct": 11.6,
-  "tight": 535,
-  "loose": 674
+  "tight": 540,
+  "loose": 686
  },
  "insights": [
-  "库内 2672 条政策中,决议 / 指引层级最多(占 44.8%);可诉、强制力较强的占 17.9%,现行有效的占 3.7%。",
+  "库内 2672 条政策中,决议 / 指引层级最多(占 44.9%);可诉、强制力较强的占 17.8%,现行有效的占 3.7%。",
   "「医疗」的政策层级最高(平均稳定性 2.64),多以内阁决议出台;「教育」最低(平均 1.08),以内阁决议为主,规则更容易调整。",
-  "方向上,收紧 535 条、放宽 674 条,整体偏放宽。",
-  "与 2025Q1–2025Q4 相比,2026Q1–2026Q4 新出台政策的平均层级上升了 0.53(稳定性 1–5),规则更趋向以高层级立法固定。"
+  "方向上,收紧 540 条、放宽 686 条,整体偏放宽。",
+  "与 2025Q1–2025Q4 相比,2026Q1–2026Q4 新出台政策的平均层级上升了 0.52(稳定性 1–5),规则更趋向以高层级立法固定。"
  ],
  "legal_forms": [
   {
@@ -22,7 +22,7 @@
    "zh": "法律",
    "stability": 5,
    "justiciable": true,
-   "n": 238,
+   "n": 237,
    "pct": 8.9
   },
   {
@@ -70,23 +70,23 @@
    "zh": "操作指引",
    "stability": 1,
    "justiciable": false,
-   "n": 25,
-   "pct": 0.9
+   "n": 22,
+   "pct": 0.8
   },
   {
    "id": "resolution",
    "zh": "内阁决议",
    "stability": 1,
    "justiciable": false,
-   "n": 1173,
-   "pct": 43.9
+   "n": 1177,
+   "pct": 44.0
   }
  ],
  "tiers": [
   {
    "stability": 5,
    "label": "法律",
-   "n": 247,
+   "n": 246,
    "pct": 9.2
   },
   {
@@ -110,8 +110,8 @@
   {
    "stability": 1,
    "label": "决议 / 指引",
-   "n": 1198,
-   "pct": 44.8
+   "n": 1199,
+   "pct": 44.9
   }
  ],
  "instrument_classes": [
@@ -119,64 +119,64 @@
    "id": "supply",
    "zh": "供给型",
    "desc": "政府直接投入",
-   "n": 944,
-   "pct": 35.3
+   "n": 958,
+   "pct": 35.9
   },
   {
    "id": "environment",
    "zh": "环境型",
    "desc": "规则与激励塑造环境",
-   "n": 1636,
-   "pct": 61.2
+   "n": 1652,
+   "pct": 61.8
   },
   {
    "id": "demand",
    "zh": "需求型",
    "desc": "直接拉动市场",
-   "n": 498,
-   "pct": 18.6
+   "n": 507,
+   "pct": 19.0
   }
  ],
  "top_instruments": [
   {
    "zh": "标准与准入管制",
    "class": "环境型",
-   "n": 1232
+   "n": 1240
   },
   {
    "zh": "公共服务与系统供给",
    "class": "供给型",
-   "n": 671
+   "n": 683
   },
   {
    "zh": "执法、排查与处罚",
    "class": "环境型",
-   "n": 352
+   "n": 359
   },
   {
    "zh": "申报、备案与披露",
    "class": "环境型",
-   "n": 322
+   "n": 325
   },
   {
    "zh": "资金与预算投入",
    "class": "供给型",
-   "n": 222
+   "n": 224
   },
   {
    "zh": "进出口与贸易管制",
    "class": "需求型",
-   "n": 188
+   "n": 191
   },
   {
    "zh": "税收减免与追缴",
    "class": "环境型",
-   "n": 184
+   "n": 189
   },
   {
    "zh": "补贴与价格优惠",
    "class": "需求型",
-   "n": 161
+   "n": 163
   }
  ],
  "statuses": [
@@ -302,7 +302,7 @@
   ],
   "cells": [
    [
-    43,
+    42,
     1,
     8,
     53,
@@ -315,17 +315,17 @@
     91,
     0,
     17,
-    26,
+    27,
     192,
     52,
     1,
-    173
+    174
    ],
    [
     0,
     0,
     1,
-    22,
+    21,
     141,
     18,
     0,
@@ -338,8 +338,8 @@
     7,
     54,
     1,
-    2,
-    189
+    1,
+    191
    ],
    [
     72,
@@ -349,7 +349,7 @@
     70,
     10,
     1,
-    76
+    75
    ],
    [
     13,
@@ -369,7 +369,7 @@
     50,
     3,
     2,
-    30
+    31
    ],
    [
     3,
@@ -378,8 +378,8 @@
     5,
     31,
     7,
-    2,
-    62
+    0,
+    64
    ],
    [
     1,
@@ -389,7 +389,7 @@
     25,
     10,
     0,
-    42
+    41
    ],
    [
     0,
@@ -407,61 +407,61 @@
   {
    "id": "biz",
    "zh": "公司投资",
-   "n": 818,
-   "avg_stability": 1.73,
-   "binding_pct": 12.8,
+   "n": 817,
+   "avg_stability": 1.72,
+   "binding_pct": 12.7,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 49.6,
+   "dominant_form_pct": 49.7,
    "dominant_class": "环境型",
-   "tight": 137,
-   "loose": 208
+   "tight": 138,
+   "loose": 213
   },
   {
    "id": "land",
    "zh": "房产土地",
-   "n": 552,
+   "n": 554,
    "avg_stability": 2.29,
-   "binding_pct": 24.3,
+   "binding_pct": 24.4,
    "dominant_form": "公告",
-   "dominant_form_pct": 34.8,
+   "dominant_form_pct": 34.7,
    "dominant_class": "环境型",
    "tight": 134,
-   "loose": 127
+   "loose": 128
   },
   {
    "id": "customs",
    "zh": "海关贸易",
-   "n": 278,
+   "n": 277,
    "avg_stability": 1.74,
-   "binding_pct": 8.3,
+   "binding_pct": 7.9,
    "dominant_form": "公告",
-   "dominant_form_pct": 50.7,
+   "dominant_form_pct": 50.9,
    "dominant_class": "环境型",
-   "tight": 80,
-   "loose": 41
+   "tight": 81,
+   "loose": 42
   },
   {
    "id": "finance",
    "zh": "金融外汇",
-   "n": 271,
+   "n": 272,
    "avg_stability": 1.52,
    "binding_pct": 9.2,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 69.7,
+   "dominant_form_pct": 70.2,
    "dominant_class": "供给型",
-   "tight": 24,
-   "loose": 79
+   "tight": 25,
+   "loose": 83
   },
   {
    "id": "health",
    "zh": "医疗",
-   "n": 239,
+   "n": 238,
    "avg_stability": 2.64,
-   "binding_pct": 34.3,
+   "binding_pct": 34.5,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 31.8,
+   "dominant_form_pct": 31.5,
    "dominant_class": "环境型",
-   "tight": 94,
+   "tight": 95,
    "loose": 36
   },
   {
@@ -479,14 +479,14 @@
   {
    "id": "tax",
    "zh": "税务",
-   "n": 140,
-   "avg_stability": 2.41,
-   "binding_pct": 39.3,
+   "n": 141,
+   "avg_stability": 2.4,
+   "binding_pct": 39.0,
    "dominant_form": "公告",
-   "dominant_form_pct": 35.7,
+   "dominant_form_pct": 35.5,
    "dominant_class": "环境型",
-   "tight": 17,
-   "loose": 90
+   "tight": 18,
+   "loose": 91
   },
   {
    "id": "digital",
@@ -495,7 +495,7 @@
    "avg_stability": 1.67,
    "binding_pct": 11.3,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 53.9,
+   "dominant_form_pct": 55.7,
    "dominant_class": "环境型",
    "tight": 19,
    "loose": 20
@@ -503,11 +503,11 @@
   {
    "id": "visa",
    "zh": "签证居留",
-   "n": 80,
+   "n": 79,
    "avg_stability": 1.54,
    "binding_pct": 3.8,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 52.5,
+   "dominant_form_pct": 51.9,
    "dominant_class": "环境型",
    "tight": 20,
    "loose": 19
@@ -589,13 +589,13 @@
   {
    "quarter": "2026Q2",
    "n": 338,
-   "avg_stability": 1.85,
+   "avg_stability": 1.83,
    "tiers": {
-    "法律": 26,
+    "法律": 25,
     "皇家法令": 4,
     "部令": 5,
     "公告 / 规程": 160,
-    "决议 / 指引": 143
+    "决议 / 指引": 144
    }
   },
   {
