@@ -19,6 +19,10 @@ COPY js /srv/js
 COPY data /srv/data
 COPY config /srv/config
 COPY p /srv/p
+# feed/ 与 zh-hant/ 也是导出产物,同样要打进镜像:它们没挂载到宿主机,漏掉的话每次重建镜像后目录是空的,
+# 后台刷新写完之前(几分钟)整个繁体版和各领域订阅都是 404(2026-12-10 重建后 Bingbot 在 /zh-hant/p/ 抓到 404)
+COPY feed /srv/feed
+COPY zh-hant /srv/zh-hant
 COPY sitemap.xml robots.txt privacy.html about.html admin.html favicon.svg feed.xml llms.txt llms-full.txt /srv/
 COPY assets /srv/assets
 COPY tools /srv/tools
