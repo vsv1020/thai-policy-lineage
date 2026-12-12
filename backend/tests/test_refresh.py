@@ -52,3 +52,22 @@ def test_container_serves_before_refreshing():
     compose = (ROOT / "docker-compose.yml").read_text()
     app_block = re.search(r"^  app:\n(.*?)(?=^  \S|^\S|\Z)", compose, re.S | re.M).group(1)
     assert re.search(r"^    init: true$", app_block, re.M)
+
+
+def test_image_ships_every_exported_directory():
+    """网站先启动、刷新在后台:对外目录要么打进镜像、要么挂载自宿主机,否则重建后刷新完成前整个目录都是 404。
+
+    zh-hant/ 与 feed/ 曾经两样都不是:每次代码上线(重建镜像)后繁体版有几分钟全部 404,爬虫照样来抓。"""
+    import re
+    from app.main import PUBLIC_DIRS, REPO_ROOT
+    docker = (ROOT / "backend" / "Dockerfile").read_text()
+    copied = set()
+    for line in docker.splitlines():
+        if line.startswith("COPY "):
+            *srcs, _dest = line.split()[1:]
+            copied.update(s.strip("/") for s in srcs)
+    mounted = set(re.findall(r"^\s+- \./([\w/-]+):/srv/", (ROOT / "docker-compose.yml").read_text(), re.M))
+    for prefix, directory in PUBLIC_DIRS.items():
+        rel = directory.relative_to(REPO_ROOT).as_posix()
+        top = rel.split("/")[0]
+        assert {rel, top} & (copied | mounted), f"{prefix} 对应的 {rel}/ 既没打进镜像也没挂载:重建后会暂时 404"
