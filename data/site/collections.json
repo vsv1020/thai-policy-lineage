@@ -31,9 +31,9 @@
   {
    "id": "excise",
    "zh": "消费税",
-   "n": 43,
+   "n": 44,
    "href": "p/t/excise.html",
-   "date": "2026-11-03"
+   "date": "2026-12-08"
   },
   {
    "id": "financial-regulation",
@@ -101,65 +101,65 @@
   {
    "id": "environment",
    "zh": "环境与碳排放",
-   "n": 38,
+   "n": 39,
    "href": "p/t/environment.html",
-   "date": "2026-11-24"
+   "date": "2026-12-01"
   }
  ],
  "who": [
   {
    "id": "consumer",
    "zh": "消费者",
-   "n": 613,
+   "n": 618,
    "href": "p/who/consumer.html",
-   "date": "2026-12-01"
+   "date": "2026-12-08"
   },
   {
    "id": "foreign_company",
    "zh": "外资企业",
-   "n": 1647,
+   "n": 1656,
    "href": "p/who/foreign_company.html",
-   "date": "2026-12-01"
+   "date": "2026-12-08"
   },
   {
    "id": "foreign_investor",
    "zh": "外资投资者",
-   "n": 772,
+   "n": 775,
    "href": "p/who/foreign_investor.html",
-   "date": "2026-12-01"
+   "date": "2026-12-08"
   },
   {
    "id": "foreign_resident",
    "zh": "外籍长居个人",
-   "n": 586,
+   "n": 588,
    "href": "p/who/foreign_resident.html",
    "date": "2026-12-01"
   },
   {
    "id": "importer",
    "zh": "进口商与经销商",
-   "n": 392,
+   "n": 396,
    "href": "p/who/importer.html",
-   "date": "2026-12-01"
+   "date": "2026-12-08"
   },
   {
    "id": "local_government",
    "zh": "府级与地方政府",
-   "n": 469,
+   "n": 471,
    "href": "p/who/local_government.html",
-   "date": "2026-12-01"
+   "date": "2026-12-08"
   },
   {
    "id": "sme",
    "zh": "中小企业",
-   "n": 305,
+   "n": 306,
    "href": "p/who/sme.html",
    "date": "2026-12-01"
   },
   {
    "id": "thai_employer",
    "zh": "本地雇主",
-   "n": 301,
+   "n": 303,
    "href": "p/who/thai_employer.html",
    "date": "2026-12-01"
   },

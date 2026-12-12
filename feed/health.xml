@@ -5,8 +5,16 @@
   <link href="https://www.thaipolicy.com/feed/health.xml" rel="self"/>
   <link href="https://www.thaipolicy.com/p/topic/health.html"/>
   <id>https://www.thaipolicy.com/feed/health.xml</id>
-  <updated>2026-12-01T00:00:00+07:00</updated>
+  <updated>2026-12-08T00:00:00+07:00</updated>
   <author><name>政策脉络 · 泰国</name></author>
+  <entry>
+    <title>关于为实施《清洁空气管理法》草案做准备工作的内阁决议</title>
+    <link href="https://www.thaipolicy.com/p/th-cabx-20261208-18c01e5d4a.html"/>
+    <id>https://www.thaipolicy.com/p/th-cabx-20261208-18c01e5d4a.html</id>
+    <updated>2026-12-08T00:00:00+07:00</updated>
+    <category term="医疗"/>
+    <summary>内阁会议审议了总理提出的关于《清洁空气管理法》草案实施准备的事项。该草案已获国会通过，规定了系统治理空气污染的机制与工具。内阁责成自然资源与环境部加快起草必要的次级法规，确保在法律生效时即可提交，并筹备设立清洁空气管理机构、遴选各委员会专家委员；同时要求该部与财政部、农业与合作社部、公共卫生部、工业部等相关部门密切整合工作。内阁已表决通过该提议。</summary>
+  </entry>
   <entry>
     <title>内阁会议审议参议院关于PM 2.5粉尘问题动议的结果</title>
     <link href="https://www.thaipolicy.com/p/th-cabx-20261201-pm-2-5.html"/>
@@ -398,13 +406,5 @@
     <updated>2026-04-09T00:00:00+07:00</updated>
     <category term="医疗"/>
     <summary>该命令撤销此前对玛祖玛(泰国)有限公司1类含UVC辐射商品(ANGEL品牌RO纯净水饮水机)的临时销售禁令。该公司已向消费者保护委员会办公室申请检测,结果显示其紫外线辐射危害限值符合规定标准。自本命令生效之日起,该公司可销售、生产、进口该类商品。</summary>
-  </entry>
-  <entry>
-    <title>商品与服务安全委员会命令第6/2569号：撤销对Chure Victory (Thailand)有限公司UVC辐射商品或设备的销售禁令</title>
-    <link href="https://www.thaipolicy.com/p/th-gaz-20260409-6-2569-uvc.html"/>
-    <id>https://www.thaipolicy.com/p/th-gaz-20260409-6-2569-uvc.html</id>
-    <updated>2026-04-09T00:00:00+07:00</updated>
-    <category term="医疗"/>
-    <summary>该命令撤销此前对Chure Victory (Thailand)有限公司一款UVC辐射商品（Gaabor品牌CW-10E01A型号除螨吸尘器）的临时销售禁令。该公司已向消费者保护委员会办公室申请对该产品进行检测，检测结果显示其紫外线辐射对眼睛和皮肤的暴露限值符合规定标准。因此，委员会决定自命令生效之日起，允许该公司销售、生产、进口或为销售而进口该款产品。</summary>
   </entry>
 </feed>

@@ -27,14 +27,14 @@
    "href": "feed/health.xml"
   },
   {
-   "id": "labor",
-   "zh": "劳工用工",
-   "href": "feed/labor.xml"
-  },
-  {
    "id": "tax",
    "zh": "税务",
    "href": "feed/tax.xml"
+  },
+  {
+   "id": "labor",
+   "zh": "劳工用工",
+   "href": "feed/labor.xml"
   },
   {
    "id": "digital",
@@ -54,17 +54,24 @@
  ],
  "weeks": [
   {
+   "id": "2026-W50",
+   "from": "2026-12-07",
+   "to": "2026-12-13",
+   "n": 5,
+   "href": "p/week/2026-W50.html"
+  },
+  {
    "id": "2026-W49",
    "from": "2026-11-30",
    "to": "2026-12-06",
-   "n": 14,
+   "n": 22,
    "href": "p/week/2026-W49.html"
   },
   {
    "id": "2026-W48",
    "from": "2026-11-23",
    "to": "2026-11-29",
-   "n": 26,
+   "n": 27,
    "href": "p/week/2026-W48.html"
   },
   {
@@ -87,13 +94,6 @@
    "to": "2026-11-08",
    "n": 21,
    "href": "p/week/2026-W45.html"
-  },
-  {
-   "id": "2026-W44",
-   "from": "2026-10-26",
-   "to": "2026-11-01",
-   "n": 19,
-   "href": "p/week/2026-W44.html"
   }
  ]
 }
