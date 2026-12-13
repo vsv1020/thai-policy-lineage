@@ -2,11 +2,17 @@
 """API 层:分面检索、单件详情、降级契约。"""
 from __future__ import annotations
 
+import json
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from sqlalchemy import event
+
+from app import search
 from app.api import router
+from app.db import engine
 
 
 @pytest.fixture(scope="module")
@@ -129,3 +135,78 @@ def test_collection_status_is_admin_only(client, monkeypatch):
     ops = client.get("/api/admin/ops", headers=auth)
     assert ops.status_code == 200 and {"health", "sources", "runs", "corpus"} <= set(ops.json())
     assert "items" in client.get("/api/admin/runs", headers=auth).json()
+
+
+def test_overview_reads_each_vocabulary_once(client):
+    statements = []
+
+    def record(conn, cursor, statement, *args):
+        if " JOIN " not in statement:  # 风向统计另有一次跨表聚合
+            statements.append(statement)
+
+    event.listen(engine, "before_cursor_execute", record)
+    try:
+        assert client.get("/api/overview").status_code == 200
+    finally:
+        event.remove(engine, "before_cursor_execute", record)
+    for table in ("agencies", "parties", "domains"):
+        assert sum(f"FROM {table}" in sql for sql in statements) == 1
+
+
+@pytest.fixture()
+def publish(tmp_path, monkeypatch):
+    monkeypatch.setattr(search, "SITE_DIR", tmp_path)
+
+    def write(policies):
+        payload = {"policies": policies, "stats": {"total": len(policies), "date_to": "2026-01-01"}}
+        new = tmp_path / "new.json"
+        new.write_text(json.dumps(payload), encoding="utf-8")
+        new.replace(tmp_path / "policies.json")
+
+    return write
+
+
+def test_search_rank_fields_and_filters(client, publish):
+    doc = client.get("/api/overview").json()["policies"][0]
+    parties = [{"id": str(i), "label": str(i), "stance": "support"} for i in range(3)]
+    base = dict(doc, title_zh="投资", title_th="ประกาศ", domain="biz", domain_label="投资",
+                legal_form="公告", org="BOI", parties=parties, doc_no="Sor. 12/2569",
+                summary_zh="免税", key_points=["进口"])
+    publish([dict(base, uid="A"), dict(base, uid="B", title_zh="BOI 投资")])
+    result = client.post("/api/search", json={"q": "boi 投资"}).json()
+    assert [i["uid"] for i in result["items"]] == ["B", "A"]
+    assert result["facets"]["party"]["2"] == "2"
+    item = result["items"][0]
+    assert item["has_points"] and len(item["parties"]) == 2
+    assert not {"summary_zh", "key_points", "title_th", "source_url"}.intersection(item)
+    query = {"q": "ส.12/2569 ประกาศ 进口 免税 boi", "domain": "biz", "party": "2", "form": "公告"}
+    assert client.post("/api/search", json=query).json()["total"] == 2
+    for key in query:
+        assert client.post("/api/search", json={**query, key: "missing"}).json()["total"] == 0
+
+
+def test_search_limit_and_refresh_without_sql(client, publish):
+    doc = client.get("/api/overview").json()["policies"][0]
+    publish([dict(doc, uid=str(i)) for i in range(301)])
+
+    def no_database(*args):
+        pytest.fail("检索不应查询数据库")
+
+    event.listen(engine, "before_cursor_execute", no_database)
+    try:
+        result = client.post("/api/search", json={}).json()
+        assert result["total"] == 301 and len(result["items"]) == 300
+        assert result["items"][-1]["uid"] == "299"
+        publish([dict(doc, uid="new")])
+        result = client.post("/api/search", json={}).json()
+        assert result["items"][0]["uid"] == "new"
+        assert result["total"] == result["stats"]["total"] == 1
+    finally:
+        event.remove(engine, "before_cursor_execute", no_database)
+
+
+def test_search_unavailable_and_retry(client, publish):
+    assert client.post("/api/search", json={"q": "x" * 513}).status_code == 422
+    assert client.post("/api/search", json={}).status_code == 503
+    publish([])
+    assert client.post("/api/search", json={}).json()["items"] == []

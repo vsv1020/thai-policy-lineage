@@ -54,6 +54,24 @@
     return await r.json();
   }
 
+  // 静态站或检索接口故障时，搜索和详情共用一份快照。加载失败后允许重试。
+  let snapshot;
+  function getSnapshot() {
+    if (!snapshot) {
+      snapshot = fetch(ENDPOINTS.overview.file, { cache: 'no-cache' }).then(async r => {
+        // 尚未导出快照的部署仍可从数据库读取政策。
+        if (r.status === 404 && await _probe) {
+          r = await fetch(`${API_BASE}/api/overview`, { cache: 'no-store' });
+        }
+        if (!r.ok) throw new Error('无法读取政策快照');
+        const data = await r.json();
+        if (!Array.isArray(data.policies)) throw new Error('未取得政策列表');
+        return data;
+      }).catch(err => { snapshot = null; throw err; });
+    }
+    return snapshot;
+  }
+
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -71,6 +89,6 @@
 
   /* ready:探测完成后 resolve,值为是否走 API。
      调用方在读 window.DATA_MODE 之前必须先 await 它 —— 否则拿到的是探测前的初始值。 */
-  window.PolicyData = { getData, esc, set, insufficientNote, API_BASE, ENDPOINTS,
+  window.PolicyData = { getData, getSnapshot, esc, set, insufficientNote, API_BASE, ENDPOINTS,
                         ready: () => _probe };
 })();

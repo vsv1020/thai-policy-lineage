@@ -94,13 +94,23 @@ def attribution(doc, zh: dict[str, str], with_ids: bool = False):
                             uid_agency=uid_agency(doc.uid), with_ids=with_ids)
 
 
-def document_view(s: Session, doc: Document, today: date) -> dict:
+def document_views(s: Session, docs, today: date) -> list[dict]:
+    """批量渲染时每张小词表只查一次，避免在每份文件里重复查机关、领域和对象。"""
+    vocab = {model: {x.id: x for x in s.scalars(select(model))}
+             for model in (Domain, Agency, Party)}
+    return [document_view(s, d, today, vocab=vocab) for d in docs]
+
+
+def document_view(s: Session, doc: Document, today: date, *, vocab=None) -> dict:
+    def lookup(model, key):
+        return vocab[model].get(key) if vocab is not None else s.get(model, key)
+
     domains = sorted(doc.domains, key=lambda x: x.seq)
     agencies = sorted(doc.agencies, key=lambda x: x.seq)
-    dom = s.get(Domain, domains[0].domain_id) if domains else None
+    dom = lookup(Domain, domains[0].domain_id) if domains else None
 
     def org_name(aid: str) -> str:
-        a = s.get(Agency, aid)
+        a = lookup(Agency, aid)
         abbr = (a.abbr or "").replace("-", "")
         return f"{a.zh} ({a.abbr})" if abbr.isascii() and abbr.isalpha() else a.zh
 
@@ -170,7 +180,7 @@ def document_view(s: Session, doc: Document, today: date) -> dict:
         # 影响对象(卡片与「找政策」的筛选用)。按 party_id 排序:自增主键在增量入库与
         # 全新建库时顺序可能不同,用它排序会让导出漂移
         "parties": [{"id": x.party_id, "party_id": x.party_id, "stance": x.stance,
-                     "label": (p.zh if (p := s.get(Party, x.party_id)) else x.party_id)}
+                     "label": (p.zh if (p := lookup(Party, x.party_id)) else x.party_id)}
                     for x in sorted(doc.parties, key=lambda x: x.party_id)],
     }
 
@@ -258,7 +268,7 @@ def overview(s: Session) -> dict:
     today = _today(s)
     docs = s.scalars(select(Document).order_by(Document.display_date.desc().nullslast(),
                                                Document.uid)).all()
-    views = [document_view(s, d, today) for d in docs]
+    views = document_views(s, docs, today)
     # 首页排序:读过原文、有要点的排前面;同组内日期倒序,再按 uid —— 导出必须确定
     views.sort(key=lambda v: (not v["key_points"], _neg_date(v["date"]), v["uid"]))
     # 首页精选:同一发文机关最多 2 条,超出的顺延给后面的条目,避免一家机关刷屏;

@@ -1577,7 +1577,7 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
                                                Document.uid)).all()
     titles = {d.uid: d.title_zh for d in docs}
     domains = {d.id: d for d in s.scalars(select(Domain)).all()}
-    views = {d.uid: A.document_view(s, d, today) for d in docs}    # 简繁两遍渲染共用
+    views = {v["uid"]: v for v in A.document_views(s, docs, today)}    # 简繁两遍渲染共用
     # 机关一栏能不能当「发文机关」说(见 issuer_info);官网来源的条目,原文在哪个机关的官网上
     agencies_zh = {a.id: a.zh for a in s.scalars(select(Agency)).all()}
     issuers = {d.uid: _issuer_of(views[d.uid]) for d in docs}

@@ -59,6 +59,7 @@ python3 ../tools/validate.py     # 校验 JSONL(纯标准库,无依赖)
 | 路径 | 说明 |
 |---|---|
 | `GET /api/health` | 存活探测 + 文件数 |
+| `POST /api/search` | 用已发布的政策快照检索，JSON 字段 `q`、`domain`、`party`、`form` 均可选。返回匹配总数、筛选项和前 300 条精简结果 |
 | `GET /api/overview` | 首页:政策流、风向、生效日历、源状态 |
 | `GET /api/trends` | 趋势看板聚合(按月 × 领域 / 机关) |
 | `GET /api/dimensions` | 政策维度七维 |

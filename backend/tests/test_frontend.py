@@ -18,7 +18,7 @@ def scripts_of(html: str) -> dict[str, str]:
     out = {}
     for src in re.findall(r'<script src="([^"]+)"', html):
         if src.startswith("js/") and "vendor" not in src and "echarts" not in src:
-            out[src] = (ROOT / src).read_text(encoding="utf-8")
+            out[src] = (ROOT / src.partition("?")[0]).read_text(encoding="utf-8")
     return out
 
 
@@ -104,7 +104,7 @@ def test_all_seven_dimensions_have_containers():
 def test_scripts_exist_on_disk():
     for html in (HTML, ADMIN):
         for src in re.findall(r'<script src="([^"]+)"', html):
-            assert (ROOT / src).is_file(), f"引用了不存在的脚本 {src}"
+            assert (ROOT / src.partition("?")[0]).is_file(), f"引用了不存在的脚本 {src}"
 
 
 def test_no_fabricated_demo_content_in_html():
