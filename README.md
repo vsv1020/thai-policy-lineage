@@ -43,7 +43,7 @@ data/policies/*.jsonl ─┴→ app.ingest ──→ 数据库 ──→ app.api
 对一个卖「可溯源」的产品,审计轨迹本身就是功能。字段含义与设计理由见
 [data/README.md](data/README.md),部署见 [backend/README.md](backend/README.md)。
 
-首页正文、目录和单份文件可直接阅读。互动功能优先访问 API，失败时读取 `data/site/*.json`。首次检索才下载政策列表，打开趋势或形态页才加载图表库。
+首页正文、目录和单份文件可直接阅读。互动功能优先访问 API，失败时读取 `data/site/*.json`。检索时通过 `POST /api/search` 获取匹配总数和前 300 条列表信息，打开详情才读取单份文件。静态站或接口故障时浏览器读取一次政策快照并在本地检索。打开趋势或形态页才加载图表库。
 
 ```bash
 cd backend && pip install -r requirements.txt

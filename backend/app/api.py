@@ -16,6 +16,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from . import analytics as A
+from . import search
 from .analytics import iso_bkk
 from .config import BKK, settings
 from .db import get_session
@@ -34,6 +35,14 @@ def health(s: Session = Depends(get_session)) -> dict:
 @router.get("/overview", summary="首页:政策流 + 风向 + 生效日历")
 def overview(s: Session = Depends(get_session)) -> dict:
     return A.overview(s)
+
+
+@router.post("/search", summary="检索已发布的政策，只返回列表显示所需字段")
+def search_policies(query: search.SearchQuery) -> dict:
+    try:
+        return search.find(query)
+    except (OSError, ValueError, KeyError) as exc:
+        raise HTTPException(503, "政策检索数据暂不可用") from exc
 
 
 @router.get("/trends", summary="趋势看板聚合")
@@ -121,7 +130,7 @@ def list_documents(
     ).all()
     today = A._today(s)
     return {"total": total, "limit": limit, "offset": offset,
-            "items": [A.document_view(s, d, today) for d in docs]}
+            "items": A.document_views(s, docs, today)}
 
 
 @router.get("/documents/{uid}", summary="单份文件全字段(含关系与溯源)")

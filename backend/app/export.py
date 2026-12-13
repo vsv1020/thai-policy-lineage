@@ -9,6 +9,8 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from . import analytics as A
 from .config import SITE_DIR
@@ -36,7 +38,16 @@ def export_all() -> dict[str, int]:
             payload = {"_generated": GENERATED_NOTE, **payload}
         path = SITE_DIR / name
         text = json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
-        path.write_text(text, encoding="utf-8")
+        # 检索与静态站可能正在读上一版，写完再原子替换。
+        f = NamedTemporaryFile(dir=SITE_DIR, mode="w", encoding="utf-8", delete=False)
+        tmp = Path(f.name)
+        try:
+            with f:
+                f.write(text)
+            tmp.chmod(0o644)
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
         written[name] = len(text)
     written["_seo"] = seo
     return written

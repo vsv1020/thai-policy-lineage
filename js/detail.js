@@ -25,7 +25,12 @@ window.openDetail = async function (uid) {
       if (r.ok) d = await r.json();
     } catch (err) { console.warn('[detail] API 失败,退回列表数据:', err.message); }
   }
-  if (!d) d = (window.POLICIES || []).find(p => p.uid === uid) || null;
+  if (!d) {
+    try {
+      const { policies } = await window.PolicyData.getSnapshot();
+      d = policies.find(p => p.uid === uid);
+    } catch (err) { console.warn('[detail] 快照读取失败:', err.message); }
+  }
   if (!d) {
     put('detail-body', '<div class="d-body"><p>未找到这份文件。静态快照模式下只能查看'
       + '列表里已有的条目。</p></div>');
