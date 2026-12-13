@@ -66,6 +66,15 @@ def is_cabinet_resolution(doc) -> bool:
     return bool(doc.resolved_at) and not doc.published_at and not doc.gazette_series
 
 
+def public_status(doc: Document) -> tuple[str, str]:
+    """采集队列的状态不一定是法律状态。列表、详情及统计都只展示来源可确认的事实。"""
+    if doc.pipeline == "cabinet_json" and doc.status_id == "pending_gazette" and is_cabinet_resolution(doc):
+        return "resolved", "内阁已作出决议"
+    if doc.status_id == "gazetted" and not doc.gazette_series and doc.published_at:
+        return "published", "官网已发布"
+    return doc.status_id, doc.status.zh
+
+
 def uid_agency(uid: str) -> str:
     """uid 的第二段(TH-<机关>-<日期>-…):官网来源的条目,这一段就是来源网站所属的机关。"""
     parts = str(uid or "").split("-")
@@ -98,17 +107,19 @@ def document_view(s: Session, doc: Document, today: date) -> dict:
     org_label, org_issuer, org_related, issuer_ids = attribution(
         doc, {a.agency_id: org_name(a.agency_id) for a in agencies}, with_ids=True)
 
-    lf, st = doc.legal_form, doc.status
+    lf = doc.legal_form
+    status, status_label = public_status(doc)
     if doc.effective_from:
         eff = "已生效" if doc.effective_from <= today else f"生效 {doc.effective_from.isoformat()}"
-    elif doc.status_id == "pending_gazette":
+    elif status in ("resolved", "published"):
+        eff = "未确认生效日"
+    elif status == "pending_gazette":
         eff = "待刊公报后生效"
     elif doc.comment_deadline:
         eff = f"意见截止 {doc.comment_deadline.isoformat()}"
     else:
-        eff = st.zh
+        eff = status_label
 
-    status_label = st.zh
     if doc.status_id == "gazetted" and doc.effective_from and doc.effective_from > today:
         status_label = f"{doc.effective_from.isoformat()[5:]} 起施行"
 
@@ -256,9 +267,11 @@ def overview(s: Session) -> dict:
     picked = 0
     for v in views:
         v["featured"] = False
-        if picked < settings.feed_size and per_org[v["org"]] < 2:
+        # 同一决议的相关部委组合各异,不能拿组合当作不同的发文机关。
+        issuer = "cabinet" if v["provenance"] == "cabinet_json" else v["org_issuer"] or v["org"]
+        if picked < settings.feed_size and per_org[issuer] < 2:
             v["featured"] = True
-            per_org[v["org"]] += 1
+            per_org[issuer] += 1
             picked += 1
     last_run, _ = source_health(s)
     dates = sorted(v["date"] for v in views if v["date"] and v["date"] <= today.isoformat())
@@ -784,7 +797,7 @@ def morphology(s: Session) -> dict:
     docs = s.scalars(select(Document).order_by(Document.uid)).all()
     total = len(docs)
     forms = {f.id: f for f in s.scalars(select(LegalForm).order_by(LegalForm.id)).all()}
-    statuses = _ordered(s.scalars(select(Status)).all(), STATUS_ORDER)
+    statuses = {x.id: x.zh for x in _ordered(s.scalars(select(Status)).all(), STATUS_ORDER)}
     domains = {d.id: d for d in s.scalars(select(Domain).order_by(Domain.id)).all()}
     instruments = {i.id: i for i in s.scalars(select(Instrument).order_by(Instrument.id)).all()}
     classes = {c.id: c for c in _ordered(s.scalars(select(InstrumentClass)).all(), CLASS_ORDER)}
@@ -807,7 +820,9 @@ def morphology(s: Session) -> dict:
         f = forms.get(d.legal_form_id)
         stab = f.stability if f else 1
         form_n[d.legal_form_id] += 1
-        status_n[d.status_id] += 1
+        status, label = public_status(d)
+        statuses[status] = label
+        status_n[status] += 1
         stab_sum += stab
         binding += bool(f and f.justiciable)
         in_force += bool(d.status and d.status.in_force)
@@ -888,8 +903,8 @@ def morphology(s: Session) -> dict:
         "top_instruments": [{"zh": instruments[iid].zh, "class": classes[instruments[iid].class_id].zh, "n": n}
                             for iid, n in sorted(instr_n.items(), key=lambda kv: (-kv[1], kv[0]))[:8]
                             if iid in instruments],
-        "statuses": [{"id": x.id, "zh": x.zh, "n": status_n.get(x.id, 0), "pct": _pct(status_n.get(x.id, 0), total)}
-                     for x in statuses],
+        "statuses": [{"id": sid, "zh": label, "n": status_n[sid], "pct": _pct(status_n[sid], total)}
+                     for sid, label in statuses.items()],
         "matrix": {"rows": [{"id": d, "zh": domains[d].zh if d in domains else d} for d in dom_order],
                    "cols": [{"id": r["id"], "zh": r["zh"]} for r in used_forms],
                    "cells": [[matrix[d].get(r["id"], 0) for r in used_forms] for d in dom_order]},

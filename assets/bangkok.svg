@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 620 300" fill="none">
+  <title>曼谷湄南河畔的郑王庙与城市天际线</title>
+  <defs>
+    <pattern id="windows" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#bdb9ac"/><path d="M0 2h4" stroke="#f2efe8" stroke-width="2"/>
+    </pattern>
+    <pattern id="tiles" width="6" height="5" patternUnits="userSpaceOnUse">
+      <rect width="6" height="5" fill="#b0332a"/><path d="M0 1h6M3 1v2" stroke="#e8b04b" stroke-width=".9"/>
+    </pattern>
+    <pattern id="mosaic" width="6" height="7" patternUnits="userSpaceOnUse">
+      <rect width="6" height="7" fill="#f2efe8"/><path d="M3 0 0 3.5 3 7 6 3.5Z" stroke="#55524b" stroke-width="1.2"/>
+      <circle cx="3" cy="3.5" r="1" fill="#b0332a"/>
+    </pattern>
+    <pattern id="bricks" width="5" height="6" patternUnits="userSpaceOnUse">
+      <rect width="5" height="6" fill="#3f556f"/><path d="M0 0h5M2 2v2" stroke="#dbd6c9" stroke-width="1.3"/>
+    </pattern>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#a1a8aa"/><stop offset="1" stop-color="#edeae2" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".3" stop-color="white"/></linearGradient>
+    <mask id="mist"><path fill="url(#fade)" d="M0 0h620v300H0z"/></mask>
+    <g id="prang" stroke="#171a1c" stroke-linejoin="round" stroke-width="1.4">
+      <path d="M0 5v43M-5 15l5 8 5-8M-4 22l4 7 4-7M-2 11h4"/>
+      <path d="M-3 33h6l-1 5 4 9H-6l4-9Z" fill="#a8721c"/>
+      <path d="M-5 45H5L18 101l1 22 6 12h-50l6-12 1-22Z" fill="url(#mosaic)"/>
+      <path d="M0 47 5 93v35h-10V93Z" fill="#faf9f5"/>
+      <path d="M-7 54H7M-9 61H9M-11 68h22M-12 76h24M-15 84h30M-18 94h36M-19 101h38M-20 109h40M-22 119h44M-22 125h44" stroke-width="2.1"/>
+      <path d="M-21 94l4 7 3-11 4 9 5-10 5 12 5-12 5 10 4-9 3 11 4-7-3 12h-36Z" fill="#e8b04b"/>
+      <path d="M-19 129h38l5 7v22l7 3v6h-62v-6l7-3v-22Z" fill="url(#bricks)"/>
+      <path d="M-27 131l3 8h48l3-8M-28 154H28" stroke="#f2efe8" stroke-width="3"/>
+      <path d="M-13 157v-17l13-24 13 24v17Z" fill="#edeae2"/>
+      <path d="M-7 155v-14l7-13 7 13v14Z" fill="#171a1c"/>
+      <path d="M0 139v12" stroke="#e8b04b" stroke-width="4"/>
+      <path d="M-29 164h58l-2 9 9 5v9l-4 3 10 7v10l7 4v8h-98v-8l7-4v-10l10-7-4-3v-9l9-5Z" fill="url(#mosaic)"/>
+      <path d="M-32 166h64M-31 173h62M-39 179h78M-38 187h76M-40 193h80M-46 200h92M-50 211H50" stroke-width="3.4"/>
+      <path d="M-14 219l7-59H7l7 59Z" fill="url(#bricks)"/>
+      <path d="M-15 218l7-58M15 218l-7-58" stroke="#e8b04b" stroke-width="3"/>
+    </g>
+    <g id="hall" stroke="#171a1c" stroke-linejoin="round">
+      <path d="M0 0h94v35H0z" fill="#faf9f5"/>
+      <path d="M5 32V6h6v26m7 0V6h6v26m7 0V6h6v26m7 0V6h6v26m7 0V6h6v26m7 0V6h6v26m7 0V6h6v26" fill="#55524b"/>
+      <path d="M-12 3Q7-7 24-36h60q4 26 21 39Z" fill="url(#tiles)"/>
+      <path d="M-7-7q20-9 31-30h58q0 14 17 30ZM-1-17q16-8 26-25h54q2 15 15 25Z" fill="url(#tiles)"/>
+      <path d="M-12-5Q-13 4-6 1h63q1 6-4-4L24-49 1-9Z" fill="#171a1c"/>
+      <path d="M-9 0q26-13 33-49Q31-16 56 0M24-42q-6-10 2-15l-2 10M80-40l4-8M93-17l3-8M99-7l3-7" stroke="#a8721c" stroke-width="2.4"/>
+      <path d="M5-2q12-6 19-26Q31-8 42-2Z" fill="url(#mosaic)"/>
+    </g>
+    <g id="tree" fill="#55524b">
+      <path d="M1 0v-33M1-9l-10-11m10 8 11-15" stroke="#171a1c" stroke-width="3"/>
+      <circle cy="-32" r="12"/><circle cx="-10" cy="-24" r="9"/><circle cx="10" cy="-26" r="10"/><circle cy="-20" r="11"/>
+    </g>
+  </defs>
+  <g mask="url(#mist)">
+    <circle cx="412" cy="127" r="89" fill="#e8b04b"/>
+    <path d="M281 80h117m-67 4h33m96 16h104m-120 4h72m-217 22h128m12-62h34m-30-4h75" stroke="#faf9f5" stroke-width="2" opacity=".8"/>
+    <g stroke="#55524b" stroke-width="1.7">
+      <path d="M166 85q7-3 13 4 3-9 12-10M190 105q6-1 10 4 1-6 8-8M213 70q7-3 13 4 3-9 12-10M495 45q4-3 10 2 3-6 9-6"/>
+    </g>
+    <path fill="#dbd6c9" d="M0 214v-34h71v-23h24v45h17v-76h29v66h23v-33h44v-26h15v-15h22v47h20v-35h18v22h15v-17h18v36h148v-17h22v-20h20v-20h18v66h9V98h38v86h31v-54h18v103H0Z"/>
+    <path fill="url(#windows)" d="M48 220v-39h38v-38h20v44h22v-27h39v33h14v-62h24v49h17v-21h22v42h12v-33h21v56zm407-3v-47h43v-20h23v34h37v-68h24v48h7v-29h31v85Z"/>
+    <g fill="#8b877c">
+      <path d="M142 206v-89l9-8v-6h5v5l8 9v89M191 203v-55h24v55M232 200v-86h22v88M528 208V89h18v125M601 210v-90h11v90"/>
+      <path d="M551 190V82h12V65h9v12h8v10l-8 2v12h-5v13h7v-7h7v82Z"/>
+      <path d="M153 88v24m-8 17h15m-15 7h15m-15 7h15m-15 7h15m-15 7h15m-15 7h15m81-45v68m7-68v61m286-86v76m32-98v14" stroke="#f2efe8" stroke-width="2"/>
+    </g>
+    <use xlink:href="#prang" transform="translate(366 2) scale(1.03)"/>
+    <use xlink:href="#prang" transform="translate(297 100) scale(.57)"/>
+    <use xlink:href="#prang" transform="translate(432 98) scale(.58)"/>
+    <use xlink:href="#hall" transform="translate(174 199) scale(.7)"/>
+    <use xlink:href="#hall" transform="translate(465 194) scale(.92)"/>
+    <use xlink:href="#hall" transform="translate(568 200) scale(.78)"/>
+    <use xlink:href="#hall" transform="translate(310 206) scale(.56)"/>
+    <use xlink:href="#hall" transform="translate(374 202) scale(.68)"/>
+    <path d="M0 227v-22l197-3v21h423v10H0Z" fill="#55524b"/>
+    <g opacity=".98">
+      <use xlink:href="#tree" transform="translate(118 222) scale(1.2)"/>
+      <use xlink:href="#tree" transform="translate(149 224) scale(.87)"/>
+      <use xlink:href="#tree" transform="translate(174 226) scale(.57)"/>
+      <use xlink:href="#tree" transform="translate(251 225) scale(.96)"/>
+      <use xlink:href="#tree" transform="translate(271 224) scale(.65)"/>
+      <use xlink:href="#tree" transform="translate(307 224) scale(.45)"/>
+      <use xlink:href="#tree" transform="translate(457 227) scale(.9)"/>
+      <use xlink:href="#tree" transform="translate(484 227) scale(.54)"/>
+      <use xlink:href="#tree" transform="translate(554 228) scale(.85)"/>
+      <use xlink:href="#tree" transform="translate(616 228) scale(1.2)"/>
+    </g>
+    <path fill="url(#water)" d="M0 230h620v70H0Z"/>
+    <path stroke="#faf9f5" stroke-width="2" d="M123 225h480M88 238h189m83 1h219m-327 6h81m52 0h216m-423 6h126m122 0h111m-477 6h160m76 6h120m100 12h108m-182-9h151m-280 12h63m-208 7h141m29 6h118"/>
+    <path stroke="#5b7391" d="M2 234h278m125 1h191m-395 7h105m26-1h42m82 8h92m-445 21h112m346-11h80m-261 14h122m-170 4h65M92 261h100"/>
+    <g transform="translate(208 252)" stroke="#171a1c" stroke-linejoin="round">
+      <path fill="#171a1c" d="M0-4q41 10 149 7l-15 13H35Q12 13 0-4Z"/>
+      <path d="M11 3q63 10 131 4M26 10h111" stroke="#e8b04b" stroke-width="2"/>
+      <path d="M54 2v-13m19 14v-14m21 14v-14m20 14v-14m19 14v-14M9-1 5-14l8 7" stroke-width="2"/>
+      <path fill="#b0332a" d="M40-9l9-5h81l11 5Z"/>
+      <path d="M135 2l41 10m-37-9 12-6" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

@@ -159,9 +159,9 @@ def _alternates(canonical: str) -> tuple[str, str]:
 
 def hreflang_links(canonical: str) -> str:
     """简繁互指 + x-default(指简体)。两种字形的页面上写的完全一样。没有对应繁体页时返回空串。"""
-    if not _has_hant(canonical) or not _INDEX.get().hant:
-        return ""            # 繁体版不参与收录(release.json 的 hant=false)时,不指向 noindex 的页面
     hans, hant = _alternates(canonical)
+    if not _has_hant(canonical) or not indexable(hant):
+        return ""
     return (f'<link rel="alternate" hreflang="zh-Hans" href="{e(hans)}">\n'
             f'<link rel="alternate" hreflang="zh-Hant" href="{e(hant)}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{e(hans)}">')
@@ -497,6 +497,8 @@ def _lede(v: dict, gazetted: bool = True, issuer: bool = True, site: str = "") -
                 else f"{title}{no}于 {d['published_at']} 在泰国皇家公报刊登")
     elif d.get("resolved_at"):
         what = f"泰国内阁于 {d['resolved_at']} 就{title}作出决议{no}"
+        if v.get("provenance") == "cabinet_json":
+            return f"{what}。仅凭决议日无法判断相关规定何时生效。"
     else:
         who = who or "泰国政府"
         what = f"{who}{' ' if who[-1:].isascii() else ''}发布{title}{no}"
@@ -568,23 +570,28 @@ def render_page(s: Session, doc: Document, today, titles: dict[str, str],
     facts_html = "".join(f"<dt>{e(k)}</dt><dd>{e(val)}</dd>" for k, val in facts if val)
 
     first_official = official[0].url if official else ""
-    legislation = {
-        "@context": "https://schema.org", "@type": "Legislation",
-        "name": v["title_zh"], "alternateName": v["title_th"] or None,
+    # 内阁会议可能只是听取报告。中文摘要按文章标记,不声明法律效力。
+    resolution = is_cabinet_resolution(doc) and v.get("provenance") == "cabinet_json"
+    source = {"@type": "DigitalDocument" if resolution else "Legislation",
+              "name": v["title_th"] or v["title_zh"], "inLanguage": "th", "url": first_official}
+    specific = {"headline": v["title_zh"], "citation": first_official} if resolution else {
         "legislationIdentifier": v["doc_no"] or doc.uid,
         "legislationJurisdiction": "TH",
         "legislationType": v["legal_form"],
         "legislationDate": d.get("published_at") or d.get("resolved_at"),
         "legislationLegalForce": legal_force(doc, today),
-        # 只在机关确是发文者时才声明(见 issuer_info);印证不了的不写
         "legislationPassedBy": _passed_by(org_issuer) if is_issuer else None,
         "datePublished": v["date"] or None,
+    }
+    metadata = {
+        "@context": "https://schema.org", "@type": "Article" if resolution else "Legislation",
+        "name": v["title_zh"], "alternateName": v["title_th"] or None,
+        **specific,
         "inLanguage": _lang(), "url": canonical, "abstract": v["summary_zh"],
         "about": dom[1] or None,
         "isAccessibleForFree": True,
         # 本页是泰文原文的中文译述:指明原作,方便搜索与 AI 引擎追溯到官方来源
-        "translationOfWork": ({"@type": "Legislation", "name": v["title_th"] or v["title_zh"],
-                               "inLanguage": "th", "url": first_official} if first_official else None),
+        "translationOfWork": source if first_official else None,
         "isBasedOn": first_official or None,
         # 与首页的 Organization / WebSite 用同一个 @id,搜索引擎把各页归到同一个站点实体
         "publisher": {"@type": "Organization", "@id": f"{settings.site_url}/#org", "name": SITE_NAME,
@@ -593,7 +600,7 @@ def render_page(s: Session, doc: Document, today, titles: dict[str, str],
                      "url": _home()},
         "mainEntityOfPage": canonical,
     }
-    legislation = {k: val for k, val in legislation.items() if val}
+    metadata = {k: val for k, val in metadata.items() if val}
     crumbs = [("首页", _home()), ("全部政策", f"{_base()}/p/index.html")]
     if dom[0]:
         crumbs.append((dom[1], topic_url(dom[0])))
@@ -641,7 +648,7 @@ def render_page(s: Session, doc: Document, today, titles: dict[str, str],
 <div class="ad-slot" data-slot="landing_bottom" style="margin-top:18px"></div>
 <p style="margin-top:18px"><a href="../index.html">{BACK_HOME()}</a></p>
 """
-    return _head(title, desc, canonical, [legislation, breadcrumb], og_type="article") + body + _foot()
+    return _head(title, desc, canonical, [metadata, breadcrumb], og_type="article") + body + _foot()
 
 
 def _rows_html(items, up: str = "") -> str:
@@ -798,10 +805,34 @@ COLL_LATEST = 20            # 专题页 / 影响对象页开头带摘要展示�
 COLL_KEEP_WHOLE = 5         # 只比上面多出这么几条以内就整页都带摘要,不为三五条另起一个目录
 
 
+def reading_examples(reading: dict, items: list[dict]) -> str:
+    """只有能在本专题找到原文与正文要点时,才显示整组对照。"""
+    if not reading:
+        return ""
+    docs = {x["uid"]: x for x in items if x.get("official") and x.get("points")}
+    rows = []
+    for uid, label, note in reading["examples"]:
+        if uid not in docs:
+            log.warning("专题示例缺少原文或要点,暂不显示: %s", uid)
+            return ""
+        x = docs[uid]
+        rows.append(f'<tr><th scope="row"><a href="../{e(slug(uid))}.html">{e(label)}</a>'
+                    f'<time datetime="{e(x["date"])}">{e(x["date"])}</time></th><td>{e(note)} '
+                    f'<a href="{e(x["official"])}" target="_blank" rel="noopener">泰文原文 ↗</a></td></tr>')
+    if not rows:
+        return ""
+    return (f'<section class="examples"><h2>{e(reading["question"])}</h2>'
+            f'<p>{e(reading["answer"])}</p><table><thead><tr><th scope="col">文件与日期</th>'
+            '<th scope="col">核对内容</th></tr></thead><tbody>' + "".join(rows)
+            + f'</tbody></table><p class="scope-note">示例整理于 {e(reading["updated"])} · '
+              '<a href="../../about.html#source">资料来源与翻译说明</a></p></section>')
+
+
 def render_collection(url: str, title: str, h1: str, scope: str, items: list[dict], crumb: str,
-                      party: str | None = None, related: str = "", desc_lead: str = "") -> str:
+                      party: str | None = None, related: str = "", desc_lead: str = "",
+                      reading: dict | None = None) -> str:
     """汇编页:列出已收录条目的日期、机关、标题、摘要、要点与泰文原文链接。
-    刻意不写任何综述 —— 页面上的每一句都来自某一条有官方原文的条目。
+    阅读示例只引用本专题中有正文要点的条目。
 
     条目多的页面(「影响外资企业」440 条、BOI 91 条)原先每一条都带摘要和要点,一页 580 KB、5100 个节点:
     手机上首屏要 2 秒多,AI 助手取页面时也只读得进开头一小段。现在与领域页同一结构 ——
@@ -810,7 +841,11 @@ def render_collection(url: str, title: str, h1: str, scope: str, items: list[dic
     items = sorted(items, key=lambda x: (x["date"] or "", x["uid"]), reverse=True)
     latest = items[0]["date"] if items else ""
     tail = f"共 {len(items)} 条" + (f",最新 {latest}" if latest else "") + ";每条附中文摘要与泰文原文链接。"
-    desc = clip(f"{desc_lead}{scope}{tail}" if desc_lead else f"{scope} {tail}")
+    examples = reading["html"] if reading else ""
+    intro = reading["answer"] if reading else scope
+    modified = max(latest or "", reading["updated"]) if reading else latest
+    desc = clip(reading["question"] + intro) if reading else clip(
+        f"{desc_lead}{scope}{tail}" if desc_lead else f"{scope} {tail}")
 
     def stance_of(x: dict) -> str:
         if not party:
@@ -837,7 +872,7 @@ def render_collection(url: str, title: str, h1: str, scope: str, items: list[dic
             older += (f'<h3 class="mod yr" id="y{e(y)}">{e(y)} 年 · {len(by_year[y])} 条</h3>'
                       f'<div class="lib-wrap">{rows}</div>')
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": url,
-           "inLanguage": _lang(), "description": scope, **({"dateModified": latest} if latest else {}),
+           "inLanguage": _lang(), "description": intro, **({"dateModified": modified} if modified else {}),
            "isPartOf": {"@type": "WebSite", "@id": f"{_home()}#website", "name": SITE_NAME, "url": _home()},
            "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
                           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": x["url"],
@@ -848,7 +883,7 @@ def render_collection(url: str, title: str, h1: str, scope: str, items: list[dic
     body = (f'<div class="crumb"><a href="../index.html">全部政策</a> / {e(crumb)}</div>'
             f'<h1 class="page">{e(h1)}</h1>'
             f'<div class="page-sub">{e(scope)}<br>共 <b>{len(items)}</b> 条' + (f",最新 {e(latest)}" if latest else "")
-            + f"。{how},一切以泰文原文为准。</div>"
+            + ("。请以泰文原文为准。</div>" if examples else f"。{how},一切以泰文原文为准。</div>") + examples
             + (f'<h2 class="mod sec">最新 {len(head_items)} 条</h2>' if rest else "")
             + cards + older + related)
     return _head(title, desc, url, ld, up="../../") + body + _foot("../../")
@@ -866,9 +901,16 @@ def collection_pages(entries: list[dict], parties_zh: dict[str, str]) -> tuple[l
     for t in cfg.get("topics") or []:
         items = [x for x in entries if topic_matches(x, t.get("match") or {})]
         if len(items) >= MIN_COLLECTION:
-            pages.append(("t", t["id"], t["title_zh"], items, t))
+            # 简繁两版的示例只含相对路径及官方外链，可共用校验后的表格。
+            html = reading_examples(t.get("reading"), items)
+            reading = {**t["reading"], "html": html} if html else None
+            pages.append(("t", t["id"], t["title_zh"], items, {**t, "reading": reading}))
     index = [{"kind": k, "id": i, "zh": zh, "n": len(items), "href": f"p/{k}/{i}.html",
               "date": max((x["date"] for x in items if x["date"]), default="")} for k, i, zh, items, _ in pages]
+    for entry, (_, _, _, _, topic) in zip(index, pages):
+        reading = (topic or {}).get("reading")
+        if reading:
+            entry["edited"] = reading["updated"]
     return pages, index
 
 
@@ -892,10 +934,11 @@ def render_collections(pages: list[tuple], index: list[dict]) -> dict[str, str]:
                 items, f"影响对象 / {zh}", party=pid, related=related(kind, pid),
                 desc_lead=f"影响{zh}的泰国政策汇总:")
         else:
+            heading = f"泰国{zh}政策与官方文件"
             html = render_collection(
-                f"{_base()}/p/t/{pid}.html", f"泰国{zh}:历次公报汇总 | {SITE_NAME}",
-                f"泰国{zh}:历次公报汇总", t["scope_zh"], items, f"专题 / {zh}", related=related(kind, pid),
-                desc_lead=f"泰国{zh}:")
+                f"{_base()}/p/t/{pid}.html", f"{heading} | {SITE_NAME}",
+                heading, t["scope_zh"], items, f"专题 / {zh}", related=related(kind, pid),
+                desc_lead=f"泰国{zh}。", reading=t.get("reading"))
         out[f"{kind}/{pid}.html"] = html
     return out
 
@@ -1075,9 +1118,10 @@ def render_llms(entries: list[dict], topics: list[tuple[str, str, int]], full: b
             f"> {SITE_DESC}", "",
             "- 内容:泰国皇家公报(Royal Thai Government Gazette)、内阁决议与部委公告的中文标题、摘要、"
             "分类与生命周期日期。",
-            "- 溯源:每一条都附泰国政府网站(*.go.th)的泰文原文链接与公报卷期/文号;没有官方原文的内容不收录。",
-            "- 译文性质:非官方翻译,以泰文原文为准;不构成法律或税务意见。",
-            "- 更新:每天自动采集官方数据源并更新。",
+            "- 每条附泰国政府网站（*.go.th）的泰文原文链接，有公报卷期或文号时一并列出。",
+            "- 中文由 AI 整理，属于非官方翻译，以泰文原文为准。内容不构成法律或税务意见。",
+            f"- 每日采集。各来源最新文件日期见[首页]({site}/)的收录范围，皇家公报索引可能滞后数月。",
+            "- 内阁决议可能涉及报告或任命。仅凭决议无法确认是否刊登公报或何时生效。",
             "- 日期:决议日、公报刊登日(或发文机关发布日)、生效日分开记录;刊登日不等于生效日,"
             "回答「何时生效」请用条目里的生效日,条目没写生效日就说明未载明。",
             f"- 引用方式:《政策中文标题》中文摘要,{SITE_NAME},页面链接(泰文原文:官方链接)。"
@@ -1151,10 +1195,7 @@ def _coverage(entries: list[dict]) -> str | None:
 def update_index_html(entries: list[dict], topics: list[tuple[str, str, int]], cfg: dict,
                       collections: list[dict] = (), who: list[dict] = (),
                       overview: dict | None = None) -> bool:
-    """overview:A.overview 的结果(与 data/site/policies.json 同一份)。首页「最新收录」实际显示的
-    featured 条目预渲染进 <!-- seo:feed -->,页头时间戳、条数与数据说明预渲染进 seo:stamp / seo:today-sub /
-    seo:lag-note —— 与 js/data.js 的 renderOverview 同一口径,前端加载后替换成同样的文字,版面不跳。
-    None 表示不动这几个区块。"""
+    """按同一份 overview 生成首页快照。没传数据时只更新 head 和导航。"""
     path = REPO_ROOT / "index.html"
     if not path.exists():
         return False
@@ -1177,7 +1218,7 @@ def update_index_html(entries: list[dict], topics: list[tuple[str, str, int]], c
          "temporalCoverage": _coverage(entries),
          "spatialCoverage": {"@type": "Place", "name": "Thailand"},
          "creator": {"@id": f"{site}/#org"},
-         "isBasedOn": "https://ratchakitcha.soc.go.th/",
+         "isBasedOn": [url for _, url in _HOME_SOURCES.values()],
          "dateModified": entries[0]["date"] if entries else None,
          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
                            "contentUrl": f"{site}/data/site/policies.json"},
@@ -1201,7 +1242,6 @@ def update_index_html(entries: list[dict], topics: list[tuple[str, str, int]], c
         *[f'<meta name="{metas[k]}" content="{e(ver[k])}">' for k in metas if ver.get(k)],
         _ld(graph)] if x)
     nav = " · ".join(f'<a href="p/topic/{e(i)}.html">{e(zh)}</a>' for i, zh, _ in topics)
-    latest = " · ".join(f'<a href="p/{e(slug(x["uid"]))}.html">{e(x["title"])}</a>' for x in entries[:12])
     coll = " · ".join(f'<a href="{e(x["href"])}">{e(x["zh"])}</a>' for x in collections)
     whos = " · ".join(f'<a href="{e(x["href"])}">{e(x["zh"])}</a>' for x in who)
     links = (f'<nav class="seo-nav" aria-label="站内导航">'
@@ -1210,7 +1250,7 @@ def update_index_html(entries: list[dict], topics: list[tuple[str, str, int]], c
              + (f"<div><b>按影响对象</b> {whos}</div>" if whos else "")
              + f'<div><b>指南与汇总</b> <a href="{GUIDE_PATH}">泰国皇家公报(政府公报)中文指南</a> · '
                '<a href="p/week/index.html">按周汇总</a> · <a href="p/index.html">全部政策目录</a></div>'
-             + (f"<div><b>最新收录</b> {latest}</div>" if latest else "") + "</nav>")
+             + "</nav>")
     old = path.read_text(encoding="utf-8")
     new = _replace_block(_replace_block(old, "head", head), "links", links)
     if overview is not None:
@@ -1261,56 +1301,56 @@ def _static_head(text: str, fname: str, name: str, kind: str) -> str:
     return "\n".join(x for x in og if x) + "\n" + _ld(ld)
 
 
-# ───────────────────── 首页「最新收录」预渲染(<!-- seo:feed -->) ─────────────────────
-
-_DIR_LABEL = {"tight": "▲ 收紧", "loose": "▼ 放宽"}
-_STANCE_PREFIX = {"constrain": "约束 · ", "support": "利好 · ", "neutral": ""}
-
-
-def _cut(t: str, n: int) -> str:
-    t = str(t or "")
-    return t[:n] + "…" if len(t) > n else t
-
-
-def _card_org(p: dict) -> str:
-    """卡片上的机关:与 js/data.js 一样,优先用导出时判断过的 org_shown。"""
-    return p["org_shown"] if "org_shown" in p else (p.get("org") or "")
+# 首页只在导出时渲染。领域列表和原文入口在无 JavaScript 时也可用。
+_HOME_SOURCES = {
+    "cabinet_json": ("内阁决议", "https://resolution.soc.go.th/"),
+    "gazette_json": ("皇家公报", "https://ratchakitcha.soc.go.th/"),
+    "boi_web": ("BOI 公告", "https://www.boi.go.th/index.php?page=boi_announcements"),
+    "rd_web": ("税务厅新法", "https://www.rd.go.th/284.html"),
+}
 
 
 def render_policy_card(p: dict) -> str:
-    """与 js/data.js 的 policyCard 同一结构、同一类名、同一处空白,前端加载后整体替换时版面不跳。
-    只少了点击打开站内详情的 onclick:脚本还没加载完时点标题,直接去落地页,而不是调用还不存在的函数。"""
+    """只摘一条正文要点。需要上下文的读者可直接打开固定地址,分享时仍能回到同一份文件。"""
     dates = p.get("dates") or {}
     pub = dates.get("published_at") or p.get("date")
-    verb = "刊登" if p.get("doc_no_label") == "公报" else ("发布" if dates.get("published_at") else "决议")
-    points = (p.get("key_points") or [])[:2]
-    meta = "".join(x for x in [
-        f'<span>{e(_card_org(p))}</span>' if _card_org(p) else "",
-        f'<span>{e(p.get("doc_no_label") or "文号")} <b>{e(p["doc_no"])}</b></span>' if p.get("doc_no") else "",
-        f"<span>{verb} {e(pub)}</span>" if pub else "",
-        (f'<span><a href="{e(p["source_url"])}" target="_blank" rel="noopener"\n'
-         f'    onclick="event.stopPropagation()">泰文原文 ↗</a></span>') if p.get("source_url") else ""])
-    d = p.get("direction")
-    dir_ = f'<span class="dir {e(d)}">{_DIR_LABEL[d]}</span>' if d in _DIR_LABEL else ""
-    chips = "".join(f'<span class="party {e(x.get("stance"))}">{e(_STANCE_PREFIX.get(x.get("stance"), ""))}'
-                    f'{e(x.get("label"))}</span>' for x in (p.get("parties") or [])[:2])
-    body = (f'<div class="pc-sum">{e(p.get("summary_zh"))}</div><ul class="pc-points">'
-            + "".join(f"<li>{e(k)}</li>" for k in points) + "</ul>" if points
-            else f'<div class="pc-sum"><span class="thin-tag">摘要仅据标题</span>{e(_cut(p.get("summary_zh"), 90))}</div>')
-    return f"""<div class="card policy-card">
-    <div class="pc-top">
-      <span class="chip {e(p.get("domain"))}">{e(p.get("domain_label"))}</span>
-      {dir_}{chips}
-      {'<span class="verified">已人工复核</span>' if p.get("verified") else ''}
-    </div>
-    <a class="pc-title" href="p/{e(str(p["uid"]).lower())}.html">{e(p.get("title_zh"))}</a>
-    {body}
-    <div class="pc-meta">{meta}</div>
-  </div>"""
+    source = _HOME_SOURCES.get(p.get("provenance"), ("", ""))[0]
+    if not source:
+        source = "皇家公报" if p.get("doc_no_label") == "公报" else ("官网发布" if dates.get("published_at") else "内阁决议")
+    points = sound_points(p.get("key_points"))
+    text = e(points[0]) if points else '<span class="thin-tag">摘要仅据标题</span>' + e(p.get("summary_zh"))
+    if p.get("verified"):
+        text += ' <span class="verified">已人工复核</span>'
+    number = f'<span>{e(p.get("doc_no_label") or "文号")} <b>{e(p["doc_no"])}</b></span>' if p.get("doc_no") else ""
+    original = (f'<a href="{e(p["source_url"])}" target="_blank" rel="noopener">泰文原文 ↗</a>'
+                if p.get("source_url") else "")
+    return f"""<article class="card policy-card">
+    <div class="pc-top"><span class="chip {e(p.get("domain"))}">{e(p.get("domain_label"))}</span>
+      <span>{e(source)}</span><time datetime="{e(pub)}">{e(pub)}</time></div>
+    <h3><a class="pc-title" href="p/{e(slug(p["uid"]))}.html">{e(p.get("title_zh"))}</a></h3>
+    <p class="pc-sum">{text}</p>
+    <div class="pc-meta">{number}{original}</div>
+  </article>"""
+
+
+def source_table(policies: list[dict]) -> str:
+    """各来源的最新文件日期与采集时间是两个概念。日期用决议日、刊登日或官网发布日期。"""
+    rows = []
+    for source, (label, url) in _HOME_SOURCES.items():
+        group = [p for p in policies if p.get("provenance") == source]
+        if not group:
+            continue
+        latest = max((p["date"] for p in group if p.get("date")), default="—")
+        rows.append(f'<tr><th scope="row"><a href="{e(url)}" target="_blank" rel="noopener">{label} ↗</a></th>'
+                    f'<td>{e(latest)}</td><td>{len(group):,}</td></tr>')
+    if not rows:
+        return ""
+    return ('<table class="coverage"><thead><tr><th scope="col">官方来源</th><th scope="col">最新文件</th>'
+            '<th scope="col">份数</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table>')
 
 
 def _bkk_stamp(iso: str) -> str:
-    """js/data.js 的 fmtStamp:按曼谷时间显示到分钟,如「2026-11-18 07:07 曼谷时间」。"""
+    """按曼谷时间显示到分钟,如「2026-11-18 07:07 曼谷时间」。"""
     from datetime import datetime
     try:
         d = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
@@ -1323,23 +1363,21 @@ def _bkk_stamp(iso: str) -> str:
 
 
 def home_texts(d: dict) -> dict[str, str]:
-    """首页几处由 js/data.js renderOverview 填写的文字,导出时按同一口径预先写好(受管区块名 → HTML)。"""
     st = d.get("stats") or {}
-    total = st.get("total") or len(d.get("policies") or [])
-    updated = _bkk_stamp(d["updated_at"])[:10] if d.get("updated_at") else "—"
-    gz = st.get("gazette_to") or st.get("date_to")
-    lag = (f"泰国官方公报数据集(data.go.th)通常比刊登日晚几个月开放,目前收录到 <b>{e(str(gz)[:10] if gz else '—')}</b> 刊登的公报。"
-           + (f"更新的规定来自税务厅、BOI 官网(已收 {st['agency_n']} 条,每日同步)。" if st.get("agency_n") else "")
-           + f"最近一次采集 {e(updated)}。")
-    return {"stamp": f"数据更新 {_bkk_stamp(d['updated_at'])}" if d.get("updated_at") else "加载中……",
-            "today-sub": f"最近收录的 <b>{total}</b> 条公报,读过原文、有要点的排在前面。",
-            "lag-note": lag}
+    policies = d.get("policies") or []
+    total = st.get("total") or len(policies)
+    domains = "".join(
+        f'<a class="dom-btn chip {e(x["id"])}" data-domain="{e(x["id"])}" href="p/topic/{e(x["id"])}.html">'
+        f'{e(x["zh"])} <span>{x["n"]}</span></a>' for x in st.get("by_domain", []))
+    return {"stamp": f"最近采集 {_bkk_stamp(d['updated_at'])}" if d.get("updated_at") else "",
+            "today-sub": f'收录 <b>{total:,}</b> 份泰国官方文件，提供中文摘要和泰文原文。'
+                         '中文由 AI 整理，核对条文请以原文为准。',
+            "coverage": source_table(policies),
+            "domains": domains}
 
 
 def render_home_feed(featured: list[dict]) -> str:
-    """不跑 JS 的爬虫(Bing、百度、AI 爬虫)在首页主体里读到的就是这几条;前端加载后 set('feed', …) 整体替换。"""
-    return "".join(render_policy_card(p) for p in featured) or \
-        '<div class="card"><div class="pc-sum">暂无可展示的政策。</div></div>'
+    return "".join(render_policy_card(p) for p in featured) or '<p>暂无可展示的政策。</p>'
 
 
 # ───────────────────── 繁体版:首页门户、手写静态页 ─────────────────────
@@ -1435,7 +1473,7 @@ def hant_home_aside() -> str:
 
 
 def render_hant_home(entries: list[dict], topics: list[tuple[str, str, int]], collections: list[dict],
-                     who: list[dict], weeks: list[tuple[str, int]], telegram: str = "") -> str:
+                     who: list[dict], weeks: list[tuple[str, int]], policies: list[dict], telegram: str = "") -> str:
     """/zh-hant/ 首页:静态门户页(单页应用只有简体)。entries 的 url 已是繁体地址;文字仍是简体,写盘前统一转换。"""
     url = _home()
     latest = entries[:HANT_LATEST]
@@ -1445,12 +1483,17 @@ def render_hant_home(entries: list[dict], topics: list[tuple[str, str, int]], co
     wk = " · ".join(f'<a href="p/week/{e(w)}.html">{e(week_range(w)[0])} 起({n} 条)</a>' for w, n in weeks)
     feeds = " · ".join(f'<a href="feed/{e(i)}.xml">{e(zh)}</a>' for i, zh, _ in topics)
     total = len(entries)
-    dates = [x["date"] for x in entries if x["date"]]
-    body = (f'<h1 class="page">泰国政策中文数据库:皇家公报与内阁决议</h1>'
-            f'<div class="page-sub">{e(HANT_HOME_DESC)}<br>目前收录 <b>{total}</b> 条'
-            + (f",文件日期从 {e(min(dates))} 到 {e(max(dates))}" if dates else "") + "。"
-            '本页是繁体中文版入口;互动检索、筛选与趋势图表目前只有简体版:'
-            '<a href="../" hreflang="zh-Hans">简体版首页</a> · <a href="../#search" hreflang="zh-Hans">找政策</a>。</div>'
+    coverage = source_table(policies)
+    body = ('<div class="mast"><div class="mast-copy"><h1 class="page">泰国政策中文库</h1>'
+            f'<p id="today-sub">收录 <b>{total:,}</b> 份泰国官方文件，提供中文摘要和泰文原文。'
+            '中文由 AI 整理，核对条文请以原文为准。</p>'
+            f'<p class="quick" style="margin-top:16px"><a href="{GUIDE_PATH}">皇家公报指南</a>'
+            '<a href="p/index.html">全部政策</a><a href="../#search" hreflang="zh-Hans">检索（简体）</a></p>'
+            '</div></div>'
+            + (f'<h2 class="mod sec">收录范围</h2>{coverage}'
+               '<p class="scope-note">日期为本站收录的最新文件日期。皇家公报数据有延迟，近期文件请查官网。</p>'
+               if coverage else "")
+            + '<p class="scope-note">互动检索、筛选与趋势图表见<a href="../" hreflang="zh-Hans">简体版首页</a>。</p>'
             '<nav class="coll-related">'
             + (f'<div id="by-domain" style="scroll-margin-top:110px"><b>按领域浏览</b> {nav}</div>' if nav else "")
             + (f'<div id="by-topic" style="scroll-margin-top:110px"><b>专题汇总</b> {coll}</div>' if coll else "")
@@ -1481,10 +1524,8 @@ def render_hant_home(entries: list[dict], topics: list[tuple[str, str, int]], co
 _ASSET_REF_RE = re.compile(r'((?:href|src)=")(css/|js/|assets/|favicon\.svg)')
 _DATA_BASE_RE = re.compile(r'data-base="(?!/|https?:)([^"]*)"')     # 相对的站点根前缀,繁体页多退一级
 _HTML_LANG_RE = re.compile(r'(<html\b[^>]*?\blang=")zh-CN(")')
-# 繁体 about.html 的提示:页面里说的检索框、领域按钮、「数据覆盖」都在简体首页
-HANT_ABOUT_NOTE = ('<p class="hant-note">繁体版说明:下文提到的首页检索框、「找政策」、领域按钮、「各领域条数」与「数据覆盖」'
-                   '都在<a href="../" hreflang="zh-Hans">简体版首页</a>;繁体版提供'
-                   '<a href="index.html">繁体首页</a>(按领域、专题、最新收录浏览)与'
+HANT_ABOUT_NOTE = ('<p class="hant-note">使用检索和筛选功能请前往<a href="../" hreflang="zh-Hans">简体版首页</a>。'
+                   '在<a href="index.html">繁体首页</a>可按领域和专题浏览，也可查看'
                    '<a href="p/index.html">全部政策目录</a>。</p>')
 _SWITCH_RE = re.compile(r'<a class="lang-switch"[^>]*>.*?</a>', re.S)
 _STATIC_MAIN_RE = re.compile(r'<main style="max-width:(\d+px);[^"]*">')
@@ -1546,10 +1587,8 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
         dom = min(doc.domains, key=lambda x: x.seq).domain_id if doc.domains else ""
         return (dom, domains[dom].zh) if dom in domains else ("", "其他")
 
-    # 整目录重建:已删除或被标 skip 的政策,其落地页(简繁两份)也要消失。
-    # 先把简繁全部页面渲染、转换到内存,最后才清空目录、写盘:中途出错时两套旧文件原样保留。
-    # 只清空内容、不删目录本身 —— 生产环境 p/ 是 docker 挂载点,删挂载点会 EBUSY,
-    # 导出失败会让容器启动命令(ingest && export && uvicorn)永远起不来
+    # 已删除或被标 skip 的政策不再保留落地页。
+    # 完整渲染成功后才写盘,不清空在用的目录。
     hant_root = REPO_ROOT / HANT_DIR
 
     by_dom: dict[str, list[tuple[str, str, str]]] = {}
@@ -1588,7 +1627,7 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
                                     for x in sorted(doc.parties, key=lambda x: x.party_id)],
                         "doc_no": doc.doc_no or "", "summary": split_summary(doc.summary_zh)[0],
                         "points": sound_points(split_summary(doc.summary_zh)[1]),
-                        "status": doc.status.zh, "official": official,
+                        "status": _status(views[doc.uid]), "official": official,
                         "effective": doc.effective_from.isoformat() if doc.effective_from else "",
                         "parties_zh": [parties_zh[x.party_id] for x in sorted(doc.parties, key=lambda x: x.party_id)
                                        if x.party_id in parties_zh],
@@ -1687,7 +1726,8 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
             raw["404.html"] = render_404()
             raw["index.html"] = render_hant_home(
                 ents_h, topics, topic_pages, who_pages,
-                [(w, len(by_week[w])) for w in week_ids if len(by_week[w]) >= MIN_COLLECTION][:8], telegram)
+                [(w, len(by_week[w])) for w in week_ids if len(by_week[w]) >= MIN_COLLECTION][:8],
+                overview.get("policies", []), telegram)
             # 手写静态页的繁体版:从简体文件转换(受管的 head 区块按繁体重写,与简体文件里的旧区块无关)
             if (REPO_ROOT / "index.html").exists():
                 for fname, name, kind in STATIC_PAGES:
@@ -1711,10 +1751,14 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
 
         # sitemap:lastmod 用数据自身的日期,保证导出可重复
         newest = entries[0]["date"] if entries else None
-        urls = [(f"{settings.site_url}/", newest), (f"{settings.site_url}/p/index.html", newest),
-                (f"{settings.site_url}/about.html", None), (f"{settings.site_url}/privacy.html", None)]
+        # 首页和使用说明新增来源、覆盖日期及核对指引。此日期只在正文实质改版时更新。
+        coverage_edit = "2026-12-12"
+        urls = [(f"{settings.site_url}/", max(newest or "", coverage_edit)), (f"{settings.site_url}/p/index.html", newest),
+                (f"{settings.site_url}/about.html", coverage_edit), (f"{settings.site_url}/privacy.html", None)]
         urls += [(topic_url(i), by_dom[i][0][0] or None) for i, _, _ in topics]
-        urls += [(f"{settings.site_url}/{x['href']}", x["date"] or None) for x in topic_pages + who_pages]
+        for x in topic_pages + who_pages:
+            modified = max(x["date"] or "", x.get("edited", ""))
+            urls.append((f"{settings.site_url}/{x['href']}", modified or None))
         urls += [(f"{settings.site_url}/{GUIDE_PATH}", newest)]
         urls += [(f"{settings.site_url}/p/week/index.html", newest)]
         # 条目太少的周是 noindex(见 render_week),不进 sitemap

@@ -386,3 +386,16 @@ def test_llms_full_uses_the_same_agency_label():
     assert "- 相关机关:财政部" in full and "- 发文机关:" not in full
     full = seo.render_llms([{**base, "org": "", "org_label": ""}], [], full=True)
     assert "机关:" not in full
+
+
+def test_imported_resolution_does_not_promise_gazette_publication():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    data = json.loads((root / "data/site/policies.json").read_text())
+    doc = next(p for p in data["policies"] if p["provenance"] == "cabinet_json")
+    assert doc["status_label"] != "待刊公报"
+    for base in (root, root / "zh-hant"):
+        html = (base / "p" / f"{doc['uid'].lower()}.html").read_text()
+        article = next(x for x in _lds(html) if x["@type"] == "Article")
+        assert "legislationLegalForce" not in article and article["citation"] == doc["source_url"]
+        assert "待刊公报" not in html and "待刊公報" not in html

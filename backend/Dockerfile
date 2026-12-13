@@ -19,6 +19,9 @@ COPY js /srv/js
 COPY data /srv/data
 COPY config /srv/config
 COPY p /srv/p
+# 这两个目录没有挂载宿主机卷，启动后的后台刷新完成前先提供随版本发布的文件。
+COPY zh-hant /srv/zh-hant
+COPY feed /srv/feed
 COPY sitemap.xml robots.txt privacy.html about.html admin.html favicon.svg feed.xml llms.txt llms-full.txt /srv/
 COPY assets /srv/assets
 COPY tools /srv/tools

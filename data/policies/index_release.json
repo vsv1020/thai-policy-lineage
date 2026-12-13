@@ -1,7 +1,18 @@
 {
- "_comment": "分批放出(backend/app/release.py)。2026-11-19…22 一次放出约 4,900 个新地址后 Google 曝光断崖,收缩到放量之前的那批(baseline,取自 2026-11-18 的 sitemap),其余政策页与周汇总页 noindex、不进 sitemap,每天采集时按 priority_domains 的顺序放出 per_day 页(released 由程序追加,不要手改);日报出现 gsc_visibility_drop 告警时当天暂停。hant=false:繁体版整体不参与收录。",
+ "_comment": "baseline 取自 2026-11-18 的 sitemap。采集时按领域顺序每天放出 per_day 页，released 由程序追加。日报有 gsc_visibility_drop 时暂停。hant=false 时仅开放 hant_paths 中简体已放出的对应页。空串代表首页。首批选 2026-12-12 日报近 28 天有点击的 5 页、首页、公报指南、土地用途和 BOI 专题。",
  "per_day": 40,
  "hant": false,
+ "hant_paths": [
+  "",
+  "p/t/gsb-savings.html",
+  "p/th-gaz-20260324-2-2569.html",
+  "p/th-gaz-20260407-2569-2569.html",
+  "p/topic/biz.html",
+  "p/topic/tax.html",
+  "p/guide/royal-gazette.html",
+  "p/t/land-use.html",
+  "p/t/boi.html"
+ ],
  "priority_domains": [
   "visa",
   "tax",

@@ -169,6 +169,21 @@ def test_rising_topics_are_real_counts(session):
     assert A.rising_topics(session, latest + timedelta(days=400)) == []
 
 
+def test_display_status_uses_evidence_of_publication():
+    from types import SimpleNamespace
+
+    doc = SimpleNamespace(pipeline="cabinet_json", status_id="pending_gazette",
+                          resolved_at=date(2026, 12, 8), published_at=None, gazette_series=None)
+    assert A.public_status(doc) == ("resolved", "内阁已作出决议")
+    doc.pipeline = "rd_web"
+    doc.status_id = "gazetted"
+    doc.published_at = date(2026, 11, 5)
+    doc.status = SimpleNamespace(zh="已刊公报")
+    assert A.public_status(doc) == ("published", "官网已发布")
+    doc.gazette_series = "ง"
+    assert A.public_status(doc) == ("gazetted", "已刊公报")
+
+
 def test_morphology_counts_are_consistent(session):
     from sqlalchemy import func, select
     from app import analytics as A

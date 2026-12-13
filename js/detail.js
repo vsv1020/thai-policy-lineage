@@ -11,7 +11,7 @@ const REL_LABEL = {
 };
 const CONF_LABEL = { high: '官方原文核对', med: '官方引述/二手一致', low: '单一二手来源', none: '未取得' };
 
-/* 供 data.js 的卡片与检索行调用 */
+/* 供检索行与关联文件调用 */
 window.openDetail = async function (uid) {
   go('detail');
   window.PolicyTrack && PolicyTrack.page(location.pathname.replace(/index\.html$/, '') + '#detail/' + uid);
@@ -91,7 +91,7 @@ function renderDetail(d) {
   const confNote = `字段可信度:日期 <b>${E(CONF_LABEL[conf.dates] || conf.dates || '未标注')}</b>`
     + (conf.doc_no ? ` · 文号 <b>${E(CONF_LABEL[conf.doc_no] || conf.doc_no)}</b>` : '');
 
-  put('detail-crumb', `<a href="#search">找政策</a> / ${E(d.domain_label)} / ${E(d.legal_form)}`);
+  put('detail-crumb', `<a href="#search" onclick="go('search');return false">返回检索</a> / ${E(d.domain_label)} / ${E(d.legal_form)}`);
   put('detail-body', `
     <div class="pc-top">
       <span class="chip ${E(d.domain)}">${E(d.domain_label)}</span>
@@ -130,7 +130,7 @@ function renderDetail(d) {
         <div class="tl-name">${E(x.n)}</div></div>`).join('')
     : '<div class="mod-sub">该文件尚无可用日期</div>');
   put('detail-share', `<a href="p/${E(d.uid.toLowerCase())}.html" target="_blank" rel="noopener">`
-    + `打开可分享的独立页面 ↗</a> <span style="color:var(--muted)">(无需 JS,可被搜索引擎收录)</span>`);
+    + `打开可分享的独立页面 ↗</a>`);
   put('detail-issue', d.issue_id
     ? `<a href="#" onclick="go('lineage');return false">查看「${E(d.issue_id)}」完整演进脉络 →</a>`
     : '<span style="color:var(--muted)">该文件尚未归入议题</span>');

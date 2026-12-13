@@ -22,7 +22,7 @@
       + card('平均层级', k.avg_stability, '稳定性 1–5,越高越难改')
       + card('高层级占比', k.high_tier_pct + '%', '法律 / 皇家法令')
       + card('可诉占比', k.binding_pct + '%', '强制力较强')
-      + card('现行有效', k.in_force_pct + '%', '已生效仍在执行')
+      + card('标为现行有效', k.in_force_pct + '%', '按库内状态统计')
       + card('收紧 / 放宽', `${k.tight} / ${k.loose}`, '按政策方向标注'));
   }
 
@@ -131,11 +131,10 @@
   function show() {
     if (data) { draw(data); return; }
     loading = loading || getData('morphology')
-      .then(m => { data = m; draw(m); })
-      .catch(err => { put('morph-insights', '形态数据未能加载,请稍后刷新。'); console.warn('[morph]', err.message); });
+      .then(m => { data = m; if (document.getElementById('v-morph').classList.contains('active')) draw(m); })
+      .catch(err => { loading = null; put('morph-insights', '形态数据未能加载,请稍后刷新。'); console.warn('[morph]', err.message); });
   }
   // 首次进入形态分析页时才取数与绘图(隐藏状态下 echarts 量不到尺寸)
-  document.querySelectorAll('.nav-item[data-v="morph"]').forEach(b => b.addEventListener('click', () => setTimeout(show, 30)));
   window.addEventListener('resize', () => charts.forEach(c => c.resize()));
   window.PolicyMorph = { show };
 })();

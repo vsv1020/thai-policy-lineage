@@ -65,7 +65,8 @@ def test_expected_views_present():
 
 def test_morphology_is_live():
     assert 'data-v="morph"' in HTML and "js/morph.js" in HTML
-    nav = re.search(r'<div class="nav-item[^"]*"[^>]*>.*?政策形态.*?</div>', HTML).group(0)
+    nav = re.search(r'<button class="nav-item" data-v="morph".*?</button>', HTML).group(0)
+    assert "政策形态" in nav
     assert "规划中" not in nav and "soon" not in nav
 
 
@@ -123,7 +124,7 @@ def test_nav_speaks_plain_language():
 
 
 def test_front_page_explains_itself_and_has_search():
-    assert 'id="intro"' in HTML and "给在泰国生活、经商、投资的华人用" in HTML
+    assert 'id="intro"' in HTML and "泰国政策中文库" in HTML and "中文由 AI 整理" in HTML
     assert 'id="home-q"' in HTML and 'type="search"' in HTML and 'id="sq"' in HTML
     assert HTML.count('class="dom-btn chip') == 10
     assert "24–48" not in HTML, "做不到的时效承诺不能写在首页"

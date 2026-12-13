@@ -70,7 +70,8 @@ def test_gsc_reports_daily_series_metrics_and_drop(monkeypatch):
 
     rep = M.Report(SITE, TODAY)
     with httpx.Client(transport=httpx.MockTransport(handler)) as c:
-        out = M.gsc(c, rep, {"GSC_SERVICE_ACCOUNT_JSON": "x"}, [], f"{SITE}/sitemap.xml", {}, False, 0)
+        out = M.gsc(c, rep, {"GSC_SERVICE_ACCOUNT_JSON": "x"}, [SITE + "/"], f"{SITE}/sitemap.xml", {}, False, 0)
+    assert any(i["code"] == "gsc_clicked_missing" and "1 个入口" in i["msg"] for i in rep.issues)
     assert ["date"] in seen and len(out["daily"]) == 90
     assert rep.metrics["gsc_impr_7d_avg"] == 6.0 and rep.metrics["gsc_impr_prev21_avg"] == 20.0
     issue = {i["code"]: i for i in rep.issues}["gsc_visibility_drop"]
