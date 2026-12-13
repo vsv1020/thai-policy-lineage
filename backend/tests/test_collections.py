@@ -100,3 +100,14 @@ def test_configured_topics_are_well_formed():
         else:
             assert kws and all(len(k) >= 2 for k in kws), (t["id"], "单字关键词(如「碳」)会误收")
         assert not re.search(r"利好|严格|宽松|重大|应当|建议", t["scope_zh"]), "scope_zh 只描述收录范围,不下结论"
+
+
+def test_reading_examples_require_matching_sources_and_points():
+    reading = {"examples": [["X", "示例", "查附图"]], "updated": "2026-12-12",
+               "question": "看什么？", "answer": "查当地规划。"}
+    doc = {"uid": "X", "official": "https://www.boi.go.th/a.pdf", "points": ["一"], "date": "2026-01-01"}
+    assert not seo.reading_examples(reading, [])
+    assert not seo.reading_examples(reading, [dict(doc, points=[])])
+    assert not seo.reading_examples(reading, [dict(doc, official="")])
+    page = seo.reading_examples(reading, [doc])
+    assert "<table>" in page and doc["official"] in page and "<h2>看什么？</h2>" in page

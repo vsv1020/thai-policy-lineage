@@ -4,7 +4,26 @@ const C = { ink:'#171a1c', ink2:'#55524b', muted:'#8b877c', line:'#dbd6c9', card
 window.TRENDS = null;
 const DOMAIN_COLOR = { visa:C.blue, tax:C.seal, biz:C.green, labor:C.gold, land:'#8c3b2f',
   customs:'#7a6a52', finance:'#4a6b78', digital:'#6b5b8c', education:'#7d8a5c', health:'#8a6a6a' };
-let inited = false;
+let chartLibrary;
+function showCharts(view) {
+  if (!chartLibrary) {
+    chartLibrary = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'js/echarts.min.js';
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  }
+  chartLibrary.then(() => {
+    if (!document.getElementById('v-' + view).classList.contains('active')) return;
+    if (view === 'morph') window.PolicyMorph.show();
+    else initCharts();
+  }).catch(() => {
+    chartLibrary = null;
+    document.getElementById(view + '-sub').textContent = '图表加载失败，请重新打开本页。';
+  });
+}
 
 function go(v) {
   document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
@@ -18,7 +37,8 @@ function go(v) {
   }
   // 单页切换记一次虚拟浏览;详情页由 openDetail 带着 uid 自己记
   if (v !== 'detail') window.PolicyTrack && PolicyTrack.page(location.pathname.replace(/index\.html$/, '') + '#' + v);
-  if (v === 'trends' && !inited) { inited = true; setTimeout(initCharts, 30); }
+  if (v === 'search') window.PolicySearch.load();
+  if (v === 'trends' || v === 'morph') showCharts(v);
 }
 document.querySelectorAll('.nav-item[data-v]').forEach(b => b.addEventListener('click', () => go(b.dataset.v)));
 /* 地址栏 #lineage / #trends / #morph / #dims 直接打开对应视图(繁体首页的侧栏链到这里);#search 由 search.js 处理 */
@@ -27,7 +47,7 @@ function goHash() {
   if (['lineage', 'trends', 'morph', 'dims'].includes(v) && document.getElementById('v-' + v)) go(v);
 }
 window.addEventListener('hashchange', goHash);
-goHash();
+window.addEventListener('DOMContentLoaded', goHash);
 
 /* 维度页的矩阵/双向条渲染已移到 js/dims.js —— 那里的数据来自真实聚合,
    不再是这里写死的 EV 演示数组。 */
@@ -40,10 +60,13 @@ const ax = {
 };
 const tip = { backgroundColor: C.card, borderColor: C.line, textStyle: { color: C.ink, fontSize: 12 } };
 
+const trendCharts = [];
+window.addEventListener('resize', () => trendCharts.forEach(c => c.resize()));
 function initCharts() {
   const T = window.TRENDS;
-  if (!T) return;                  // 数据未到时不画;data.js 取到 trends 后会再调用一次
-  const charts = [];
+  if (!T || !window.echarts) return;
+  const charts = trendCharts;
+  if (charts.length) { charts.forEach(c => c.resize()); return; }
   const XM = T.months;
   /* 允许重复调用:真实数据到达得比首次渲染晚时,data.js 会再调一次 */
   const mount = id => {
@@ -143,5 +166,4 @@ function initCharts() {
     charts.push(topics);
   } else empty('c-topics', '近 90 天没有明显上升的话题');
 
-  window.addEventListener('resize', () => charts.forEach(c => c.resize()));
 }

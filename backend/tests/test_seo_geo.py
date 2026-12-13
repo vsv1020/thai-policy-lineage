@@ -688,3 +688,27 @@ def test_skipped_page_paths_reads_skip_flag(tmp_path, monkeypatch):
         'not json\n', encoding="utf-8")
     monkeypatch.setattr(M, "POLICIES_DIR", tmp_path)
     assert M.skipped_page_paths() == {"/p/th-gaz-1-a.html", "/zh-hant/p/th-gaz-1-a.html"}, "繁体版同样不生成"
+
+
+def test_geo_search_results_are_not_citations():
+    rows = [{"output": [
+        {"type": "search_results", "results": [{"id": 1, "url": SITE}, {"id": 2, "url": "https://other.org"}]},
+        {"type": "message", "content": [{"type": "output_text", "text": "答案 [2]",
+                                         "annotations": [{"url": "https://notthaipolicy.com"}]}]}]},
+        {"output": [{"type": "message", "content": [{"type": "output_text", "text": "答案",
+                      "annotations": [{"url": SITE + "/p/index.html"}]}]}]},
+        {}]
+    rep = M.Report(SITE, date(2026, 12, 12))
+    client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, json=rows.pop(0))))
+    out = M.geo_probe(client, rep, "key", ["a", "b", "c"])
+    assert rep.metrics == {"geo_asked": 2, "geo_cited": 1}
+    assert out["results"][0]["cited"] is False
+    assert out["results"][1]["cited"] is True
+    assert "error" in out["results"][2]
+
+
+def test_geo_no_responses_is_not_zero_citations():
+    rep = M.Report(SITE, date(2026, 12, 12))
+    client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(401, json={})))
+    M.geo_probe(client, rep, "key", ["q"])
+    assert rep.metrics["geo_asked"] == 0 and rep.metrics.get("geo_cited") is None

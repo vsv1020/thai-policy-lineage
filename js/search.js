@@ -1,5 +1,5 @@
 /* 找政策:前端本地检索。
-   全部可呈现的政策(几百条)已随首页数据加载到 window.POLICIES,在浏览器里筛选即可 ——
+   第一次检索时才下载全库,按需在浏览器筛选。
    API 模式与静态降级模式行为一致,不依赖 /api/documents。
    地址栏 #search?q=…&domain=…&party=…&form=… 可分享、可回退。 */
 
@@ -8,10 +8,17 @@
   const state = { q: '', domain: '', party: '', form: '' };
   const MAX_ROWS = 300;
   let ready = false;
-  let pendingOpen = null;
+  let loading = false;
   let lastTracked = '';
 
-  const norm = s => String(s == null ? '' : s).toLowerCase();
+  // BOI 官网文件名用 sor / por 表示泰文文号的 ส / ป。保留前缀，避免同号文件混在一起。
+  const norm = s => String(s == null ? '' : s).toLowerCase()
+    .replace(/\b(sor|por)\.?\s*(?=\d+\/\d{4})/g, (_, p) => p === 'sor' ? 'ส.' : 'ป.');
+  function termsFor(q) {
+    const text = norm(q);
+    const number = text.match(/^(boi)?\s*第?\s*([สป]\.\d+\/\d{4})\s*(?:号|號)?(?:公告)?$/);
+    return (number ? number.slice(1) : text.split(/\s+/)).filter(Boolean);
+  }
   const hay = p => norm([p.title_zh, p.title_th, p.summary_zh, (p.key_points || []).join(' '),
     p.doc_no, p.org].join(' '));
 
@@ -64,8 +71,7 @@
   }
 
   function syncHash() {
-    // 数据到达时会在后台先渲染一遍检索列表;不在「找政策」视图时不能改地址栏,
-    // 否则从 #trends 等地址进来(或直接打开首页)会被改成 #search,刷新就落到检索页
+    // 数据返回时读者可能已切走。
     const v = document.getElementById('v-search');
     if (!v || !v.classList.contains('active')) return;
     const p = new URLSearchParams();
@@ -75,9 +81,9 @@
   }
 
   function run(track) {
-    if (!ready) return;
+    if (!ready) { load(); return; }
     const P = window.POLICIES || [];
-    const terms = norm(state.q).split(/\s+/).filter(Boolean);
+    const terms = termsFor(state.q);
     // 排序:标题命中 > 其他字段命中;再有要点 > 日期倒序 > uid
     const titleHit = p => terms.length && terms.every(t => norm(p.title_zh + ' ' + p.title_th).includes(t)) ? 0 : 1;
     const hits = P.filter(p => matches(p, terms)).map(p => [titleHit(p), (p.key_points || []).length ? 0 : 1, p])
@@ -94,7 +100,7 @@
       + (hits.length > MAX_ROWS ? `(显示前 ${MAX_ROWS} 条)` : ''));
     set('lib', hits.length ? hits.slice(0, MAX_ROWS).map(row).join('')
       : `<div class="lib-row"><div class="empty-hint">没有找到${state.q ? `包含「${esc(state.q)}」的` : '符合条件的'}政策。`
-        + `试试更短的词(如 土地、进口、利率),或按领域浏览。本站目前收录 ${st.total || P.length} 条,公报日期到 ${esc(st.date_to || '—')}。</div></div>`);
+        + `试试更短的词(如 土地、进口、利率),或按领域浏览。本站目前收录 ${st.total || P.length} 条,文件日期到 ${esc(st.date_to || '—')}。</div></div>`);
     if (track && state.q && state.q !== lastTracked && window.PolicyTrack) {
       lastTracked = state.q;
       PolicyTrack.search(state.q, hits.length);
@@ -113,14 +119,31 @@
     Object.assign(state, { q: '', domain: '', party: '', form: '' }, params || {});
     if (typeof go === 'function') go('search');
     const q = document.getElementById('sq'); if (q) q.value = state.q;
-    if (!ready) { pendingOpen = true; return; }
-    drawFacets(); run(true);
+    if (ready) { drawFacets(); run(true); }
   }
 
-  function dataReady() {
-    ready = true;
-    drawFacets();
-    if (pendingOpen) { pendingOpen = null; run(true); } else run(false);
+  async function load() {
+    if (ready) { syncHash(); return; }
+    if (loading) return;
+    loading = true;
+    set('lib-count', '正在加载检索数据…');
+    set('lib', ' ');
+    try {
+      const d = await window.PolicyData.getData('overview');
+      if (!Array.isArray(d.policies)) throw new Error('未取得政策列表');
+      window.POLICIES = d.policies;
+      window.OVERVIEW_STATS = d.stats || {};
+      ready = true;
+      drawFacets();
+      run(true);
+    } catch (err) {
+      set('lib-count', '检索数据暂时无法加载，请重试。');
+      set('lib', '<div class="lib-row"><button class="facet" id="retry-search">重新加载</button>'
+        + '<a href="p/index.html">查看全部政策目录 →</a></div>');
+      document.getElementById('retry-search').addEventListener('click', load);
+    } finally {
+      loading = false;
+    }
   }
 
   // 搜索框:回车或按钮立即执行;输入时 300ms 防抖同步
@@ -135,13 +158,13 @@
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-domain]');
-    if (b && (b.classList.contains('dom-btn') || b.classList.contains('dom-count'))) {
+    if (b && b.classList.contains('dom-btn') && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       e.preventDefault(); open({ domain: b.dataset.domain });
     }
   });
   window.addEventListener('hashchange', () => { const h = parseHash(); if (h) open(h); });
+  window.PolicySearch = { open, load };
   const initial = parseHash();
   if (initial) open(initial);
 
-  window.PolicySearch = { open, dataReady };
 })();

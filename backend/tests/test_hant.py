@@ -546,7 +546,7 @@ def test_home_feed_prerendered_like_policy_card(site):
     from app import analytics as A
     with session_scope() as s:
         featured = [p for p in A.overview(s)["policies"] if p.get("featured")]
-    assert featured and block.count('<div class="card policy-card">') == len(featured)
+    assert featured and block.count('<article class="card policy-card">') == len(featured)
     assert "政策加载中" not in block
     for p in featured:
         assert f'<a class="pc-title" href="p/{p["uid"].lower()}.html">' in block
@@ -556,19 +556,19 @@ def test_home_feed_prerendered_like_policy_card(site):
 
 
 def test_policy_card_branches():
-    """render_policy_card 的各个分支(与 js/data.js 逐条比对见 test_home_prerender.py,用 node 真跑前端)。"""
+    """卡片保留来源、日期和一条完整的正文要点,不把模型推断的利好或约束列为事实。"""
     p = {"uid": "TH-X-1", "domain": "tax", "domain_label": "税务", "direction": "loose", "title_zh": "标题<b>",
          "summary_zh": "摘" * 100, "key_points": [], "org": "税务厅", "doc_no": "ง 143/52", "doc_no_label": "公报",
          "dates": {"published_at": "2026-01-02"}, "source_url": "https://www.rd.go.th/x.pdf", "verified": True,
          "parties": [{"stance": "support", "label": "中小企业"}, {"stance": "neutral", "label": "消费者"},
                      {"stance": "constrain", "label": "多余"}]}
     h = seo.render_policy_card(p)
-    assert '<span class="dir loose">▼ 放宽</span>' in h and "利好 · 中小企业" in h and "多余" not in h
-    assert "标题&lt;b&gt;" in h and '<span class="thin-tag">摘要仅据标题</span>' + "摘" * 90 + "…" in h
-    assert "<span>刊登 2026-01-02</span>" in h and "<span>公报 <b>ง 143/52</b></span>" in h
+    assert "利好" not in h and "多余" not in h
+    assert "标题&lt;b&gt;" in h and '<span class="thin-tag">摘要仅据标题</span>' + "摘" * 100 in h
+    assert '<time datetime="2026-01-02">2026-01-02</time>' in h and "<span>公报 <b>ง 143/52</b></span>" in h
     assert '<span class="verified">已人工复核</span>' in h and 'href="https://www.rd.go.th/x.pdf"' in h
-    h2 = seo.render_policy_card(dict(p, key_points=["一", "二", "三"], doc_no_label="文号", direction="neutral"))
-    assert '<ul class="pc-points"><li>一</li><li>二</li></ul>' in h2 and "<span>发布 2026-01-02</span>" in h2
+    h2 = seo.render_policy_card(dict(p, key_points=["一", "二", "三"], doc_no_label="文号", verified=False))
+    assert '<p class="pc-sum">一</p>' in h2 and "<span>官网发布</span>" in h2
     assert 'class="dir' not in h2
 
 
@@ -585,7 +585,7 @@ def test_home_feed_block_idempotent(site):
 def test_real_index_has_feed_block_and_switch():
     root = Path(__file__).resolve().parents[2]
     t = (root / "index.html").read_text(encoding="utf-8")
-    assert re.search(r'<div id="feed">\s*<!-- seo:feed ', t), "预渲染区块在 #feed 里,前端 set(\'feed\') 会整体替换它"
+    assert re.search(r'<div id="feed">\s*<!-- seo:feed ', t), "预渲染区块在 #feed 里"
     assert 'class="lang-switch" href="zh-hant/"' in t
     for f in ("about.html", "privacy.html"):
         assert f'class="lang-switch" href="zh-hant/{f}"' in (root / f).read_text(encoding="utf-8")

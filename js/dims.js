@@ -28,13 +28,14 @@ function dim1(d) {
       ).join('')}</table>`;
   }).join('');
   const shares = d.groups.map(g => `${g.zh} ${g.share}%`).join(' · ');
-  setEl('dim1', head + body + note(d, '工具标注')
+  setEl('dim1', `<div class="matrix-scroll" style="--years:${d.years_be.length}" tabindex="0" role="region" aria-label="各年政策工具使用次数">`
+    + head + body + '</div>' + note(d, '工具标注')
     + `<div class="reading">读法:格子深浅 = 该年该工具被使用的次数。当前结构 ${e(shares)}。
        环境型占比高说明政策更多靠「规则与激励」而非直接投入 ——
        对企业的含义是合规门槛的变化比补贴变化更值得盯。</div>`);
 }
 
-/* 维度二:工具 × 目标,空白格 = 政策空白 */
+/* 维度二:仅描述已收录样本中的工具与目标组合。 */
 function dim2(d) {
   if (!d.goals || !d.goals.length) return;
   const gapKeys = new Set(d.gaps.map(g => `${g.class}||${g.goal}`));
@@ -46,10 +47,9 @@ function dim2(d) {
       row.data.map((v, i) => cell(v, max, rgb,
         gapKeys.has(`${row.label}||${d.goals[i].label}`))).join('')}</tr>`;
   }).join('');
-  setEl('dim2', `<table class="matrix">${h}</table>` + note(d, '工具×目标')
+  setEl('dim2', `<div class="matrix-scroll" tabindex="0" role="region" aria-label="政策工具与目标"><table class="matrix">${h}</table></div>` + note(d, '工具×目标')
     + (d.gaps.length
-      ? `<div class="reading">红框 ${e(d.gaps.length)} 处 = 该目标下没有对应类别的工具,
-         是政策空白,也是提意见和抢先布局的位置:${
+      ? `<div class="reading">有 ${e(d.gaps.length)} 种组合未在样本中出现，可能与收录范围或标注覆盖有关。例如 ${
            e(d.gaps.slice(0, 4).map(g => `${g.goal}↔${g.class}`).join('、'))}${
            d.gaps.length > 4 ? ' 等' : ''}。</div>`
       : '<div class="reading">当前样本里每个目标都有对应工具,未检出政策空白。</div>'));

@@ -33,7 +33,8 @@
       kpi('搜索来访', (d.channels || {}).search || 0, '从搜索结果点进来'),
       kpi('AI 来访', (d.channels || {}).ai || 0, '从 ChatGPT、Perplexity 等点进来'),
       kpi('Google 曝光 / 点击', m.gsc_impressions_28d == null ? null : `${m.gsc_impressions_28d} / ${m.gsc_clicks_28d}`, '近 28 天'),
-      kpi('AI 实测引用', m.geo_asked ? `${m.geo_cited || 0} / ${m.geo_asked}` : null, m.geo_asked ? '引用本站的问题数' : '未配置 PERPLEXITY_API_KEY'),
+      kpi('AI 实测引用', m.geo_asked ? `${m.geo_cited} / ${m.geo_asked}` : null,
+        m.geo_asked ? '引用本站 / 有效回答' : m.geo_asked === 0 ? '未取得有效回答，详见监控日报' : '暂无实测数据'),
     ].join(''));
 
     const issues = (mon && mon.issues) || [];
@@ -71,7 +72,7 @@
       : '<div class="empty">接入 Search Console 后显示 Google 搜索词。</div>');
 
     const geo = ((mon && mon.sections && mon.sections.geo) || {}).results || [];
-    put('seo-geo', geo.length ? geo.map(x => `<div style="font-size:13px;padding:4px 0">${x.cited ? '✅' : '❌'} ${E(x.q)}
+    put('seo-geo', geo.length ? geo.map(x => `<div style="font-size:13px;padding:4px 0">${x.error ? '未测成' : x.cited ? '已引用' : '未引用'} · ${E(x.q)}
       <div style="font-size:12px;color:var(--muted)">${E((x.sources || []).slice(0, 5).join('、') || x.error || '')}</div></div>`).join('')
       : '<div class="empty">配置 PERPLEXITY_API_KEY 后,每天实测几个问题,看 AI 回答是否引用本站。</div>');
 

@@ -145,3 +145,21 @@ def test_audit_accepts_missing_hreflang_only_while_traditional_is_not_indexed(ga
     assert M.audit_html(url, t, {}, expect_hreflang=False)["problems"] == []
     half = t.replace("</head>", f'<link rel="alternate" hreflang="zh-Hans" href="{url}">\n</head>', 1)
     assert any("hreflang 不全" in p for p in M.audit_html(url, half, {}, expect_hreflang=False)["problems"])
+
+
+def test_selected_hant_paths_still_require_released_original(tmp_path):
+    p = _state(tmp_path, baseline=["p/th-a.html"],
+               hant_paths=["", "p/t/boi.html", "p/th-a.html", "p/th-b.html"])
+    policy = R.load(p)
+    token = seo._INDEX.set(policy)
+    try:
+        for rel in ("", "p/t/boi.html", "p/th-a.html", "p/th-b.html", "about.html"):
+            live = rel in ("", "p/t/boi.html", "p/th-a.html")
+            hans, hant = f"{SITE}/{rel}", f"{SITE}/zh-hant/{rel}"
+            assert policy.indexable(hant) == live
+            links = seo.hreflang_links(hans)
+            with seo._variant(True):
+                assert links == seo.hreflang_links(hant)
+            assert links.count('rel="alternate"') == (3 if live else 0)
+    finally:
+        seo._INDEX.reset(token)

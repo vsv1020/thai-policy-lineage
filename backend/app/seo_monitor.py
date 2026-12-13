@@ -100,8 +100,7 @@ def _attr(html: str, tag_re: str, attr: str) -> str | None:
 
 def audit_html(url: str, html: str, headers: dict, expect_hreflang: bool = True) -> dict:
     """单页体检,返回 {problems: [...], thin: bool, title_len, ...}。纯函数,便于测试。
-    expect_hreflang:繁体版参与收录时页面应有简繁互指的 hreflang;繁体版整体 noindex 时(分批放出,
-    data/policies/index_release.json 的 hant=false)页面有意不写,不算问题,写了也不该只写一半。"""
+    expect_hreflang:简繁两版都允许收录时应有互指的 hreflang。未放出的页面可以省略。"""
     probs = []
     title_m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
     title = (title_m.group(1).strip() if title_m else "")
@@ -281,7 +280,7 @@ def pick_pages(urls: list[str], lastmods: dict, state: dict, n: int, today: date
 
 def audit_pages(client: httpx.Client, rep: Report, urls: list[str], state: dict) -> dict:
     from .release import load as release_policy
-    hant_indexed = release_policy().hant          # 繁体版不参与收录时页面不写 hreflang,不算问题
+    policy = release_policy()
     problems: dict[str, list[str]] = {}
     thin, fail, slow = [], [], []
     for u in urls:
@@ -293,8 +292,10 @@ def audit_pages(client: httpx.Client, rep: Report, urls: list[str], state: dict)
         if dt > 2.5:
             slow.append(u)
         # 页面里的 canonical 写的是正式域名;本地试跑时按正式域名比对
-        a = audit_html(u.replace(rep.site, settings.site_url, 1), r.text,
-                       {k.lower(): v for k, v in r.headers.items()}, expect_hreflang=hant_indexed)
+        canonical = u.replace(rep.site, settings.site_url, 1)
+        hant = canonical if is_hant_url(u) else settings.site_url + "/zh-hant" + urlsplit(u).path
+        a = audit_html(canonical, r.text, {k.lower(): v for k, v in r.headers.items()},
+                       expect_hreflang=policy.indexable(hant))
         if a["problems"]:
             problems[u] = a["problems"]
         if a["thin"]:
@@ -561,6 +562,11 @@ def gsc(client: httpx.Client, rep: Report, env: dict, urls: list[str], sitemap_u
                                "pos": round(x["position"], 1)} for x in (q(["query"]).json().get("rows") or [])]
         out["top_pages"] = [{"page": x["keys"][0], "clicks": x["clicks"], "impr": x["impressions"],
                              "pos": round(x["position"], 1)} for x in (q(["page"]).json().get("rows") or [])]
+        missing = [x for x in out["top_pages"] if x["clicks"] and x["page"] not in urls]
+        if missing and urls:
+            rep.issue("warn", "gsc_clicked_missing", f"近 28 天有点击的 {len(missing)} 个入口不在当前站点地图中",
+                      "核对规范网址、跳转、noindex 和分批收录名单。站点地图缺失本身不能证明已掉出索引。",
+                      [f"{x['page']}（{x['clicks']} 次点击）" for x in missing])
         rd = client.post(base + "/searchAnalytics/query", headers=h, json={
             "startDate": (end - timedelta(days=DAILY_DAYS - 1)).isoformat(), "endDate": end.isoformat(),
             "dimensions": ["date"], "rowLimit": DAILY_DAYS + 10})
@@ -575,8 +581,8 @@ def gsc(client: httpx.Client, rep: Report, env: dict, urls: list[str], sitemap_u
                 rep.issue("warn", "gsc_visibility_drop",
                           f"Google 每日曝光近 7 天的中位数 {drop['recent_median']:g},比之前 3 周的中位数 "
                           f"{drop['base_median']:g} 低 {drop['drop_pct']}%(自 {drop['since']} 起)",
-                          "先对照这段时间有没有大批新增页面、改版或下线:大批程序化页面同时放出可能招致 Google 整站降权,"
-                          "可暂停新页面进 sitemap、给低价值页面加 noindex;在 Search Console 效果报告里按页面、搜索词对比前后两段找掉的部分")
+                          "对照页面发布记录，按页面、语言和搜索词比较两个时段。先检查有点击的入口是否仍可收录，"
+                          "再核对近期峰值、排名和搜索需求变化。单凭曝光下降无法判断原因。")
         rep.metrics.update({"gsc_clicks_28d": out["totals_28d"]["clicks"],
                             "gsc_impressions_28d": out["totals_28d"]["impressions"],
                             # 没有曝光时没有排名可言,不要显示成 0
@@ -660,7 +666,7 @@ def gsc(client: httpx.Client, rep: Report, env: dict, urls: list[str], sitemap_u
         if not_idx:
             rep.issue("info", "gsc_hant_not_indexed",
                       f"已检查 {len(known)} 个繁体页,{len(not_idx)} 页未被 Google 收录",
-                      "繁体页是简体页的字形转换,新上线时收录慢属正常;先看简体页的收录情况,不必为繁体页单独加内链或改内容",
+                      "优先检查有点击记录的繁体页。核对最近抓取日期、收录指令和简繁互链，观察 Google 选用的规范网址。",
                       not_idx)
         to_hans = [u for u, c in canon if c == u.replace(f"/{HANT_PREFIX}/", "/", 1)]
         other = [u for u, c in canon if u not in to_hans]
@@ -790,8 +796,7 @@ PPLX_MODEL = "perplexity/sonar"
 
 
 def _urls(obj) -> list[str]:
-    """从 Agent API 响应里收集来源链接:output[] 中 type=search_results 的 results[].url,
-    以及回答里的引用注解。字段层级各版本不完全一致,这里递归收集所有 url / 引用字符串。"""
+    """读取引用字段中的 URL,兼容嵌套注解和旧版字符串列表。"""
     out: list[str] = []
     if isinstance(obj, dict):
         for k, v in obj.items():
@@ -806,6 +811,30 @@ def _urls(obj) -> list[str]:
             else:
                 out += _urls(v)
     return out
+
+
+def _answer_sources(data: dict) -> tuple[str, set[str]]:
+    """只数回答中标出的来源。搜索结果只有被正文中的编号引用才计入。"""
+    sources = set(_urls(data.get("citations")))
+    results = list(data.get("search_results") or [])
+    parts = [data.get("output_text") or ""]
+    for item in data.get("output") or []:
+        if not isinstance(item, dict):
+            continue
+        if item.get("type") == "search_results":
+            results.extend(item.get("results") or [])
+        elif item.get("type") == "message":
+            for part in item.get("content") or []:
+                if isinstance(part, dict) and part.get("type") in ("output_text", "text"):
+                    parts.append(part.get("text") or "")
+                    sources.update(_urls(part.get("annotations")))
+    answer = "\n".join(parts).strip()
+    refs = set(re.findall(r"\[(\d+)\]", answer))
+    for row in results:
+        if isinstance(row, dict) and str(row.get("id")) in refs and row.get("url"):
+            sources.add(row["url"])
+    sources.update(re.findall(r"\]\((https?://[^)\s]+)\)", answer))
+    return answer, {_host(url) for url in sources if _host(url)}
 
 
 PPLX_HINT = {
@@ -871,21 +900,23 @@ def geo_probe(client: httpx.Client, rep: Report, key: str, questions: list[str])
         if isinstance(d, dict) and d.get("status") in ("failed", "cancelled", "incomplete"):
             results.append({"q": q, "error": f"回答未完成:{d.get('status')} {_api_error(r)}"[:200]})
             continue
-        hosts = [_host(c) for c in _urls(d.get("output") if isinstance(d, dict) else d)
-                 + _urls({k: d.get(k) for k in ("citations", "search_results")} if isinstance(d, dict) else [])]
-        for h in set(hosts):
-            if not h.endswith(apex):
-                competitors[h] = competitors.get(h, 0) + 1
-        results.append({"q": q, "cited": any(h.endswith(apex) for h in hosts),
-                        "sources": sorted(set(hosts))[:10]})
+        answer, hosts = _answer_sources(d if isinstance(d, dict) else {})
+        if not answer:
+            results.append({"q": q, "error": "未读到回答正文"})
+            continue
+        own = {h for h in hosts if h == apex or h.endswith("." + apex)}
+        for h in sorted(hosts - own):
+            competitors[h] = competitors.get(h, 0) + 1
+        results.append({"q": q, "cited": bool(own), "sources": sorted(own) + sorted(hosts - own)[:10],
+                        "mentioned": bool(re.search(r"政策脉络|政策脈絡|Thai Policy Lineage", answer, re.I))})
     asked = [x for x in results if "error" not in x]
     cited = [x for x in asked if x["cited"]]
-    rep.metrics.update({"geo_asked": len(asked), "geo_cited": len(cited)})
+    rep.metrics.update({"geo_asked": len(asked), "geo_cited": len(cited) if asked else None})
     if asked and not cited:
         rep.issue("info", "geo_not_cited", f"{len(asked)} 个实测问题的 AI 回答都没有引用本站",
                   "对照被引用的来源(见 GEO 一节),补对应主题的专题页与问答式要点;确保 Bing 已收录",
                   [x["q"] for x in asked])
-    return {"results": results,
+    return {"results": results, "mentions": sum(x["mentioned"] for x in asked) if asked else None,
             "top_cited_domains": sorted(competitors.items(), key=lambda kv: -kv[1])[:15]}
 
 
@@ -961,6 +992,11 @@ def render_md(d: dict, prev: dict | None) -> str:
                 "| 周 | 天数 | 曝光 | 日均曝光 | 点击 |", "|---|---|---|---|---|"]
         out += [f"| {w['week']} | {w['days']} | {w['impr']} | {w['impr'] / w['days']:.1f} | {w['clicks']} |"
                 for w in weekly(g["daily"])]
+    if g.get("top_pages"):
+        out += ["", "## Google 主要入口（28 天，按点击排序）", "",
+                "| 页面 | 曝光 | 点击 | 平均排名 |", "|---|---|---|---|"]
+        out += [f"| {urlsplit(x['page']).path} | {x['impr']} | {x['clicks']} | {x['pos']} |"
+                for x in g["top_pages"][:15]]
     if g.get("top_queries"):
         out += ["", "## Google 搜索词(28 天)", "", "| 搜索词 | 曝光 | 点击 | 排名 |", "|---|---|---|---|"]
         out += [f"| {x['q']} | {x['impr']} | {x['clicks']} | {x['pos']} |" for x in g["top_queries"][:15]]
@@ -988,6 +1024,12 @@ def render_md(d: dict, prev: dict | None) -> str:
     geo = sec.get("geo") or {}
     if geo.get("results"):
         out += ["", "## GEO 实测(Perplexity)", ""]
+        n = m.get("geo_asked") or 0
+        if not n:
+            out.append("本次没有取得有效回答，无法计算品牌提及率和引用率。")
+        elif geo.get("mentions") is not None:
+            out.append(f"有效回答 {n} 题。提及站名 {geo['mentions']}/{n}（{geo['mentions']/n:.0%}），"
+                       f"直接引用本站 {m['geo_cited']}/{n}（{m['geo_cited']/n:.0%}）。")
         out += [f"- {'⚠️' if x.get('error') else '✅' if x.get('cited') else '❌'} {x['q']}" + (f" —— 引用:{', '.join(x.get('sources', [])[:5])}"
                                                                    if x.get("sources") else f" —— {x.get('error', '')}")
                 for x in geo["results"]]

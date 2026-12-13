@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.thaipolicy.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/index.html</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://www.thaipolicy.com/about.html</loc></url>
+  <url><loc>https://www.thaipolicy.com/about.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.thaipolicy.com/privacy.html</loc></url>
   <url><loc>https://www.thaipolicy.com/p/topic/biz.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/topic/land.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -15,9 +15,9 @@
   <url><loc>https://www.thaipolicy.com/p/topic/visa.html</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/topic/education.html</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/land-property.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://www.thaipolicy.com/p/t/land-use.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/t/land-use.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/import-control.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://www.thaipolicy.com/p/t/boi.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/t/boi.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/excise.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/financial-regulation.html</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/gsb-savings.html</loc><lastmod>2026-04-21</lastmod></url>
@@ -718,4 +718,13 @@
   <url><loc>https://www.thaipolicy.com/p/th-boi-20241024-136366.html</loc><lastmod>2024-10-24</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/th-boi-20241015-136054.html</loc><lastmod>2024-10-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/th-boi-20241010-136030.html</loc><lastmod>2024-10-10</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/topic/biz.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/topic/tax.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/t/land-use.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/t/boi.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/t/gsb-savings.html</loc><lastmod>2026-04-21</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/guide/royal-gazette.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/th-gaz-20260407-2569-2569.html</loc><lastmod>2026-04-07</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/th-gaz-20260324-2-2569.html</loc><lastmod>2026-03-24</lastmod></url>
 </urlset>
