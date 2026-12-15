@@ -1,12 +1,12 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-14T07:07:49+07:00",
+ "updated_at": "2026-12-15T07:07:37+07:00",
  "stats": {
-  "total": 2686,
+  "total": 2692,
   "research": 0,
   "demo": 0,
-  "with_points": 2623,
+  "with_points": 2628,
   "date_from": "2023-06-02",
   "date_to": "2026-12-08",
   "gazette_to": "2026-04-22",
@@ -20,7 +20,7 @@
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 559
+    "n": 560
    },
    {
     "id": "customs",
@@ -30,7 +30,7 @@
    {
     "id": "finance",
     "zh": "金融外汇",
-    "n": 272
+    "n": 273
    },
    {
     "id": "health",
@@ -50,12 +50,12 @@
    {
     "id": "digital",
     "zh": "数字与数据",
-    "n": 116
+    "n": 119
    },
    {
     "id": "visa",
     "zh": "签证居留",
-    "n": 79
+    "n": 80
    },
    {
     "id": "education",
@@ -68,36 +68,36 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.05,
-   "n": 117,
+   "score": 0.04,
+   "n": 108,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
    "score": 0.04,
-   "n": 65,
+   "n": 58,
    "direction": "neutral"
   },
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.45,
+   "score": 0.42,
    "n": 44,
    "direction": "loose"
   },
   {
    "domain": "tax",
    "label": "税务",
-   "score": 0.47,
-   "n": 31,
+   "score": 0.48,
+   "n": 30,
    "direction": "loose"
   },
   {
    "domain": "customs",
    "label": "海关贸易",
    "score": -0.3,
-   "n": 26,
+   "n": 25,
    "direction": "tight"
   },
   {
@@ -108,17 +108,17 @@
    "direction": "tight"
   },
   {
-   "domain": "labor",
-   "label": "劳工用工",
-   "score": 0.21,
-   "n": 19,
-   "direction": "loose"
-  },
-  {
    "domain": "digital",
    "label": "数字与数据",
-   "score": 0.2,
-   "n": 14,
+   "score": 0.09,
+   "n": 16,
+   "direction": "neutral"
+  },
+  {
+   "domain": "labor",
+   "label": "劳工用工",
+   "score": 0.26,
+   "n": 15,
    "direction": "loose"
   },
   {
@@ -131,8 +131,8 @@
   {
    "domain": "education",
    "label": "教育",
-   "score": 0.36,
-   "n": 6,
+   "score": 0.43,
+   "n": 4,
    "direction": "loose"
   }
  ],
@@ -157,6 +157,123 @@
   }
  ],
  "policies": [
+  {
+   "uid": "TH-CABX-20261208-0F2F89DBAC",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "digital",
+   "domain_label": "数字与数据",
+   "direction": "neutral",
+   "title_zh": "关于DNA样本采集检查建议的内阁决议",
+   "title_th": "ข้อเสนอแนะกรณีการตรวจเก็บตัวอย่างสารพันธุกรรม",
+   "summary_zh": "内阁于2026年12月8日决议，知悉国家人权委员会提出的关于DNA样本采集检查的建议，并指定司法部为主责单位，会同国防部、财政部、内政部、预算局、皇家警察总署、国内安全行动指挥部、最高检察院、国家司法行政发展委员会及相关机构共同研究该建议的可行性与适当性。司法部须在收到内阁秘书处通知之日起30日内，将整体审议或执行结果汇总报送内阁秘书处，以便提交内阁。",
+   "key_points": [
+    "内阁知悉国家人权委员会关于DNA样本采集检查的建议。",
+    "指定司法部为主责单位，会同国防部、财政部、内政部、预算局、警察总署等共同研究。",
+    "司法部须在收到内阁秘书处通知起30日内报送整体审议或执行结果。",
+    "结果由内阁秘书处提交内阁继续审议。"
+   ],
+   "org": "内阁 · 司法部 (MOJ)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "司法部 (MOJ)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416967",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416967_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    },
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "neutral",
+     "label": "外籍长居个人"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261208-1-4000-ONE-MAP-FINE",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "关于调整国家土地综合界线（1:5000 比例尺 One Map）以符合实地事实细节（Fine-Tuned Mapping）的内阁决议",
+   "title_th": "การปรับเส้นแนวเขตที่ดินของรัฐแบบบูรณาการ มาตราส่วน 1 : 4000 (One Map) ให้สอดคล้องกับรายละเอียดข้อเท็จจริงเชิงพื้นที่ (Fine-Tuned Mapping)",
+   "summary_zh": "内阁于佛历2568年12月5日会议知悉国家土地政策委员会办公室提出的国家土地综合界线（1:5000 比例尺 One Map）调整方案，使其与实地事实细节（Fine-Tuned Mapping）相符。决议要求国家土地政策委员会办公室及相关机构，就自然资源与环境部、国家经济与社会发展委员会办公室提出的意见，在各自职责范围内进一步考虑办理。内阁秘书处已将决议通知国防部、财政部、内政部、交通部、数字经济与社会部、自然资源与环境部、社会发展与人类安全部、总理府常务秘书办公室、法律委员会办公室、国家经济与社会发展委员会办公室及地理信息与空间技术发展局等相关单位。",
+   "key_points": [
+    "内阁知悉国家土地综合界线（1:5000 One Map）按实地事实调整的方案。",
+    "要求国家土地政策委员会办公室及相关机构落实自然资源与环境部等单位的意见。",
+    "决议已通知国防部、财政部、内政部、交通部等多个部门及地理信息机构。"
+   ],
+   "org": "内阁 · 总理府 (OPM)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "总理府 (OPM)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416970",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416970_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
   {
    "uid": "TH-CABX-20261208-10",
    "issue_id": null,
@@ -218,7 +335,7 @@
      "label": "进口商与经销商"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261208-18C01E5D4A",
@@ -280,7 +397,68 @@
      "label": "外资企业"
     }
    ],
-   "featured": true
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261208-2-2019-2563",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "neutral",
+   "title_zh": "关于依据佛历2563年《向受2019冠状病毒病疫情影响的企业经营者提供财政援助的紧急法令》支付第二轮损失补偿金的决议",
+   "title_th": "การจ่ายเงินชดเชยความเสียหายรอบที่ 2 ตามพระราชกำหนดการให้ความช่วยเหลือทางการเงินแก่ผู้ประกอบวิสาหกิจที่ได้รับผลกระทบจากการระบาดของโรคติดเชื้อไวรัสโคโรนา 2019 พ.ศ. 2563",
+   "summary_zh": "内阁会议于佛历2563年12月5日审议并同意财政部提出的第二轮损失补偿金支付方案，并知悉预算办公室、国家经济与社会发展委员会办公室及泰国央行的意见。决议要求财政部及相关机构将预算办公室和国家经济与社会发展委员会办公室的意见纳入后续执行。具体补偿金额、对象和期限未在本文中列明。",
+   "key_points": [
+    "内阁同意财政部提出的第二轮损失补偿金支付方案",
+    "要求财政部及相关机构采纳预算办公室、国家经济与社会发展委员会办公室的意见",
+    "已通知预算办公室、国家经济与社会发展委员会办公室、中小企业促进办公室、国家审计署及泰国央行"
+   ],
+   "org": "内阁 · 财政部 (MOF)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416968",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416968_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "sme",
+     "party_id": "sme",
+     "stance": "support",
+     "label": "中小企业"
+    }
+   ],
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261208-2567-2568-1-2569",
@@ -402,6 +580,123 @@
      "party_id": "local_government",
      "stance": "neutral",
      "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261208-4A9E1A66C3",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "visa",
+   "domain_label": "签证居留",
+   "direction": "neutral",
+   "title_zh": "关于审议提升轨道交通行车安全标准的紧急动议——针对阿索克-丁登路口火车与公共汽车相撞事件",
+   "title_th": "ญัตติด่วนเพื่อพิจารณาแนวทางการยกระดับมาตรฐานความปลอดภัยในการเดินรถขนส่งทางรางจากกรณีเหตุการณ์รถไฟชนรถโดยสารสาธารณะบริเวณแยกอโศก-ดินแดง",
+   "summary_zh": "内阁于2026年12月8日会议听取交通部就阿索克-丁登路口火车与公共汽车相撞事件后提出的提升轨道交通行车安全标准紧急动议审议结果。内阁知悉该结果，并通知众议院秘书处；交通部将直接向众议院秘书处提交审议结果。",
+   "key_points": [
+    "内阁2026年12月8日会议知悉交通部关于提升轨道交通安全标准的审议结果",
+    "事由为阿索克-丁登路口火车与公共汽车相撞事件",
+    "交通部将直接向众议院秘书处提交审议结果"
+   ],
+   "org": "内阁 · 交通部 (MOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416961",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416961_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "traveller",
+     "party_id": "traveller",
+     "stance": "neutral",
+     "label": "短期入境者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261208-BB889BDFF4",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "digital",
+   "domain_label": "数字与数据",
+   "direction": "tight",
+   "title_zh": "关于防止个人数据泄露",
+   "title_th": "การป้องกันข้อมูลส่วนบุคคลรั่วไหล",
+   "summary_zh": "内阁会议审议总理提出的防止个人数据泄露事项并作出决议，要求所有政府机构为其全部信息系统用户账户重设密码，并改用多因素认证（MFA）或同等安全性的其他身份验证方式。各部长、部门负责人及政府机构，尤其是大量存储民众个人数据的机构，须严格督促落实上述内阁决议，并持续审查安全措施与数据访问权限。",
+   "key_points": [
+    "所有政府机构须为全部信息系统用户账户重设密码。",
+    "须改用多因素认证（MFA）或同等安全性的身份验证方式。",
+    "各部长与部门负责人须严格督促落实，并持续审查安全措施与访问权限。",
+    "大量存储民众个人数据的机构为重点对象。"
+   ],
+   "org": "内阁 · 总理府 (OPM) · 数字经济与社会部 (MDES)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "总理府 (OPM) · 数字经济与社会部 (MDES)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416972",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416972_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "support",
+     "label": "外籍长居个人"
     }
    ],
    "featured": false
@@ -162399,6 +162694,57 @@
      "party_id": "traveller",
      "stance": "constrain",
      "label": "短期入境者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261208-20601FC3FC",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "digital",
+   "domain_label": "数字与数据",
+   "direction": "loose",
+   "title_zh": "部令草案:规定以电子方式或其他方式出示岗位执照的方法(佛历……年)",
+   "title_th": "ร่างกฎกระทรวงกำหนดวิธีการแสดงใบอนุญาตผู้ประจำหน้าที่ทางอิเล็กทรอนิกส์หรือวิธีการอื่น พ.ศ. ....",
+   "summary_zh": "内阁批准交通部提出的部令草案原则,规定岗位执照持有人可以电子方式或其他方式出示执照。草案将送交法律委员会审议,并参考数字经济与社会部、内政部、公务员制度发展委员会办公室及政府数字发展办公室的意见。具体出示方式与生效日期待原文核对。",
+   "key_points": [],
+   "org": "内阁 · 交通部 (MOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416971",
+   "doc_no_label": "文号",
+   "legal_form": "部令 · กฎ 层级",
+   "stability": 3,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416971_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "neutral",
+     "label": "外籍长居个人"
     }
    ],
    "featured": false

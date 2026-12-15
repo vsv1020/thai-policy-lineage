@@ -5,8 +5,16 @@
   <link href="https://www.thaipolicy.com/zh-hant/feed/finance.xml" rel="self"/>
   <link href="https://www.thaipolicy.com/zh-hant/p/topic/finance.html"/>
   <id>https://www.thaipolicy.com/zh-hant/feed/finance.xml</id>
-  <updated>2026-11-24T00:00:00+07:00</updated>
+  <updated>2026-12-08T00:00:00+07:00</updated>
   <author><name>政策脈絡 · 泰國</name></author>
+  <entry>
+    <title>關於依據佛曆2563年《向受2019冠狀病毒病疫情影響的企業經營者提供財政援助的緊急法令》支付第二輪損失補償金的決議</title>
+    <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20261208-2-2019-2563.html"/>
+    <id>https://www.thaipolicy.com/zh-hant/p/th-cabx-20261208-2-2019-2563.html</id>
+    <updated>2026-12-08T00:00:00+07:00</updated>
+    <category term="金融外匯"/>
+    <summary>內閣會議於佛曆2563年12月5日審議並同意財政部提出的第二輪損失補償金支付方案，並知悉預算辦公室、國家經濟與社會發展委員會辦公室及泰國央行的意見。決議要求財政部及相關機構將預算辦公室和國家經濟與社會發展委員會辦公室的意見納入後續執行。具體補償金額、對象和期限未在本文中列明。</summary>
+  </entry>
   <entry>
     <title>關於依據《2018年國家財政紀律法》第76條提交2026財年末公共債務、政府債務及財政風險狀況的報告</title>
     <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20261124-76-2561-2569.html"/>
@@ -398,13 +406,5 @@
     <updated>2026-07-21T00:00:00+07:00</updated>
     <category term="金融外匯"/>
     <summary>內閣會議審議了2026年度國家福利登記項目的資格篩查結果，發現部分民眾因摩托車或舊車仍登記在陸路交通廳系統中、非正規學生及參加學習機構課程的高齡者等原因未通過審核。內閣決議要求內政部會同各府府尹主動排查並彙總確有困難但未通過審核者的數據，提交財政部審議；要求交通部（陸路交通廳）儘快修正車輛登記資料庫，並研究減輕民眾註銷報廢車輛負擔的辦法；要求國家福利委員會重新審查資格標準，將可能使應受助者被排除在系統外的條款一併考慮，儘快提交內閣。</summary>
-  </entry>
-  <entry>
-    <title>關於2569年國家福利登記項目補充提案的內閣決議</title>
-    <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20260714-2569.html"/>
-    <id>https://www.thaipolicy.com/zh-hant/p/th-cabx-20260714-2569.html</id>
-    <updated>2026-07-14T00:00:00+07:00</updated>
-    <category term="金融外匯"/>
-    <summary>內閣於2569年7月15日會議通過決議,批准「為民福利促進基層與社會經濟委員會」提出的2569年國家福利登記項目補充提案。決議同時要求該委員會及相關機構,將交通部、能源部、商務部、法律委員會辦公室的意見以及泰國央行的意見一併納入後續執行考慮。社會發展與人類安全部、交通部、能源部、商務部、法律委員會辦公室和泰國央行已就提案提交意見。</summary>
   </entry>
 </feed>
