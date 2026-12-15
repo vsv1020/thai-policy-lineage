@@ -1,7 +1,7 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-15T07:07:37+07:00",
+ "updated_at": "2026-12-16T02:40:31+07:00",
  "stats": {
   "total": 2692,
   "research": 0,
@@ -68,8 +68,8 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.04,
-   "n": 108,
+   "score": 0.03,
+   "n": 107,
    "direction": "neutral"
   },
   {
