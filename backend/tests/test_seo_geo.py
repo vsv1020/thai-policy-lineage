@@ -82,6 +82,9 @@ def test_landing_page_geo_blocks(site):
     html = (root / "p" / "th-mol-20250701-minwage-14.html").read_text(encoding="utf-8")
     assert '<p class="lede">' in html and "当前状态" in html
     assert '<dl class="facts">' in html and "引用本页" in html
+    # 纯文本里的地址后面紧跟全角括号,爬虫会把括号连同地址一起抓(/p/….html( → 404)
+    cite = __import__("re").search(r'<div class="cite">(.*?)</div>', html).group(1)
+    assert __import__("re").search(r"https?://\S*[((),,]", cite) is None, cite
     assert '"@type": "BreadcrumbList"' in html
     ld = [json.loads(x.replace("<\\/", "</")) for x in
           __import__("re").findall(r'<script type="application/ld\+json">(.*?)</script>', html, 16)]
