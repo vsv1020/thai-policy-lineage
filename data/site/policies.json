@@ -1,12 +1,12 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-16T07:07:43+07:00",
+ "updated_at": "2026-12-17T07:07:51+07:00",
  "stats": {
-  "total": 2692,
+  "total": 2695,
   "research": 0,
   "demo": 0,
-  "with_points": 2628,
+  "with_points": 2631,
   "date_from": "2023-06-02",
   "date_to": "2026-12-08",
   "gazette_to": "2026-04-22",
@@ -15,17 +15,17 @@
    {
     "id": "biz",
     "zh": "公司投资",
-    "n": 819
+    "n": 820
    },
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 560
+    "n": 561
    },
    {
     "id": "customs",
     "zh": "海关贸易",
-    "n": 279
+    "n": 280
    },
    {
     "id": "finance",
@@ -69,14 +69,14 @@
    "domain": "biz",
    "label": "公司投资",
    "score": 0.03,
-   "n": 107,
+   "n": 109,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
    "score": 0.04,
-   "n": 58,
+   "n": 59,
    "direction": "neutral"
   },
   {
@@ -97,7 +97,7 @@
    "domain": "customs",
    "label": "海关贸易",
    "score": -0.3,
-   "n": 25,
+   "n": 26,
    "direction": "tight"
   },
   {
@@ -110,8 +110,8 @@
   {
    "domain": "digital",
    "label": "数字与数据",
-   "score": 0.09,
-   "n": 16,
+   "score": 0.08,
+   "n": 17,
    "direction": "neutral"
   },
   {
@@ -157,6 +157,63 @@
   }
  ],
  "policies": [
+  {
+   "uid": "TH-CABX-20261208-041F26EB9A",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "关于规定在洛布里府班米县沙南真镇、班米镇、蓬通镇和班格莱镇征收土地范围的法令草案",
+   "title_th": "ร่างพระราชกฤษฎีกากำหนดเขตที่ดินที่จะเวนคืน ในท้องที่ตำบลสนามแจง ตำบลบ้านหมี่ ตำบลโพนทอง และตำบลบ้านกล้วย อำเภอบ้านหมี่ จังหวัดลพบุรี พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月8日批准交通部提出的法令草案原则，该草案规定在洛布里府班米县沙南真镇、班米镇、蓬通镇和班格莱镇征收土地的范围；草案将送交法律委员会办公室审查后继续办理。内阁同时废止2022年3月22日关于须附地图的法律草案或附属法规草案处理准则的内阁决议，并批准新的准则：提案机关须核实行政区划与边界并取得内政部民政厅、芭堤雅市或曼谷市的核查认证；涉及公路或道路建设、扩建项目的，须核查是否属于须做环境影响评价的情形并向内阁报告。",
+   "key_points": [
+    "内阁批准洛布里府班米县四镇土地征收法令草案原则，送法律委员会办公室审查。",
+    "草案涉及沙南真镇、班米镇、蓬通镇、班格莱镇的土地征收范围。",
+    "废止2022年3月22日关于须附地图的法律草案处理准则的内阁决议。",
+    "新准则要求提案机关核实行政区划与边界，并取得民政厅、芭堤雅市或曼谷市的认证。",
+    "公路或道路项目须核查是否须做环境影响评价并向内阁报告。"
+   ],
+   "org": "内阁 · 交通部 (MOT) · 民政厅 (DOPA)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT) · 民政厅 (DOPA)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416977",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416977_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
   {
    "uid": "TH-CABX-20261208-0F2F89DBAC",
    "issue_id": null,
@@ -272,7 +329,7 @@
      "label": "府级与地方政府"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261208-10",
@@ -640,6 +697,69 @@
    "featured": false
   },
   {
+   "uid": "TH-CABX-20261208-B949AAEFD4",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "总理府关于数据中心业务政策委员会的规定（第..号）佛历....年草案，及政府机关审批数据中心业务许可的实践框架",
+   "title_th": "ร่างระเบียบสำนักนายกรัฐมนตรี ว่าด้วยคณะกรรมการนโยบายการประกอบกิจการดาต้าเซ็นเตอร์ (ฉบับที่ ..) พ.ศ. .... และกรอบแนวปฏิบัติการพิจารณาอนุมัติ อนุญาตการประกอบกิจการดาต้าเซ็นเตอร์ของหน่วยงานของรัฐ",
+   "summary_zh": "内阁于佛历2565年12月5日会议批准总理府关于数据中心业务政策委员会的规定草案，并知悉政府机关审批数据中心业务许可的实践框架。内阁要求相关政府机关依法律和职权审批数据中心业务，并加快通过TH-DC Dashboard系统完整报送数据；同时要求数据中心投资与经营审议整合委员会及数字经济与社会部研究劳工部的建议。总理府秘书处已通知相关单位，并将草案呈请总理签署后刊登公报。",
+   "key_points": [
+    "内阁批准数据中心业务政策委员会规定草案，并知悉政府机关审批许可的实践框架。",
+    "相关政府机关须依法律和职权审批数据中心业务许可，做到透明、公平。",
+    "要求相关单位加快通过TH-DC Dashboard系统完整报送数据。",
+    "数据中心投资与经营审议整合委员会及数字经济与社会部须研究劳工部建议。",
+    "草案将呈请总理签署后刊登公报。"
+   ],
+   "org": "内阁 · 总理府 (OPM) · 数字经济与社会部 (MDES) · 劳工部 (MOL)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "总理府 (OPM) · 数字经济与社会部 (MDES) · 劳工部 (MOL)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416983",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416983_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    }
+   ],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261208-BB889BDFF4",
    "issue_id": null,
    "date": "2026-12-08",
@@ -697,6 +817,67 @@
      "party_id": "foreign_resident",
      "stance": "support",
      "label": "外籍长居个人"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261208-E2EDBC25F3",
+   "issue_id": null,
+   "date": "2026-12-08",
+   "domain": "customs",
+   "domain_label": "海关贸易",
+   "direction": "neutral",
+   "title_zh": "部令草案:木材或林产品移动(运输)管理",
+   "title_th": "ร่างกฎกระทรวงการนำไม้หรือของป่าเคลื่อนที่ พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月8日批准自然资源与环境部提出的《木材或林产品移动部令草案》原则,并送交法律发展委员会审查,同时要求参考政府管理改革办公室的意见。内阁还要求自然资源与环境部参考国家经济与社会发展委员会的意见继续办理。该草案涉及木材及林产品运输的许可与监管,具体条款尚待法律发展委员会审查后确定。",
+   "key_points": [
+    "内阁批准《木材或林产品移动部令草案》原则,送法律发展委员会审查。",
+    "要求参考政府管理改革办公室的意见,并请自然资源与环境部参考国家经济与社会发展委员会意见。",
+    "草案涉及木材或林产品运输的许可与监管,具体条款待审查后确定。"
+   ],
+   "org": "内阁 · 自然资源与环境部 (MNRE)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "自然资源与环境部 (MNRE)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "416979",
+   "doc_no_label": "文号",
+   "legal_form": "部令 · กฎ 层级",
+   "stability": 3,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_416979_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-08",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "sme",
+     "party_id": "sme",
+     "stance": "neutral",
+     "label": "中小企业"
     }
    ],
    "featured": false
