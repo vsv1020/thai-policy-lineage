@@ -5,8 +5,16 @@
   <link href="https://www.thaipolicy.com/feed/digital.xml" rel="self"/>
   <link href="https://www.thaipolicy.com/p/topic/digital.html"/>
   <id>https://www.thaipolicy.com/feed/digital.xml</id>
-  <updated>2026-12-08T00:00:00+07:00</updated>
+  <updated>2026-12-15T00:00:00+07:00</updated>
   <author><name>政策脉络 · 泰国</name></author>
+  <entry>
+    <title>内阁关于参议院外交事务委员会《关于在电子商务中建立公平竞争的研究报告》审议结果的通知</title>
+    <link href="https://www.thaipolicy.com/p/th-cabx-20261215-e-commerce.html"/>
+    <id>https://www.thaipolicy.com/p/th-cabx-20261215-e-commerce.html</id>
+    <updated>2026-12-15T00:00:00+07:00</updated>
+    <category term="数字与数据"/>
+    <summary>内阁于2026年12月14日会议知悉数字经济与社会部就参议院外交事务委员会《关于在电子商务中建立公平竞争的研究报告》提交的审议结果，并指示秘书处通知参议院秘书处。文件本身未载明具体措施或义务，仅记录内阁知悉该审议结果。</summary>
+  </entry>
   <entry>
     <title>关于防止个人数据泄露</title>
     <link href="https://www.thaipolicy.com/p/th-cabx-20261208-bb889bdff4.html"/>
@@ -398,13 +406,5 @@
     <updated>2026-03-12T00:00:00+07:00</updated>
     <category term="数字与数据"/>
     <summary>工业部依《工业产品标准法》发布公告，将信息技术—云计算第3卷参考架构列为工业产品标准，标准号为 มอก. 22123 第3卷-2568。该标准等同采用 ISO/IEC 22123-3:2023 第1.0版（2023年9月），采用重印方式，以英文版为准，规定云计算参考架构（CCRA）。标准共68页，自公告在政府公报公布之日起施行。</summary>
-  </entry>
-  <entry>
-    <title>工业部公告：规定工业产品标准 信息技术—云计算（cloud computing）—第2卷 概念 佛历2569年</title>
-    <link href="https://www.thaipolicy.com/p/th-gaz-20260312-cloud-computing-2-2569.html"/>
-    <id>https://www.thaipolicy.com/p/th-gaz-20260312-cloud-computing-2-2569.html</id>
-    <updated>2026-03-12T00:00:00+07:00</updated>
-    <category term="数字与数据"/>
-    <summary>工业部依据《工业产品标准法》发布公告，将 ISO/IEC 22123-2:2023 以完全等同（reprinting）方式采纳为泰国工业产品标准 มอก. 22123 第2卷-2568，内容为云计算的概念及其应用说明，共44页。公告自刊登次日起施行，标准文本存放于泰国工业标准协会图书馆并对外销售。</summary>
   </entry>
 </feed>

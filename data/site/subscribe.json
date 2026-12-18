@@ -27,14 +27,14 @@
    "href": "feed/health.xml"
   },
   {
-   "id": "tax",
-   "zh": "税务",
-   "href": "feed/tax.xml"
-  },
-  {
    "id": "labor",
    "zh": "劳工用工",
    "href": "feed/labor.xml"
+  },
+  {
+   "id": "tax",
+   "zh": "税务",
+   "href": "feed/tax.xml"
   },
   {
    "id": "digital",
@@ -53,6 +53,13 @@
   }
  ],
  "weeks": [
+  {
+   "id": "2026-W51",
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "n": 12,
+   "href": "p/week/2026-W51.html"
+  },
   {
    "id": "2026-W50",
    "from": "2026-12-07",
@@ -87,13 +94,6 @@
    "to": "2026-11-15",
    "n": 27,
    "href": "p/week/2026-W46.html"
-  },
-  {
-   "id": "2026-W45",
-   "from": "2026-11-02",
-   "to": "2026-11-08",
-   "n": 21,
-   "href": "p/week/2026-W45.html"
   }
  ]
 }

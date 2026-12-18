@@ -3,9 +3,9 @@
   {
    "id": "land-property",
    "zh": "土地与房产",
-   "n": 122,
+   "n": 123,
    "href": "p/t/land-property.html",
-   "date": "2026-12-08"
+   "date": "2026-12-14"
   },
   {
    "id": "land-use",
@@ -25,9 +25,9 @@
   {
    "id": "boi",
    "zh": "投资促进(BOI)",
-   "n": 97,
+   "n": 105,
    "href": "p/t/boi.html",
-   "date": "2026-11-24",
+   "date": "2026-12-14",
    "edited": "2026-12-12"
   },
   {
@@ -47,9 +47,9 @@
   {
    "id": "gsb-savings",
    "zh": "政府储蓄银行存款与储蓄彩票",
-   "n": 17,
+   "n": 18,
    "href": "p/t/gsb-savings.html",
-   "date": "2026-04-21"
+   "date": "2026-12-15"
   },
   {
    "id": "food-drug",
@@ -61,9 +61,9 @@
   {
    "id": "social-security",
    "zh": "社会保障与劳工",
-   "n": 46,
+   "n": 47,
    "href": "p/t/social-security.html",
-   "date": "2026-12-01"
+   "date": "2026-12-15"
   },
   {
    "id": "data-protection",
@@ -112,30 +112,30 @@
   {
    "id": "consumer",
    "zh": "消费者",
-   "n": 619,
+   "n": 621,
    "href": "p/who/consumer.html",
-   "date": "2026-12-08"
+   "date": "2026-12-15"
   },
   {
    "id": "foreign_company",
    "zh": "外资企业",
-   "n": 1660,
+   "n": 1667,
    "href": "p/who/foreign_company.html",
-   "date": "2026-12-08"
+   "date": "2026-12-15"
   },
   {
    "id": "foreign_investor",
    "zh": "外资投资者",
-   "n": 776,
+   "n": 783,
    "href": "p/who/foreign_investor.html",
-   "date": "2026-12-08"
+   "date": "2026-12-15"
   },
   {
    "id": "foreign_resident",
    "zh": "外籍长居个人",
-   "n": 591,
+   "n": 592,
    "href": "p/who/foreign_resident.html",
-   "date": "2026-12-08"
+   "date": "2026-12-15"
   },
   {
    "id": "importer",
@@ -154,16 +154,16 @@
   {
    "id": "sme",
    "zh": "中小企业",
-   "n": 308,
+   "n": 312,
    "href": "p/who/sme.html",
-   "date": "2026-12-08"
+   "date": "2026-12-15"
   },
   {
    "id": "thai_employer",
    "zh": "本地雇主",
-   "n": 303,
+   "n": 305,
    "href": "p/who/thai_employer.html",
-   "date": "2026-12-01"
+   "date": "2026-12-15"
   },
   {
    "id": "traveller",
