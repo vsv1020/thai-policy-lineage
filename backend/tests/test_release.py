@@ -163,3 +163,13 @@ def test_selected_hant_paths_still_require_released_original(tmp_path):
             assert links.count('rel="alternate"') == (3 if live else 0)
     finally:
         seo._INDEX.reset(token)
+
+
+def test_curated_originals_do_not_open_other_hant_pages(tmp_path):
+    path = _state(tmp_path, curated=["p/th-a.html", "p/th-b.html"],
+                  hant_paths=["p/th-a.html", "p/th-c.html"])
+    policy = R.load(path)
+    assert policy.indexable(SITE + "/p/th-b.html")
+    assert policy.indexable(SITE + "/zh-hant/p/th-a.html")
+    assert not policy.indexable(SITE + "/zh-hant/p/th-b.html")
+    assert not policy.indexable(SITE + "/zh-hant/p/th-c.html")

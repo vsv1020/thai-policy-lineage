@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
-"""SEO / GEO 效果度量(服务端):爬虫抓取 + 搜索与 AI 来源的真人访问。
+"""SEO / GEO 效果度量(服务端):爬虫抓取 + 搜索与 AI 来源的浏览。
 
     GET /api/admin/seo?days=30   后台「SEO / GEO」页的数据,需 ADMIN_TOKEN
 
 两类信号:
 1. 爬虫抓取(CrawlHit):Googlebot、Bingbot、百度蜘蛛有没有来、抓了哪些页、有没有报错;
    GPTBot、ClaudeBot、PerplexityBot 等 AI 爬虫有没有来。爬虫不跑 JS,只能在服务端中间件里记。
-2. 真人来源(PageHit.ref_host / utm_source):从搜索引擎点进来 = 已被收录且有排名;
-   从 chatgpt.com、perplexity.ai 等点进来 = AI 回答引用了本站(GEO 的直接证据)。
+2. 引荐来源(PageHit.ref_host / utm_source)按浏览归类，AI 来源只表明引荐，引用另行核实。
 
 每天 03:00 的 app.seo_monitor 会读这个接口,和 Search Console / Bing 的数据合在一起出日报。
 """
@@ -25,7 +24,7 @@ from sqlalchemy.orm import Session
 from .config import DATA_DIR, settings
 from .db import get_session, session_scope
 from .models import CrawlHit, PageHit
-from .stats import now_bkk, require_admin
+from .stats import direct_breakdown, now_bkk, require_admin
 
 log = logging.getLogger("policy.seo")
 router = APIRouter(prefix=settings.api_prefix)
@@ -211,7 +210,7 @@ def report(s: Session, days: int = 30, now: datetime | None = None) -> dict:
     cov["hant_sitemap_landing"] = len(hant_paths)
     cov["hant_crawled_by_search"] = len(hant_paths & {p for p in searched if _is_landing(p, hant=True)})
 
-    # 真人来源渠道
+    # 引荐来源渠道
     pv = (PageHit.day >= start) & (PageHit.day <= end) & (PageHit.kind == "pv")
     channels: dict[str, int] = {}
     sources: dict[tuple[str, str], int] = {}
@@ -236,6 +235,7 @@ def report(s: Session, days: int = 30, now: datetime | None = None) -> dict:
                          .order_by(func.count().desc(), CrawlHit.path).limit(20)).all()]},
         "coverage": cov,
         "channels": channels,
+        "direct_breakdown": direct_breakdown(s, start, end),
         "search_sources": top(sources, "search"),
         "ai_sources": top(sources, "ai"),
         "search_landings": top(landings, "search"),

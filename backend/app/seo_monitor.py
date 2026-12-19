@@ -526,6 +526,36 @@ def weekly(daily: list[dict]) -> list[dict]:
     return list(weeks.values())
 
 
+# 重点专题单独查询，避免按点击排序的前 25 个入口遗漏低曝光页面。
+FOCUS_PATHS = ("p/guide/royal-gazette.html", "p/guide/boi-local-content.html",
+               "p/t/land-use.html", "p/t/boi.html", "p/t/income-tax.html")
+
+
+def focus_traffic(client, api, headers, site: str, end: date) -> dict:
+    paths = [prefix + path for path in FOCUS_PATHS for prefix in ("", HANT_PREFIX + "/")]
+    start = end - timedelta(days=13)
+    split = end - timedelta(days=6)
+    pattern = "^(" + "|".join(re.escape(site + "/" + p) for p in paths) + ")$"
+    r = client.post(api, headers=headers, json={
+        "startDate": start.isoformat(), "endDate": end.isoformat(),
+        "dimensions": ["date", "page"], "rowLimit": len(paths) * 14,
+        "dimensionFilterGroups": [{"filters": [
+            {"dimension": "page", "operator": "includingRegex", "expression": pattern}]}]})
+    r.raise_for_status()
+    pages = {site + "/" + p: {"path": p, "impr": 0, "clicks": 0, "prev_impr": 0, "prev_clicks": 0}
+             for p in paths}
+    for row in r.json().get("rows") or []:
+        keys = row.get("keys", [])
+        if len(keys) != 2 or keys[1] not in pages:
+            continue
+        day, url = keys
+        prefix = "prev_" if day < split.isoformat() else ""
+        pages[url][prefix + "impr"] += int(row["impressions"])
+        pages[url][prefix + "clicks"] += int(row["clicks"])
+    return {"start": split.isoformat(), "end": end.isoformat(), "previous_start": start.isoformat(),
+            "pages": list(pages.values())}
+
+
 def gsc(client: httpx.Client, rep: Report, env: dict, urls: list[str], sitemap_url: str,
         state: dict, submit: bool, n_inspect: int) -> dict | None:
     raw = env.get("GSC_SERVICE_ACCOUNT_JSON", "")
@@ -596,6 +626,12 @@ def gsc(client: httpx.Client, rep: Report, env: dict, urls: list[str], sitemap_u
                       [f"{p['page']}(曝光 {p['impr']},点击 {p['clicks']},排名 {p['pos']})" for p in low_ctr])
     except httpx.HTTPError as ex:
         rep.issue("warn", "gsc_query", f"Search Console 搜索数据查询失败:{ex}"[:200], "")
+
+    if "totals_28d" in out:
+        try:
+            out["focus"] = focus_traffic(client, base + "/searchAnalytics/query", h, rep.site, end)
+        except (httpx.HTTPError, ValueError, KeyError) as exc:
+            rep.issue("warn", "gsc_focus", f"重点页面数据暂时不可用，未按零曝光处理。{type(exc).__name__}", "")
 
     # sitemap 状态,没提交过就提交
     try:
@@ -992,6 +1028,20 @@ def render_md(d: dict, prev: dict | None) -> str:
                 "| 周 | 天数 | 曝光 | 日均曝光 | 点击 |", "|---|---|---|---|---|"]
         out += [f"| {w['week']} | {w['days']} | {w['impr']} | {w['impr'] / w['days']:.1f} | {w['clicks']} |"
                 for w in weekly(g["daily"])]
+    focus = g.get("focus")
+    if focus:
+        out += ["", "## Google 重点页面的搜索表现", "",
+                f"本期 {focus['start']} 至 {focus['end']}，上期从 {focus['previous_start']} 开始。"
+                "两期各 7 天。零表示未返回曝光或点击记录，新上线的页面可能尚未覆盖完整周期。", "",
+                "| 页面 | 上期曝光 | 本期曝光 | 上期点击 | 本期点击 |", "|---|---:|---:|---:|---:|"]
+        out += [f"| /{x['path']} | {x['prev_impr']} | {x['impr']} | {x['prev_clicks']} | {x['clicks']} |"
+                for x in focus["pages"]]
+    direct = (sec.get("server") or {}).get("direct_breakdown")
+    if direct:
+        out += ["", "## 未带外部来源域名的浏览", "",
+                f"按访客当天的行为归类。当天另有来源或推广标记 {direct['attributed']} 次，有互动 {direct['engaged']} 次，"
+                f"短时密集浏览 {direct['rapid']} 次，其他多次浏览 {direct['multiple']} 次，仅一次 {direct['single']} 次。",
+                "短时密集指当天全部浏览集中在 10 秒内，至少 5 个不同路径，未记录来源或互动。仅供排查，仍计入总数。"]
     if g.get("top_pages"):
         out += ["", "## Google 主要入口（28 天，按点击排序）", "",
                 "| 页面 | 曝光 | 点击 | 平均排名 |", "|---|---|---|---|"]

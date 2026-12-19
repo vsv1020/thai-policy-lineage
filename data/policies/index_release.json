@@ -1,5 +1,5 @@
 {
- "_comment": "baseline 取自 2026-11-18 的 sitemap。采集时按领域顺序每天放出 per_day 页，released 由程序追加。日报有 gsc_visibility_drop 时暂停。hant=false 时仅开放 hant_paths 中简体已放出的对应页。空串代表首页。首批选 2026-12-12 日报近 28 天有点击的 5 页、首页、公报指南、土地用途和 BOI 专题。",
+ "_comment": "baseline 取自 2026-11-18 的 sitemap。采集时按领域顺序每天放出 per_day 页，released 由程序追加。日报有 gsc_visibility_drop 时暂停。hant=false 时仅开放 hant_paths 中简体已放出的对应页。空串代表首页。首批选 2026-12-12 日报近 28 天有点击的 5 页、首页、公报指南、土地用途和 BOI 专题。 2026-12-19 补充有原文和正文要点的土地案例与对应繁体页，curated 为人工核对后单独开放的简体页。",
  "per_day": 40,
  "hant": false,
  "hant_paths": [
@@ -11,7 +11,28 @@
   "p/topic/tax.html",
   "p/guide/royal-gazette.html",
   "p/t/land-use.html",
-  "p/t/boi.html"
+  "p/t/boi.html",
+  "p/index.html",
+  "p/t/income-tax.html",
+  "p/t/land-property.html",
+  "p/t/industrial-standards.html",
+  "p/t/ev-auto.html",
+  "p/who/foreign_company.html",
+  "p/guide/boi-local-content.html",
+  "p/th-cabx-20260317-be873d587b.html",
+  "p/th-gaz-20260119-63a9b56f63.html",
+  "p/th-gaz-20250926-2-2568.html",
+  "p/th-gaz-20260402-26ecb2c054.html",
+  "p/th-boi-20260715-139067.html",
+  "p/th-boi-20260206-138545.html",
+  "p/th-boi-20260715-139068.html",
+  "p/th-boi-20260115-138450.html",
+  "p/th-gaz-20260420-468.html",
+  "p/th-rd-20261002-dg469a.html",
+  "p/th-boi-20241220-136325.html",
+  "p/th-gaz-20260211-466.html",
+  "p/th-boi-20250722-137196.html",
+  "p/th-gaz-20260312-30-2569.html"
  ],
  "priority_domains": [
   "visa",
@@ -965,5 +986,10 @@
    "p/th-gaz-20260326-2568-97849.html",
    "p/th-gaz-20260319-2569-108214.html"
   ]
- }
+ },
+ "curated": [
+  "p/th-cabx-20260317-be873d587b.html",
+  "p/th-gaz-20260119-63a9b56f63.html",
+  "p/th-gaz-20250926-2-2568.html"
+ ]
 }

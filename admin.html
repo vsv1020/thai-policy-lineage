@@ -98,12 +98,12 @@
       <div class="chart" id="c-daily"></div></div></div>
 
     <div class="adm-grid g2">
-      <div class="adm-card"><h3>热门政策</h3><div class="sub">详情视图 + 独立落地页合计;落地页多说明搜索流量进来了</div><div id="policies"></div></div>
+      <div class="adm-card"><h3>热门政策</h3><div class="sub">详情视图与独立落地页合计，搜索引荐请看流量来源</div><div id="policies"></div></div>
       <div class="adm-card"><h3>热门页面</h3><div class="sub">含站内视图(#trends 等)</div><div id="pages"></div></div>
     </div>
 
     <div class="adm-grid g2">
-      <div class="adm-card"><h3>流量来源</h3><div class="sub" id="direct"></div><div id="referrers"></div><div id="campaigns"></div></div>
+      <div class="adm-card"><h3>流量来源</h3><div class="sub" id="direct"></div><div id="direct-breakdown"></div><div id="referrers"></div><div id="campaigns"></div></div>
       <div class="adm-card"><h3>站内检索词</h3><div class="sub">读者在找什么 —— 选题的第一手依据</div><div id="searches"></div></div>
     </div>
 
@@ -133,12 +133,14 @@
     <div id="panel-seo" hidden>
       <div class="sub" id="seo-sub" style="margin:4px 0 10px;color:var(--muted);font-size:12px">加载中……</div>
       <div class="adm-grid kpis" id="seo-kpis"></div>
+      <div class="adm-grid"><div class="adm-card"><h3>Google 重点页面 · 简繁对照</h3>
+        <div id="seo-focus" style="overflow-wrap:anywhere"></div></div></div>
       <div class="adm-grid"><div class="adm-card"><h3>今日待处理 · 监控日报</h3>
         <div class="sub">每天 03:00 自动体检线上站点、查询收录、提交新页面;例行会话随后按这份清单修改站点</div><div id="seo-issues"></div></div></div>
       <div class="adm-grid"><div class="adm-card"><h3>爬虫抓取</h3><div class="sub">搜索引擎与 AI 爬虫每天来了多少次(按 User-Agent 识别,可被伪造,只看趋势)</div>
         <div class="chart" id="c-seo" style="height:200px"></div><div id="seo-bots"></div></div></div>
       <div class="adm-grid g2">
-        <div class="adm-card"><h3>来访渠道</h3><div class="sub">从搜索结果点进来 = 已被收录且有排名;从 AI 点进来 = 回答引用了本站</div><div id="seo-channels"></div></div>
+        <div class="adm-card"><h3>来访渠道</h3><div class="sub">按来源域名或推广来源归类。站内切换可能没有来源，AI 引荐无法单独证明回答引用。</div><div id="seo-channels"></div></div>
         <div class="adm-card"><h3>搜索 / AI 落地页</h3><div class="sub">哪些页面在带来自然流量</div><div id="seo-landings"></div></div>
       </div>
       <div class="adm-grid g2">
@@ -172,7 +174,7 @@
 
 <script src="js/echarts.min.js"></script>
 <script src="js/ops.js"></script>
-<script src="js/seo-admin.js"></script>
-<script src="js/admin.js"></script>
+<script src="js/seo-admin.js?v=20261219"></script>
+<script src="js/admin.js?v=20261219"></script>
 </body>
 </html>

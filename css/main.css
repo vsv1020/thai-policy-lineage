@@ -500,3 +500,16 @@ h3.coll-title { font-weight: 700; }
   .d-title { font-size: 21px; }
   .facet select { max-width: 56vw; }
 }
+
+/* 专题中的原文核对步骤与 BOI 比例表 */
+.examples h3 { font: 700 16px/1.6 var(--serif); margin: 16px 0 3px; }
+.examples .guide-link { margin: 14px 0; }
+.boi-guide { overflow-wrap: anywhere; }
+.boi-guide h2 { margin-top: 26px; }
+.boi-guide caption { text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 5px; }
+.boi-guide tbody th { width: 72%; font-weight: 400; }
+.boi-guide td, .boi-guide thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.boi-guide ol { margin: 10px 0 0 22px; max-width: 54em; }
+.boi-guide li { margin-bottom: 8px; line-height: 1.85; }
+.boi-guide p + p { margin-top: 10px; }
+.boi-guide time { display: inline; }

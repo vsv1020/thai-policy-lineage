@@ -111,3 +111,23 @@ def test_reading_examples_require_matching_sources_and_points():
     assert not seo.reading_examples(reading, [dict(doc, official="")])
     page = seo.reading_examples(reading, [doc])
     assert "<table>" in page and doc["official"] in page and "<h2>看什么？</h2>" in page
+
+
+def test_published_guides_and_their_sources():
+    from pathlib import Path
+    from urllib.parse import urlsplit
+    from xml.etree import ElementTree
+    root = Path(__file__).resolve().parents[2]
+    sitemap = {urlsplit(e.text).path for e in ElementTree.parse(root / "sitemap.xml").findall(".//{*}loc")}
+    for prefix in ("", "zh-hant/"):
+        for path in ("p/t/land-use.html", "p/t/boi.html", "p/t/income-tax.html",
+                     "p/guide/royal-gazette.html", "p/guide/boi-local-content.html"):
+            page = (root / (prefix + path)).read_text()
+            assert "/" + prefix + path in sitemap
+            assert 'hreflang="zh-Hant"' in page and 'hreflang="zh-Hans"' in page
+            assert "noindex" not in page.split("</head>")[0]
+            if path.startswith("p/t/"):
+                assert '<section class="examples">' in page
+            if path.endswith("boi-local-content.html"):
+                assert "<table>" in page and "400 ÷ 1,000 = 40%" in page
+                assert "https://www.boi.go.th/" in page and "2570" in page

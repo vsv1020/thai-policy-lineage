@@ -13,7 +13,7 @@
    "n": 189,
    "href": "p/t/land-use.html",
    "date": "2026-12-01",
-   "edited": "2026-12-12"
+   "edited": "2026-12-19"
   },
   {
    "id": "import-control",
@@ -28,7 +28,7 @@
    "n": 105,
    "href": "p/t/boi.html",
    "date": "2026-12-14",
-   "edited": "2026-12-12"
+   "edited": "2026-12-19"
   },
   {
    "id": "excise",
@@ -77,7 +77,8 @@
    "zh": "所得税",
    "n": 20,
    "href": "p/t/income-tax.html",
-   "date": "2026-11-17"
+   "date": "2026-11-17",
+   "edited": "2026-12-19"
   },
   {
    "id": "ev-auto",

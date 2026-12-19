@@ -67,7 +67,7 @@ def render(stats: dict) -> str:
     site = settings.site_url
     base = _base()            # 繁体版在 /zh-hant/ 下;组织实体(#org)只有一个,仍用站点根
     url = f"{base}/{GUIDE_PATH}"
-    title = "泰国皇家公报(政府公报)是什么:官网、分类、编号与中文查询 | 政策脉络"
+    title = "泰国皇家公报查询指南｜官网入口、泰文 PDF 下载与公报编号 | 政策脉络"
     desc = clip("泰国皇家公报(ราชกิจจานุเบกษา,Royal Thai Government Gazette,也译泰国政府公报)是泰国政府的官方公报,"
                 "由内阁秘书处出版,官网 ratchakitcha.soc.go.th,只有泰文。本页说明公报的四个类别、编号读法、"
                 "佛历换算、刊登日与生效日的区别,以及在哪里查中文摘要与官方原文。")
@@ -108,16 +108,30 @@ def render(stats: dict) -> str:
                 f'<p>例:<a href="../{e(slug(ex["uid"]))}.html">{e(ex["title"])}</a>'
                 f'({e(ex["date"])} 刊登,公报 {e(ex["doc_no"])})。拿着卷号、期号和类别,就能在官方网站上找到同一份 PDF。</p>')
 
+        if ex.get("official"):
+            cite += (f'<p><a href="{e(ex["official"])}" target="_blank" rel="noopener">'
+                     '打开这份公报的官方原文 ↗</a>，对照首页的卷、期、类别与文件标题。</p>')
+
     topics = " · ".join(f'<a href="../topic/{e(i)}.html">{e(zh)}({n})</a>' for i, zh, n in stats.get("topics") or [])
     colls = " · ".join(f'<a href="../../{e(x["href"])}">{e(x["zh"])}({x["n"]})</a>'
                        for x in stats.get("collections") or [])
     faq_html = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in qa)
 
+    coverage = (f'本站收录的公报文件最近刊登于 {e(stats["gazette_to"])}。更晚的文件请直接查官网。'
+                if stats.get("gazette_to") else "")
     body = f"""
 <div class="crumb"><a href="../index.html">全部政策</a> / 指南</div>
 <article class="card d-body" style="padding:26px 30px">
 <h1 class="d-title">{GUIDE_TITLE}</h1>
 <p class="lede">{e(lede)}</p>
+
+<h2 id="lookup">如何在泰国政府公报网查找泰文 PDF？</h2>
+<ol>
+<li>进入<a href="{OFFICIAL_SITE}" target="_blank" rel="noopener">泰国皇家公报官网（泰文）↗</a>。有文件标题时，选取有辨识度的泰文词，例如查城市总体规划可用 <span lang="th">ผังเมืองรวม</span> 加府名。</li>
+<li>有<a href="#citation">公报编号</a>时，核对卷（เล่ม）、期（ตอน）和类别。特刊还要核对 <span lang="th">พิเศษ</span>。同一期可能刊登多份文件，请再比对发文机关和标题。</li>
+<li>打开 PDF 先核对刊登日期，再查正文里的生效条款。涉及土地范围时，还应查看文末的附图（แผนที่แนบท้าย）和后续修订公告。</li>
+</ol>
+<p class="scope-note">{coverage} 指南更新于 {GAZETTE_EDIT}。</p>
 
 <h2 id="facts">速览</h2>
 <dl class="facts">{facts_html}</dl>
@@ -149,7 +163,7 @@ def render(stats: dict) -> str:
   <li><b>官方原文</b>:<a href="{OFFICIAL_SITE}" rel="noopener" target="_blank">ratchakitcha.soc.go.th</a> 可以检索并下载每一期的 PDF,全部是泰文。</li>
   <li><b>开放数据</b>:泰国政府开放数据平台 <a href="{OPEN_DATA_SITE}" rel="noopener" target="_blank">data.go.th</a> 上有内阁秘书处维护的公报与内阁决议数据集,
     本站的数据主要来自这里;数据集按月批量开放,通常比刊登日晚几个月。</li>
-  <li><b>中文</b>:公报没有官方中文版。本站提供非官方的中文标题、摘要与正文要点,目前共 <b>{stats.get("total", 0)}</b> 条,
+  <li><b>中文</b>:公报没有官方中文版。本站提供非官方的中文标题、摘要与正文要点,其中公报文件共 <b>{stats.get("gazette_total", 0)}</b> 条,
     每条都附泰国政府网站(*.go.th)上的泰文原文链接,没有官方原文的内容不收录。译文仅供参考,以泰文原文为准,不构成法律或税务意见。</li>
 </ul>
 <p><b>按领域查</b> {topics}</p>
@@ -165,7 +179,7 @@ def render(stats: dict) -> str:
 """
     ld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": GUIDE_TITLE, "name": GUIDE_TITLE,
-         "description": desc, "url": url, "mainEntityOfPage": url, "inLanguage": _lang(),
+         "dateModified": GAZETTE_EDIT, "description": desc, "url": url, "mainEntityOfPage": url, "inLanguage": _lang(),
          "image": f"{site}/{_og_image()}",
          "about": {"@type": "Thing", "name": "Royal Thai Government Gazette",
                    "alternateName": ["ราชกิจจานุเบกษา", "泰国皇家公报", "泰国政府公报"], "url": OFFICIAL_SITE},
@@ -182,3 +196,62 @@ def render(stats: dict) -> str:
              {"@type": "ListItem", "position": 3, "name": GUIDE_TITLE, "item": url}]},
     ]
     return _head(title, desc, url, ld, up="../../", og_type="article") + body + _foot("../../")
+
+
+LOCAL_PATH = "p/guide/boi-local-content.html"
+LOCAL_UID = "TH-BOI-20250722-137196"
+LOCAL_EDIT = "2026-12-19"
+GAZETTE_EDIT = "2026-12-19"
+
+
+def local_content(doc: dict, clarification: dict | None = None) -> str:
+    """逐项对应 BOI 6/2568 第 2 至 4 条。新文件只有标题时仅给查阅入口。"""
+    from .seo import SITE_NAME, _base, _crumbs_ld, _foot, _head, _lang, _og_image, e, slug
+
+    url = f"{_base()}/{LOCAL_PATH}"
+    heading = "泰国 BOI 电子产业税务优惠与供应链在地化条件"
+    desc = ("泰国 BOI 第 6/2568 号公告要求智能电子产品项目使用的泰国国内零部件价值至少占原材料总值的 40%。"
+            "对照电器、电动车的门槛，核对 MiT 认证、申请期限和企业所得税减免条件。")
+    author = {"@type": "Organization", "@id": f"{settings.site_url}/#org",
+              "name": SITE_NAME, "url": settings.site_url + "/"}
+    citations = [doc["official"]]
+    more = ""
+    if clarification and clarification.get("official"):
+        citations.append(clarification["official"])
+        more = (f'另见 <a href="{e(clarification["official"])}" target="_blank" rel="noopener">'
+                'BOI 2026 年 5 月 21 日配套说明（泰文 PDF）↗</a>。')
+    ld = [{"@context": "https://schema.org", "@type": "Article", "url": url, "mainEntityOfPage": url,
+           "headline": heading, "description": desc, "inLanguage": _lang(), "author": author,
+           "publisher": author, "citation": citations, "image": f"{settings.site_url}/{_og_image()}",
+           "datePublished": LOCAL_EDIT, "dateModified": LOCAL_EDIT},
+          _crumbs_ld([("BOI 投资", f"{_base()}/p/t/boi.html"), (heading, url)])]
+    thresholds = [("智能电器及智能电子产品", 40), ("电器", 40), ("纯电动汽车（BEV）", 40),
+                  ("插电式混合动力汽车（PHEV）", 45), ("电池电动巴士及卡车", 40), ("电动车辆设备", 15)]
+    rows = "".join(f'<tr><th scope="row">{name}</th><td>{pct}%</td></tr>' for name, pct in thresholds)
+    body = f"""
+<nav class="crumb"><a href="../index.html">全部政策</a> / <a href="../t/boi.html">BOI 投资</a> / 在地化条件</nav>
+<article class="examples boi-guide">
+<h1 class="d-title">{heading}</h1>
+<p class="lede">泰国投资促进委员会（BOI）第 6/2568 号公告把智能电器和智能电子产品的本地零部件门槛定为 <b>40%</b>。
+符合全部条件并获批的项目，投资所得净利润在原企业所得税免税期结束后两年内，按正常税率的 50% 纳税。</p>
+<p class="scope-note">政策脉络 · 泰国　整理于 <time datetime="{LOCAL_EDIT}">{LOCAL_EDIT}</time>　
+<a href="{e(doc["official"])}" target="_blank" rel="noopener">第 6/2568 号公告原文（泰文 PDF）↗</a></p>
+<h2>哪些项目可以按这份公告核对？</h2>
+<p>第 2 条列明适用的生产业务。根据第 3.1 条，新申请投资促进的项目，以及已获促进且企业所得税免税期尚未结束的项目，可继续核对以下条件。先确认项目的生产类别，再对照下表。</p>
+<table><caption>第 3.2 条规定的泰国国内零部件最低比例</caption>
+<thead><tr><th scope="col">生产业务</th><th scope="col">最低占比</th></tr></thead><tbody>{rows}</tbody></table>
+<h2>40% 怎么算？达到比例还需要什么证明？</h2>
+<p>用泰国国内零部件价值除以原材料总值。假设智能电子产品项目的原材料总值为 1,000 万泰铢，其中泰国国内零部件价值为 400 万泰铢，则 400 ÷ 1,000 = 40%。同样的比例用在插电式混合动力汽车项目上，距 45% 的要求还差 5 个百分点。</p>
+<p>第 3.2 条还要求取得泰国工业联合会（สภาอุตสาหกรรมแห่งประเทศไทย）签发的 Made in Thailand（MiT）认证。上面的算例仅用于核对比例，项目资格和计入金额请向 BOI 核实。</p>
+<h2>申请优惠和提交 MiT 证明分别何时截止？</h2>
+<ol>
+<li><b>申请优惠</b>　按第 3.3 条，最迟在佛历 2569 年（2026 年）的最后一个工作日提交。</li>
+<li><b>提交 MiT 证明</b>　按第 3.4 条，须在项目原企业所得税免税期结束前提交，同时不得晚于佛历 2570 年（2027 年）的最后一个工作日。若项目免税期较早结束，须按较早的期限准备。</li>
+<li><b>计算优惠期</b>　第 4 条规定的两年减税期从原免税期结束时起算。请对照项目促进证书中的免税期限。</li>
+</ol>
+<h2>在哪里核对原文和后续说明？</h2>
+<p><a href="../{slug(doc['uid'])}.html">查看 2025 年 7 月 22 日公告的中文摘要</a>。{more}
+办理前请向 BOI 确认有无修订或延期。内容仅解释这份公告，具体适用以泰文原文和项目批复为准。</p>
+<p><a href="../t/income-tax.html">企业所得税申报文件</a> · <a href="../t/ev-auto.html">电动汽车产业政策</a> · <a href="../../about.html#source">资料来源与翻译说明</a></p>
+</article>"""
+    return _head(heading + " | 政策脉络", desc, url, ld, up="../../", og_type="article") + body + _foot("../../")
