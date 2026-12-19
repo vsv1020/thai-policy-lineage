@@ -128,6 +128,8 @@ def test_published_guides_and_their_sources():
             assert "noindex" not in page.split("</head>")[0]
             if path.startswith("p/t/"):
                 assert '<section class="examples">' in page
+            if path.endswith("land-use.html"):
+                assert "415245" in page and "ผังเมืองรวมเมืองเชียงใหม่" in page
             if path.endswith("boi-local-content.html"):
                 assert "<table>" in page and "400 ÷ 1,000 = 40%" in page
                 assert "https://www.boi.go.th/" in page and "2570" in page
