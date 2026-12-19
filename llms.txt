@@ -56,6 +56,7 @@
 
 ## 指南
 
+- [BOI 电子产业与供应链在地化税务优惠](https://www.thaipolicy.com/p/guide/boi-local-content.html)，含零部件比例、MiT 证明和申请期限
 - [泰国皇家公报(政府公报)中文指南](https://www.thaipolicy.com/p/guide/royal-gazette.html): 公报是什么、官方网站、四个类别、编号读法、佛历换算、刊登日与生效日的区别
 - [关于本站与数据来源](https://www.thaipolicy.com/about.html): 收录范围、数据来源、更新节奏与译文性质
 

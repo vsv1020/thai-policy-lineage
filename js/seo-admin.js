@@ -7,7 +7,7 @@
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const LV = { error: ['严重', 'var(--seal)'], warn: ['需处理', 'var(--gold-deep)'], info: ['建议', 'var(--muted)'] };
-  const CH = { search: '搜索引擎', ai: 'AI 助手', social: '社交', referral: '其他网站', direct: '直接访问' };
+  const CH = { search: '搜索引擎', ai: 'AI 助手', social: '社交', referral: '其他网站', direct: '无来源域名或推广来源' };
   let chart = null;
 
   const kpi = (label, val, sub) => `<div class="adm-card kpi"><div class="k-label">${E(label)}</div>
@@ -25,8 +25,8 @@
       : ' · 还没有监控日报:合并后每天 03:00 由 GitHub Actions「SEO / GEO 每日监控」生成'));
 
     put('seo-kpis', [
-      kpi('Google 已确认收录', m.gsc_checked ? `${m.gsc_indexed || 0} / ${m.gsc_checked}` : null,
-        m.gsc_checked ? '已收录 / 已检查(URL 检查接口)' : '未接入 Search Console'),
+      kpi('Google 简体收录', m.gsc_checked ? `${m.gsc_indexed || 0} / ${m.gsc_checked}` : null,
+        m.gsc_checked ? (m.gsc_hant_checked ? `繁体另有 ${m.gsc_hant_indexed || 0} / ${m.gsc_hant_checked} 已确认` : '已收录 / 已检查') : '未接入 Search Console'),
       kpi('Bing 已收录', m.bing_in_index, m.bing_in_index == null ? '未接入 Bing Webmaster' : 'Bing 站长平台'),
       kpi('搜索爬虫抓取', sum('search'), `落地页覆盖 ${cov.search_pct == null ? '—' : cov.search_pct + '%'}`),
       kpi('AI 爬虫抓取', sum('ai'), 'GPTBot、ClaudeBot、PerplexityBot 等'),
@@ -66,7 +66,13 @@
     put('seo-errors', errs.length ? list(errs.map(x => [`${x.status} ${E(x.path)} <small style="color:var(--muted)">${E(x.bots)}</small>`, x.n]), '')
       : '<div class="empty">爬虫没有遇到报错页面。</div>');
 
-    const q = ((mon && mon.sections && mon.sections.gsc) || {}).top_queries || [];
+    const gsc = (mon && mon.sections && mon.sections.gsc) || {};
+    const focus = gsc.focus;
+    put('seo-focus', focus && focus.pages ? `<p class="sub">本期 ${E(focus.start)} 至 ${E(focus.end)}，上期从 ${E(focus.previous_start)} 开始，各 7 天。数字按上期 → 本期显示。零表示未返回记录，新页面可能尚未覆盖完整周期。</p>`
+      + '<table class="t"><thead><tr><th>页面</th><th class="n">曝光</th><th class="n">点击</th></tr></thead><tbody>'
+      + focus.pages.map(x => `<tr><td>/${E(x.path)}</td><td class="n">${E(x.prev_impr)} → ${E(x.impr)}</td><td class="n">${E(x.prev_clicks)} → ${E(x.clicks)}</td></tr>`).join('')
+      + '</tbody></table>' : '<div class="empty">本期日报暂无重点页面数据。</div>');
+    const q = gsc.top_queries || [];
     put('seo-queries', q.length ? `<table class="t"><thead><tr><th>搜索词</th><th class="n">曝光</th><th class="n">点击</th><th class="n">排名</th></tr></thead><tbody>`
       + q.map(x => `<tr><td>${E(x.q)}</td><td class="n">${x.impr}</td><td class="n">${x.clicks}</td><td class="n">${x.pos}</td></tr>`).join('') + '</tbody></table>'
       : '<div class="empty">接入 Search Console 后显示 Google 搜索词。</div>');

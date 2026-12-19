@@ -214,3 +214,26 @@ def test_admin_page_is_served_but_not_indexed(client):
     r = client.get("/admin")
     assert r.status_code == 200 and "统计后台" in r.text
     assert "noindex" in r.headers["x-robots-tag"]
+
+
+def test_unattributed_activity_is_partitioned_without_identifiers():
+    def page(group, n, **value):
+        return hit({"p": f"/p/{n}", **value}, ip=f"192.0.2.{group}", at=NOW + timedelta(seconds=n))
+
+    add(page(1, 1), page(2, 1), page(2, 2),
+        page(3, 1, r="https://www.google.com/"), page(3, 3), page(4, 3, us="test"),
+        *(page(5, n) for n in (0, 1, 2, 4, 10)), *(page(6, n) for n in (0, 1, 2, 4, 11)),
+        *(page(7, n) for n in range(6)),
+        hit({"k": "event", "n": "search", "p": "/#search"}, ip="192.0.2.7"),
+        *(hit({"p": "/same"}, ip="192.0.2.8") for _ in range(5)))
+    with session_scope() as s:
+        data = S.report(s, days=1, now=NOW + timedelta(minutes=2))
+    assert data["direct_breakdown"] == {
+        "single": 1, "multiple": 12, "attributed": 2, "engaged": 6, "rapid": 5}
+    assert data["direct_pv"] == sum(data["direct_breakdown"].values()) == 26
+    assert data["summary"]["pv"]["value"] == 27
+
+
+def test_no_activity_in_empty_period():
+    with session_scope() as s:
+        assert sum(S.direct_breakdown(s, NOW.date(), NOW.date()).values()) == 0

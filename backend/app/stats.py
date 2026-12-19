@@ -185,6 +185,36 @@ def _range(s: Session, start: date, end: date):
     return (PageHit.day >= start) & (PageHit.day <= end)
 
 
+def direct_breakdown(s: Session, start: date, end: date) -> dict:
+    """把没有外部来源域名的浏览分组。只用既有的按日匿名标识，不推断跨天身份。"""
+    pv = PageHit.kind == "pv"
+    plain = pv & (PageHit.ref_host == "")
+    tagged = (PageHit.utm_source != "") | (PageHit.utm_medium != "") | (PageHit.utm_campaign != "")
+    activity = (PageHit.kind == "event") & PageHit.name.in_(
+        ("search", "share", "outbound", "tip_open", "tip_amount", "tip_link"))
+    counts = {k: 0 for k in ("attributed", "engaged", "rapid", "multiple", "single")}
+    # 每个访客日一行。匿名标识只用于数据库内分组，不返回给前端。
+    stmt = (select(func.count().filter(plain),
+                   func.count().filter(pv & ((PageHit.ref_host != "") | tagged)),
+                   func.count().filter(activity), func.count(distinct(PageHit.path)).filter(plain),
+                   func.min(PageHit.ts).filter(plain), func.max(PageHit.ts).filter(plain))
+            .where(_range(s, start, end)).group_by(PageHit.day, PageHit.visitor)
+            .having(func.count().filter(plain) > 0))
+    for n, source, acted, paths, first, last in s.execute(stmt.execution_options(yield_per=500)):
+        if source:
+            key = "attributed"
+        elif acted:
+            key = "engaged"
+        elif paths >= 5 and (last - first).total_seconds() <= 10:
+            key = "rapid"
+        elif n > 1:
+            key = "multiple"
+        else:
+            key = "single"
+        counts[key] += n
+    return counts
+
+
 def _totals(s: Session, start: date, end: date) -> dict:
     rng = _range(s, start, end)
     pv = s.scalar(select(func.count()).where(rng, PageHit.kind == "pv")) or 0
@@ -293,6 +323,7 @@ def report(s: Session, days: int = 30, now: datetime | None = None) -> dict:
         "links": _top(s, PageHit.label, ev("tip_link"), 10, with_uv=False),
     }
 
+    breakdown = direct_breakdown(s, start, end)
     since = now - timedelta(minutes=30)
     realtime = s.scalar(select(func.count(distinct(PageHit.visitor)))
                         .where(PageHit.ts >= since, PageHit.kind == "pv")) or 0
@@ -308,7 +339,8 @@ def report(s: Session, days: int = 30, now: datetime | None = None) -> dict:
         "pages": _top(s, PageHit.path, pv_rng, 20),
         "policies": policies,
         "referrers": _top(s, PageHit.ref_host, pv_rng & (PageHit.ref_host != ""), 15),
-        "direct_pv": s.scalar(select(func.count()).where(pv_rng, PageHit.ref_host == "")) or 0,
+        "direct_pv": sum(breakdown.values()),
+        "direct_breakdown": breakdown,
         "campaigns": [dict(r._mapping) for r in s.execute(
             select(PageHit.utm_source.label("source"), PageHit.utm_medium.label("medium"),
                    PageHit.utm_campaign.label("campaign"), func.count().label("n"))

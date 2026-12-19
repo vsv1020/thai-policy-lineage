@@ -65,7 +65,15 @@
       { empty: '还没有人打开过政策详情' });
     $('pages').innerHTML = bars(d.pages.map(p => ({ n: p.n, sub: `访客 ${p.uv}`, label: p.key })));
 
-    $('direct').textContent = `直接访问 / 未带来源:${fmt(d.direct_pv)} 次浏览`;
+    $('direct').textContent = `未带外部来源域名的浏览共 ${fmt(d.direct_pv)} 次`;
+    const groups = d.direct_breakdown;
+    $('direct-breakdown').innerHTML = groups ? table([{ t: '按访客当天的行为分类' }, { t: '浏览', n: 1 }], [
+      ['当天另有来源或推广标记', fmt(groups.attributed)],
+      ['有检索、分享、外链或打赏互动', fmt(groups.engaged)],
+      ['疑似自动访问，需复核', fmt(groups.rapid)],
+      ['其他多次浏览', fmt(groups.multiple)],
+      ['仅浏览一次，来源未知', fmt(groups.single)],
+    ]) + '<p class="sub">按表中顺序归类，每次浏览只计一次。仅当全天的浏览集中在 10 秒内、涉及至少 5 个不同路径，且没有可识别来源或上述互动时，标记为疑似自动访问。标记仅供排查，全部浏览仍计入总数。</p><h4>外部来源域名</h4>' : '';
     $('referrers').innerHTML = bars(d.referrers.map(r => ({ n: r.n, sub: `访客 ${r.uv}`, label: r.key })),
       { empty: '暂无外部来源' });
     $('campaigns').innerHTML = d.campaigns.length ? '<div class="sub" style="margin-top:14px">推广活动(UTM)</div>'

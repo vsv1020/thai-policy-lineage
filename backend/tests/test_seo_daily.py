@@ -93,3 +93,27 @@ def test_spike_then_cliff_after_bulk_launch_is_caught():
     assert sum(x["impr"] for x in daily[-7:]) / 7 > sum(x["impr"] for x in daily[:21]) / 21, "均值会漏报"
     drop = M.visibility_drop(daily)
     assert drop == {"recent_median": 4, "base_median": 11, "drop_pct": 64, "since": "2026-11-23"}
+
+
+def test_google_focus_compares_equal_weeks_per_language():
+    def handler(req):
+        body = json.loads(req.content)
+        assert body["dimensions"] == ["date", "page"]
+        assert body["startDate"] == (END - timedelta(days=13)).isoformat()
+        pattern = body["dimensionFilterGroups"][0]["filters"][0]["expression"]
+        import re
+        assert re.fullmatch(pattern, SITE + "/zh-hant/p/t/land-use.html")
+        assert not re.fullmatch(pattern, SITE + "/p/t/boi.html?param=x")
+        return httpx.Response(200, json={"rows": [
+            {"keys": [(END - timedelta(days=n)).isoformat(), SITE + path],
+             "impressions": i, "clicks": 1} for n, path, i in [
+                (7, "/p/t/boi.html", 10), (6, "/p/t/boi.html", 4),
+                (0, "/p/t/boi.html", 3), (2, "/zh-hant/p/t/boi.html", 8)]]})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+        data = M.focus_traffic(c, "https://example.test/report", {}, SITE, END)
+    pages = {r["path"]: r for r in data["pages"]}
+    assert len(pages) == 10
+    assert pages["p/t/boi.html"] == dict(path="p/t/boi.html", prev_impr=10, prev_clicks=1, impr=7, clicks=2)
+    assert pages["zh-hant/p/t/boi.html"]["impr"] == 8
+    assert pages["p/guide/boi-local-content.html"]["clicks"] == 0

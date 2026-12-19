@@ -29,7 +29,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import analytics as A, issuer as ISSUER, release as RELEASE
+from . import analytics as A, issuer as ISSUER, release as RELEASE, seo_guide
 from .config import DATA_DIR, REPO_ROOT, SITE_DIR, settings
 from .ingest import split_summary
 from .models import Agency, Document, Domain, Party
@@ -658,7 +658,7 @@ def _rows_html(items, up: str = "") -> str:
 
 
 def render_index(rows: list[tuple[str, str, str, str]], topics: list[tuple[str, str, int]] = (),
-                 collections: list[dict] = (), who: list[dict] = ()) -> str:
+                 collections: list[dict] = (), who: list[dict] = (), guide_path: str = "") -> str:
     """rows: (领域中文名, 日期, uid, 标题),已按日期倒序。按领域分组的纯 HTML 目录,给爬虫一个入口。"""
     groups: dict[str, list] = {}
     for dom, date, uid, title in rows:
@@ -670,7 +670,9 @@ def render_index(rows: list[tuple[str, str, str, str]], topics: list[tuple[str, 
             + (f"<br>按领域浏览:{nav}" if nav else "")
             + (f"<br>专题汇总:{coll}" if coll else "")
             + (f"<br>按影响对象:{whos}" if whos else "")
-            + '<br><a href="week/index.html">按周汇总</a> · <a href="guide/royal-gazette.html">泰国皇家公报指南</a></div>')
+            + '<br><a href="week/index.html">按周汇总</a> · <a href="guide/royal-gazette.html">泰国皇家公报指南</a>'
+            + (f' · <a href="../{e(guide_path)}">电子产业 BOI 税务优惠与在地化比例</a>' if guide_path else "")
+            + '</div>')
     for dom in sorted(groups):
         body += f'<h2 class="mod" style="margin-top:24px">{e(dom)}</h2><div class="lib-wrap">{_rows_html(groups[dom])}</div>'
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "全部政策",
@@ -821,8 +823,9 @@ def reading_examples(reading: dict, items: list[dict]) -> str:
                     f'<a href="{e(x["official"])}" target="_blank" rel="noopener">泰文原文 ↗</a></td></tr>')
     if not rows:
         return ""
+    checks = "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in reading.get("checks", []))
     return (f'<section class="examples"><h2>{e(reading["question"])}</h2>'
-            f'<p>{e(reading["answer"])}</p><table><thead><tr><th scope="col">文件与日期</th>'
+            f'<p>{e(reading["answer"])}</p>{checks}<table><thead><tr><th scope="col">文件与日期</th>'
             '<th scope="col">核对内容</th></tr></thead><tbody>' + "".join(rows)
             + f'</tbody></table><p class="scope-note">示例整理于 {e(reading["updated"])} · '
               '<a href="../../about.html#source">资料来源与翻译说明</a></p></section>')
@@ -914,7 +917,7 @@ def collection_pages(entries: list[dict], parties_zh: dict[str, str]) -> tuple[l
     return pages, index
 
 
-def render_collections(pages: list[tuple], index: list[dict]) -> dict[str, str]:
+def render_collections(pages: list[tuple], index: list[dict], guide_path: str = "") -> dict[str, str]:
     """渲染全部汇总页,返回 {相对 p/ 的地址: html}。
     先算出全部页面再渲染:每页页尾互相链接(相关专题、按影响对象),给读者和爬虫多一条路。"""
     def related(kind: str, pid: str) -> str:
@@ -934,11 +937,20 @@ def render_collections(pages: list[tuple], index: list[dict]) -> dict[str, str]:
                 items, f"影响对象 / {zh}", party=pid, related=related(kind, pid),
                 desc_lead=f"影响{zh}的泰国政策汇总:")
         else:
-            heading = f"泰国{zh}政策与官方文件"
+            reading = t.get("reading")
+            heading = (reading or {}).get("heading") or f"泰国{zh}政策与官方文件"
+            if reading:
+                more = ""
+                if guide_path and pid in ("boi", "income-tax"):
+                    more = (f'<p class="guide-link"><a href="../../{e(guide_path)}">'
+                            '电子产业税务优惠与供应链在地化，如何计算 40% 门槛？ →</a></p>')
+                elif pid == "land-use":
+                    more = '<p class="guide-link"><a href="../guide/royal-gazette.html#lookup">用卷期号核对皇家公报和附图 →</a></p>'
+                reading = {**reading, "html": more + reading["html"]}
             html = render_collection(
                 f"{_base()}/p/t/{pid}.html", f"{heading} | {SITE_NAME}",
                 heading, t["scope_zh"], items, f"专题 / {zh}", related=related(kind, pid),
-                desc_lead=f"泰国{zh}。", reading=t.get("reading"))
+                desc_lead=f"泰国{zh}。", reading=reading)
         out[f"{kind}/{pid}.html"] = html
     return out
 
@@ -1106,7 +1118,8 @@ def _md(t: str) -> str:
 
 
 def render_llms(entries: list[dict], topics: list[tuple[str, str, int]], full: bool = False,
-                collections: list[dict] = (), who: list[dict] = (), scopes: dict[str, str] | None = None) -> str:
+                collections: list[dict] = (), who: list[dict] = (), scopes: dict[str, str] | None = None,
+                guide_path: str = "") -> str:
     """llms.txt(llmstxt.org 约定):给大模型的站点说明 + 索引;llms-full.txt 带全部条目正文。
     scopes = {专题页地址(p/t/x.html): 收录范围}。索引里每个汇总页都写明收什么、多少条、最新到哪天 ——
     只有「泰国税务政策: 64 条」的话,模型没法判断「个人所得税捐赠抵扣」该去哪一页找。"""
@@ -1142,8 +1155,10 @@ def render_llms(entries: list[dict], topics: list[tuple[str, str, int]], full: b
             head += ["", "## 按影响对象(外资企业、长居外国人、进口商等)", ""]
             head += [f"- [影响{x['zh']}的泰国政策]({site}/{x['href']}): 本站标注为影响「{x['zh']}」的公报与决议(含约束与利好);"
                      f"{x['n']} 条{upto(x.get('date'))}" for x in who]
-        head += ["", "## 指南", "",
-                 f"- [泰国皇家公报(政府公报)中文指南]({site}/{GUIDE_PATH}): 公报是什么、官方网站、四个类别、"
+        head += ["", "## 指南", ""]
+        if guide_path:
+            head.append(f"- [BOI 电子产业与供应链在地化税务优惠]({site}/{guide_path})，含零部件比例、MiT 证明和申请期限")
+        head += [f"- [泰国皇家公报(政府公报)中文指南]({site}/{GUIDE_PATH}): 公报是什么、官方网站、四个类别、"
                  "编号读法、佛历换算、刊登日与生效日的区别",
                  f"- [关于本站与数据来源]({site}/about.html): 收录范围、数据来源、更新节奏与译文性质",
                  "", "## 繁体中文版", "",
@@ -1488,7 +1503,10 @@ def render_hant_home(entries: list[dict], topics: list[tuple[str, str, int]], co
             f'<p id="today-sub">收录 <b>{total:,}</b> 份泰国官方文件，提供中文摘要和泰文原文。'
             '中文由 AI 整理，核对条文请以原文为准。</p>'
             f'<p class="quick" style="margin-top:16px"><a href="{GUIDE_PATH}">皇家公报指南</a>'
-            '<a href="p/index.html">全部政策</a><a href="../#search" hreflang="zh-Hans">检索（简体）</a></p>'
+            + "".join(f'<a href="{e(x["href"])}">{label}</a>'
+                      for key, label in (("land-use", "土地用途"), ("boi", "BOI 投资"), ("income-tax", "所得税"))
+                      for x in collections if x["id"] == key)
+            + '<a href="p/index.html">全部政策</a></p>'
             '</div></div>'
             + (f'<h2 class="mod sec">收录范围</h2>{coverage}'
                '<p class="scope-note">日期为本站收录的最新文件日期。皇家公报数据有延迟，近期文件请查官网。</p>'
@@ -1571,7 +1589,7 @@ def build(s: Session, overview: dict | None = None) -> dict[str, int]:
 
 def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
     """overview:A.overview(s) 的结果(app.export 已经算过,传进来省一次);首页预渲染用其中 featured 的条目。"""
-    from . import hant, seo_guide
+    from . import hant
     today = A._today(s)
     docs = s.scalars(select(Document).order_by(Document.display_date.desc().nullslast(),
                                                Document.uid)).all()
@@ -1663,7 +1681,8 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
                and "พิเศษ" in d.gazette_series), None)
     guide_stats = {
         "total": len(docs), "gazette_total": len(gaz), "series": series_n,
-        "example": ({"uid": ex.uid, "title": ex.title_zh, "doc_no": ex.doc_no, "series": ex.gazette_series,
+        "gazette_to": max((d.display_date.isoformat() for d in gaz if d.display_date), default=""),
+        "example": ({"uid": ex.uid, "official": views[ex.uid]["source_url"], "title": ex.title_zh, "doc_no": ex.doc_no, "series": ex.gazette_series,
                      "volume": ex.gazette_volume, "part": ex.gazette_part,
                      "date": ex.display_date.isoformat()} if ex else None),
         "topics": topics, "collections": topic_pages}
@@ -1679,13 +1698,17 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
     telegram = str(sub.get("telegram_channel_url") or "")
     telegram = telegram if telegram.startswith("https://t.me/") else ""
 
+    guide_doc = next((x for x in entries if x["uid"] == seo_guide.LOCAL_UID
+                      and x["points"] and x["official"]), None)
+    guide_path = seo_guide.LOCAL_PATH if guide_doc else ""
+
     def render_site(ents: list[dict]) -> dict[str, str]:
         """按当前字形渲染全部静态页,返回 {相对字形根目录的路径: 内容}。ents 的 url 已按当前字形算好。"""
         by_uid = {x["uid"]: x for x in ents}
         swap = lambda items: [by_uid[x["uid"]] for x in items]  # noqa: E731
         out: dict[str, str] = {}
         cps = [(k, i, zh, swap(items), t) for k, i, zh, items, t in coll_pages]
-        out.update({f"p/{rel}": html for rel, html in render_collections(cps, coll_index).items()})
+        out.update({f"p/{rel}": html for rel, html in render_collections(cps, coll_index, guide_path).items()})
         for doc, dom, related in pending:
             out[f"p/{slug(doc.uid)}.html"] = render_page(
                 s, doc, today, titles, dom, related, in_series.get(doc.uid, []),
@@ -1695,8 +1718,10 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
             out[f"p/topic/{i}.html"] = render_topic(i, zh, domains[i].en or "",
                                                     [x for x in ents if x["domain_id"] == i],
                                                     dom_colls[i], [t for t in topics if t[0] != i])
-        out["p/index.html"] = render_index(rows, topics, topic_pages, who_pages)
+        out["p/index.html"] = render_index(rows, topics, topic_pages, who_pages, guide_path)
         out[GUIDE_PATH] = seo_guide.render(guide_stats)
+        if guide_doc:
+            out[guide_path] = seo_guide.local_content(guide_doc, by_uid.get("TH-BOI-20260521-138875"))
         for k, wid in enumerate(week_ids):
             items = sorted(swap(by_week[wid]), key=lambda x: (x["date"], x["uid"]), reverse=True)
             out[f"p/week/{wid}.html"] = render_week(wid, items, week_ids[k + 1] if k + 1 < len(week_ids) else None,
@@ -1759,7 +1784,9 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
         for x in topic_pages + who_pages:
             modified = max(x["date"] or "", x.get("edited", ""))
             urls.append((f"{settings.site_url}/{x['href']}", modified or None))
-        urls += [(f"{settings.site_url}/{GUIDE_PATH}", newest)]
+        urls += [(f"{settings.site_url}/{GUIDE_PATH}", max(newest or "", seo_guide.GAZETTE_EDIT))]
+        if guide_doc:
+            urls.append((f"{settings.site_url}/{guide_path}", seo_guide.LOCAL_EDIT))
         urls += [(f"{settings.site_url}/p/week/index.html", newest)]
         # 条目太少的周是 noindex(见 render_week),不进 sitemap
         urls += [(f"{settings.site_url}/p/week/{w}.html", by_week[w][0]["date"]) for w in week_ids
@@ -1791,7 +1818,7 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
         (REPO_ROOT / "robots.txt").write_text(render_robots(), encoding="utf-8")
         (REPO_ROOT / "llms.txt").write_text(
             render_llms(entries, topics, collections=topic_pages, who=who_pages,
-                        scopes={f"p/t/{i}.html": t["scope_zh"] for k, i, _, _, t in coll_pages if k == "t"}),
+                        guide_path=guide_path, scopes={f"p/t/{i}.html": t["scope_zh"] for k, i, _, _, t in coll_pages if k == "t"}),
             encoding="utf-8")
         (REPO_ROOT / "llms-full.txt").write_text(render_llms(entries, topics, full=True), encoding="utf-8")
         update_index_html(entries, topics, seo_config(), topic_pages, who_pages, overview)

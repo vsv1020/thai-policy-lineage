@@ -78,6 +78,7 @@ def load(path: Path | None = None) -> IndexPolicy:
     if data is None:
         return OPEN
     allowed = set(data.get("baseline") or [])
+    allowed.update(data.get("curated") or [])
     for pages in (data.get("released") or {}).values():
         allowed.update(pages)
     return IndexPolicy(frozenset(allowed), bool(data.get("hant", False)),
