@@ -27,14 +27,14 @@
    "href": "feed/health.xml"
   },
   {
-   "id": "labor",
-   "zh": "劳工用工",
-   "href": "feed/labor.xml"
-  },
-  {
    "id": "tax",
    "zh": "税务",
    "href": "feed/tax.xml"
+  },
+  {
+   "id": "labor",
+   "zh": "劳工用工",
+   "href": "feed/labor.xml"
   },
   {
    "id": "digital",
@@ -57,7 +57,7 @@
    "id": "2026-W51",
    "from": "2026-12-14",
    "to": "2026-12-20",
-   "n": 12,
+   "n": 19,
    "href": "p/week/2026-W51.html"
   },
   {

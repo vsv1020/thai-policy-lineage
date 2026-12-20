@@ -3,9 +3,9 @@
   {
    "id": "land-property",
    "zh": "土地与房产",
-   "n": 123,
+   "n": 124,
    "href": "p/t/land-property.html",
-   "date": "2026-12-14"
+   "date": "2026-12-15"
   },
   {
    "id": "land-use",
@@ -97,9 +97,9 @@
   {
    "id": "energy",
    "zh": "能源与电力",
-   "n": 92,
+   "n": 94,
    "href": "p/t/energy.html",
-   "date": "2026-11-24"
+   "date": "2026-12-15"
   },
   {
    "id": "environment",
@@ -113,14 +113,14 @@
   {
    "id": "consumer",
    "zh": "消费者",
-   "n": 621,
+   "n": 624,
    "href": "p/who/consumer.html",
    "date": "2026-12-15"
   },
   {
    "id": "foreign_company",
    "zh": "外资企业",
-   "n": 1667,
+   "n": 1669,
    "href": "p/who/foreign_company.html",
    "date": "2026-12-15"
   },
@@ -134,7 +134,7 @@
   {
    "id": "foreign_resident",
    "zh": "外籍长居个人",
-   "n": 592,
+   "n": 593,
    "href": "p/who/foreign_resident.html",
    "date": "2026-12-15"
   },
@@ -148,9 +148,9 @@
   {
    "id": "local_government",
    "zh": "府级与地方政府",
-   "n": 473,
+   "n": 476,
    "href": "p/who/local_government.html",
-   "date": "2026-12-08"
+   "date": "2026-12-15"
   },
   {
    "id": "sme",
@@ -169,9 +169,9 @@
   {
    "id": "traveller",
    "zh": "短期入境者",
-   "n": 175,
+   "n": 176,
    "href": "p/who/traveller.html",
-   "date": "2026-12-08"
+   "date": "2026-12-15"
   }
  ]
 }
