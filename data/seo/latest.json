@@ -1,38 +1,41 @@
 {
  "date": "2026-12-20",
  "site": "https://www.thaipolicy.com",
- "generated_at": "2026-12-20T03:14:14+07:00",
+ "generated_at": "2026-12-20T12:12:14+07:00",
  "metrics": {
-  "sitemap_urls": 992,
+  "sitemap_urls": 1045,
   "pages_checked": 40,
   "pages_with_problems": 0,
   "thin_pages": 0,
   "hant_suspicious": 0,
-  "crawl_search_7d": 5011,
-  "crawl_ai_7d": 9812,
-  "googlebot_7d": 603,
-  "bingbot_7d": 1806,
+  "crawl_search_7d": 5295,
+  "crawl_ai_7d": 9979,
+  "googlebot_7d": 648,
+  "bingbot_7d": 1905,
   "baiduspider_7d": 554,
-  "crawl_coverage_pct": 32.9,
-  "crawl_hant_landing": 16,
-  "crawl_hant_by_search": 13,
+  "crawl_coverage_pct": 35.1,
+  "crawl_hant_landing": 21,
+  "crawl_hant_by_search": 18,
   "visits_search_7d": 10,
   "visits_ai_7d": 1,
-  "crawl_search_pages_7d": 2998,
-  "crawl_ai_pages_7d": 4281,
+  "crawl_search_pages_7d": 3151,
+  "crawl_ai_pages_7d": 4433,
+  "ai_search_reads_7d": 333,
+  "ai_search_paths_7d": 275,
+  "ai_user_reads_7d": 46,
   "gsc_impr_7d_avg": 4.7,
   "gsc_impr_prev21_avg": 19.8,
   "gsc_clicks_28d": 6,
   "gsc_impressions_28d": 448,
   "gsc_position": 8.7,
-  "gsc_indexed": 804,
-  "gsc_checked": 962,
-  "gsc_hant_indexed": 27,
-  "gsc_hant_checked": 30,
-  "bing_in_index": 3291,
+  "gsc_indexed": 835,
+  "gsc_checked": 1008,
+  "gsc_hant_indexed": 28,
+  "gsc_hant_checked": 37,
+  "bing_in_index": 3222,
   "bing_impressions": 400,
   "bing_clicks": 31,
-  "indexnow_submitted": 0,
+  "indexnow_submitted": 32,
   "geo_asked": 0,
   "geo_cited": null
  },
@@ -47,18 +50,24 @@
   {
    "level": "info",
    "code": "gsc_hant_not_indexed",
-   "msg": "已检查 30 个繁体页,3 页未被 Google 收录",
+   "msg": "已检查 37 个繁体页,9 页未被 Google 收录",
    "fix": "优先检查有点击记录的繁体页。核对最近抓取日期、收录指令和简繁互链，观察 Google 选用的规范网址。",
    "items": [
     "https://www.thaipolicy.com/zh-hant/p/guide/boi-local-content.html(已找到 - 目前尚未建立索引)",
     "https://www.thaipolicy.com/zh-hant/p/th-boi-20260715-139068.html(已找到 - 目前尚未建立索引)",
-    "https://www.thaipolicy.com/zh-hant/p/th-rd-20261002-dg469a.html(Google 無法辨識的網址)"
+    "https://www.thaipolicy.com/zh-hant/p/th-rd-20261002-dg469a.html(Google 無法辨識的網址)",
+    "https://www.thaipolicy.com/zh-hant/p/guide/boi-faq.html(Google 無法辨識的網址)",
+    "https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139798.html(Google 無法辨識的網址)",
+    "https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139799.html(Google 無法辨識的網址)",
+    "https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139800.html(Google 無法辨識的網址)",
+    "https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139801.html(Google 無法辨識的網址)",
+    "https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139803.html(Google 無法辨識的網址)"
    ]
   },
   {
    "level": "info",
    "code": "gsc_not_indexed",
-   "msg": "已检查 962 个简体页,158 页未被 Google 收录",
+   "msg": "已检查 1008 个简体页,173 页未被 Google 收录",
    "fix": "「已发现-尚未编入索引」多为权重/内链不足:加内链、丰富内容;「已抓取-尚未编入索引」多为内容单薄或重复",
    "items": [
     "https://www.thaipolicy.com/p/guide/boi-local-content.html(Google 无法识别此网址)",
@@ -97,18 +106,18 @@
     "/p/th-boi-20241125-136238.html",
     "/p/th-boi-20241209-136276.html",
     "/p/th-boi-20241209-136277.html",
-    "/p/th-boi-20241209-136278.html",
     "/p/th-boi-20241209-136279.html",
     "/p/th-boi-20241220-136327.html",
     "/p/th-boi-20250102-136362.html",
     "/p/th-boi-20250117-136468.html",
     "/p/th-boi-20250117-136470.html",
-    "/p/th-boi-20250117-136471.html",
     "/p/th-boi-20250130-136475.html",
     "/p/th-boi-20250130-136476.html",
     "/p/th-boi-20250131-136524.html",
     "/p/th-boi-20250214-136567.html",
-    "/p/th-boi-20250214-136568.html"
+    "/p/th-boi-20250214-136568.html",
+    "/p/th-boi-20250218-136584.html",
+    "/p/th-boi-20250218-136587.html"
    ]
   }
  ],
@@ -116,12 +125,12 @@
   "site": {
    "home": {
     "status": 200,
-    "ms": 890,
+    "ms": 1011,
     "error": ""
    },
    "robots": true,
-   "sitemap_live": 992,
-   "sitemap_repo": 992,
+   "sitemap_live": 1045,
+   "sitemap_repo": 1045,
    "deploy_lag": 0,
    "llms.txt": true,
    "feed.xml": true,
@@ -142,39 +151,39 @@
     "start": "2026-12-14",
     "end": "2026-12-20"
    },
-   "generated_at": "2026-12-20T03:07:56+07:00",
+   "generated_at": "2026-12-20T12:05:52+07:00",
    "crawlers": {
     "bots": [
      {
       "bot": "Amazonbot",
       "group": "ai",
-      "hits": 9249,
-      "pages": 9249,
-      "page_hits": 3888,
+      "hits": 9325,
+      "pages": 9325,
+      "page_hits": 3961,
       "last_seen": "2026-12-20"
      },
      {
       "bot": "Bingbot",
       "group": "search",
-      "hits": 1806,
-      "pages": 1253,
-      "page_hits": 1755,
+      "hits": 1905,
+      "pages": 1313,
+      "page_hits": 1851,
       "last_seen": "2026-12-20"
      },
      {
       "bot": "Sogou",
       "group": "search",
-      "hits": 932,
-      "pages": 92,
-      "page_hits": 89,
-      "last_seen": "2026-12-19"
+      "hits": 1009,
+      "pages": 97,
+      "page_hits": 96,
+      "last_seen": "2026-12-20"
      },
      {
       "bot": "Googlebot",
       "group": "search",
-      "hits": 603,
-      "pages": 287,
-      "page_hits": 383,
+      "hits": 648,
+      "pages": 308,
+      "page_hits": 413,
       "last_seen": "2026-12-20"
      },
      {
@@ -186,6 +195,14 @@
       "last_seen": "2026-12-18"
      },
      {
+      "bot": "Applebot",
+      "group": "search",
+      "hits": 442,
+      "pages": 79,
+      "page_hits": 56,
+      "last_seen": "2026-12-20"
+     },
+     {
       "bot": "PetalBot",
       "group": "search",
       "hits": 413,
@@ -194,27 +211,19 @@
       "last_seen": "2026-12-19"
      },
      {
-      "bot": "Applebot",
-      "group": "search",
-      "hits": 409,
-      "pages": 76,
-      "page_hits": 53,
-      "last_seen": "2026-12-19"
-     },
-     {
       "bot": "YandexBot",
       "group": "search",
-      "hits": 292,
-      "pages": 179,
-      "page_hits": 179,
+      "hits": 317,
+      "pages": 194,
+      "page_hits": 194,
       "last_seen": "2026-12-20"
      },
      {
       "bot": "OAI-SearchBot",
       "group": "ai",
-      "hits": 207,
-      "pages": 96,
-      "page_hits": 86,
+      "hits": 271,
+      "pages": 148,
+      "page_hits": 141,
       "last_seen": "2026-12-20"
      },
      {
@@ -228,26 +237,26 @@
      {
       "bot": "GPTBot",
       "group": "ai",
-      "hits": 73,
-      "pages": 67,
-      "page_hits": 47,
-      "last_seen": "2026-12-19"
+      "hits": 79,
+      "pages": 73,
+      "page_hits": 53,
+      "last_seen": "2026-12-20"
      },
      {
       "bot": "ChatGPT-User",
       "group": "ai",
-      "hits": 43,
-      "pages": 34,
-      "page_hits": 43,
-      "last_seen": "2026-12-19"
+      "hits": 46,
+      "pages": 36,
+      "page_hits": 46,
+      "last_seen": "2026-12-20"
      },
      {
       "bot": "Meta-AI",
       "group": "ai",
-      "hits": 26,
-      "pages": 26,
-      "page_hits": 26,
-      "last_seen": "2026-12-19"
+      "hits": 38,
+      "pages": 38,
+      "page_hits": 38,
+      "last_seen": "2026-12-20"
      },
      {
       "bot": "Bytespider",
@@ -256,6 +265,22 @@
       "pages": 12,
       "page_hits": 2,
       "last_seen": "2026-12-17"
+     },
+     {
+      "bot": "DuckAssistBot",
+      "group": "ai",
+      "hits": 6,
+      "pages": 4,
+      "page_hits": 3,
+      "last_seen": "2026-12-20"
+     },
+     {
+      "bot": "DuckDuckBot",
+      "group": "search",
+      "hits": 5,
+      "pages": 3,
+      "page_hits": 2,
+      "last_seen": "2026-12-20"
      },
      {
       "bot": "360Spider",
@@ -299,8 +324,8 @@
      },
      {
       "day": "2026-12-20",
-      "search": 63,
-      "ai": 30
+      "search": 347,
+      "ai": 197
      }
     ],
     "errors": [
@@ -518,63 +543,67 @@
     "top_paths": [
      {
       "path": "/robots.txt",
-      "n": 308
+      "n": 343
      },
      {
       "path": "/data/site/ads.json",
-      "n": 268
+      "n": 281
      },
      {
       "path": "/data/site/analytics.json",
-      "n": 268
+      "n": 281
      },
      {
       "path": "/data/site/support.json",
-      "n": 267
+      "n": 280
      },
      {
       "path": "/js/ads.js",
-      "n": 147
+      "n": 157
      },
      {
       "path": "/js/support.js",
-      "n": 145
+      "n": 155
      },
      {
       "path": "/js/vendor/qrcode-generator-1.4.4.js",
-      "n": 144
+      "n": 155
      },
      {
       "path": "/js/track.js",
-      "n": 143
+      "n": 153
      },
      {
       "path": "/js/promptpay.js",
-      "n": 141
+      "n": 151
      },
      {
       "path": "/css/main.css",
-      "n": 129
+      "n": 139
      },
      {
       "path": "/favicon.svg",
-      "n": 85
+      "n": 92
      },
      {
       "path": "/",
-      "n": 52
+      "n": 53
      },
      {
       "path": "/zh-hant/p/th-cabx-20261124-cloud-2571-2573.html",
-      "n": 27
+      "n": 32
      },
      {
       "path": "/p/who/foreign_company.html",
-      "n": 18
+      "n": 19
      },
      {
       "path": "/sitemap.xml",
-      "n": 17
+      "n": 18
+     },
+     {
+      "path": "/p/t/boi.html",
+      "n": 12
      },
      {
       "path": "/data/site/collections.json",
@@ -585,24 +614,76 @@
       "n": 11
      },
      {
+      "path": "/p/who/foreign_investor.html",
+      "n": 11
+     },
+     {
       "path": "/data/site/trends.json",
-      "n": 10
-     },
-     {
-      "path": "/js/api.js",
-      "n": 10
-     },
-     {
-      "path": "/js/search.js",
       "n": 10
      }
     ]
    },
+   "ai_reads": {
+    "search": {
+     "hits": 333,
+     "pages": 275
+    },
+    "user": {
+     "hits": 46,
+     "pages": 36
+    },
+    "other": {
+     "hits": 4054,
+     "pages": 4007
+    },
+    "top_search": [
+     {
+      "path": "/p/t/boi.html",
+      "hits": 7
+     },
+     {
+      "path": "/p/who/foreign_company.html",
+      "hits": 7
+     },
+     {
+      "path": "/p/who/foreign_investor.html",
+      "hits": 6
+     },
+     {
+      "path": "/",
+      "hits": 4
+     },
+     {
+      "path": "/index.html",
+      "hits": 2
+     },
+     {
+      "path": "/p/t/ev-auto.html",
+      "hits": 2
+     },
+     {
+      "path": "/p/th-boi-20261214-139798.html",
+      "hits": 2
+     },
+     {
+      "path": "/p/th-boi-20261214-139799.html",
+      "hits": 2
+     },
+     {
+      "path": "/p/th-boi-20261214-139800.html",
+      "hits": 2
+     },
+     {
+      "path": "/p/th-boi-20261214-139801.html",
+      "hits": 2
+     }
+    ]
+   },
    "coverage": {
-    "sitemap_landing": 863,
-    "crawled_by_search": 284,
-    "crawled_by_ai": 329,
-    "search_pct": 32.9,
+    "sitemap_landing": 908,
+    "crawled_by_search": 319,
+    "crawled_by_ai": 379,
+    "search_pct": 35.1,
     "never_crawled_sample": [
      "/p/th-boi-20241010-136030.html",
      "/p/th-boi-20241025-136110.html",
@@ -612,24 +693,24 @@
      "/p/th-boi-20241125-136238.html",
      "/p/th-boi-20241209-136276.html",
      "/p/th-boi-20241209-136277.html",
-     "/p/th-boi-20241209-136278.html",
      "/p/th-boi-20241209-136279.html",
      "/p/th-boi-20241220-136327.html",
      "/p/th-boi-20250102-136362.html",
      "/p/th-boi-20250117-136468.html",
      "/p/th-boi-20250117-136470.html",
-     "/p/th-boi-20250117-136471.html",
      "/p/th-boi-20250130-136475.html",
      "/p/th-boi-20250130-136476.html",
      "/p/th-boi-20250131-136524.html",
      "/p/th-boi-20250214-136567.html",
-     "/p/th-boi-20250214-136568.html"
+     "/p/th-boi-20250214-136568.html",
+     "/p/th-boi-20250218-136584.html",
+     "/p/th-boi-20250218-136587.html"
     ],
-    "hant_sitemap_landing": 16,
-    "hant_crawled_by_search": 13
+    "hant_sitemap_landing": 21,
+    "hant_crawled_by_search": 18
    },
    "channels": {
-    "direct": 917,
+    "direct": 945,
     "search": 10,
     "referral": 1,
     "ai": 1
@@ -639,7 +720,7 @@
     "engaged": 114,
     "rapid": 0,
     "multiple": 194,
-    "single": 581
+    "single": 609
    },
    "search_sources": [
     {
@@ -1480,6 +1561,20 @@
     "previous_start": "2026-12-04",
     "pages": [
      {
+      "path": "p/guide/boi-faq.html",
+      "impr": 0,
+      "clicks": 0,
+      "prev_impr": 0,
+      "prev_clicks": 0
+     },
+     {
+      "path": "zh-hant/p/guide/boi-faq.html",
+      "impr": 0,
+      "clicks": 0,
+      "prev_impr": 0,
+      "prev_clicks": 0
+     },
+     {
       "path": "p/guide/royal-gazette.html",
       "impr": 1,
       "clicks": 0,
@@ -1557,33 +1652,33 @@
     "errors": 0
    },
    "index": {
-    "checked": 962,
-    "indexed": 804,
-    "total": 962,
+    "checked": 1008,
+    "indexed": 835,
+    "total": 1008,
     "coverage_states": {
-     "已提交，且已编入索引": 804,
-     "Google 无法识别此网址": 91,
+     "已提交，且已编入索引": 835,
+     "Google 无法识别此网址": 102,
      "已发现 - 尚未编入索引": 50,
-     "被“noindex”标记排除了": 11,
-     "已抓取 - 尚未编入索引": 6
+     "被“noindex”标记排除了": 14,
+     "已抓取 - 尚未编入索引": 7
     }
    },
    "index_hant": {
-    "checked": 30,
-    "indexed": 27,
-    "total": 30,
+    "checked": 37,
+    "indexed": 28,
+    "total": 37,
     "coverage_states": {
-     "已提交並建立索引": 27,
+     "已提交並建立索引": 28,
      "已找到 - 目前尚未建立索引": 2,
-     "Google 無法辨識的網址": 1
+     "Google 無法辨識的網址": 7
     }
    }
   },
   "bing": {
    "crawl": {
-    "date": "2026-12-18",
-    "in_index": 3291,
-    "crawled": 237,
+    "date": "2026-12-19",
+    "in_index": 3222,
+    "crawled": 275,
     "errors": 0
    },
    "top_queries": [
@@ -1691,14 +1786,15 @@
   },
   "submit": {
    "indexnow": {
-    "submitted": 0
+    "submitted": 32,
+    "status": 200
    },
    "baidu": null
   },
   "geo": {
    "results": [
     {
-     "q": "泰国免签停留期最近有什么调整?内阁决议和公报是否一致?",
+     "q": "2027年在泰国建厂申请BOI，最低投资额是多少？土地和流动资金算吗？",
      "error": "HTTP 401 You exceeded your current quota, add credits at https://console.perplexity.ai/project/billing."
     }
    ],
@@ -2906,36 +3002,39 @@
   {
    "date": "2026-12-20",
    "metrics": {
-    "sitemap_urls": 992,
+    "sitemap_urls": 1045,
     "pages_checked": 40,
     "pages_with_problems": 0,
     "thin_pages": 0,
     "hant_suspicious": 0,
-    "crawl_search_7d": 5011,
-    "crawl_ai_7d": 9812,
-    "googlebot_7d": 603,
-    "bingbot_7d": 1806,
+    "crawl_search_7d": 5295,
+    "crawl_ai_7d": 9979,
+    "googlebot_7d": 648,
+    "bingbot_7d": 1905,
     "baiduspider_7d": 554,
-    "crawl_coverage_pct": 32.9,
-    "crawl_hant_landing": 16,
-    "crawl_hant_by_search": 13,
+    "crawl_coverage_pct": 35.1,
+    "crawl_hant_landing": 21,
+    "crawl_hant_by_search": 18,
     "visits_search_7d": 10,
     "visits_ai_7d": 1,
-    "crawl_search_pages_7d": 2998,
-    "crawl_ai_pages_7d": 4281,
+    "crawl_search_pages_7d": 3151,
+    "crawl_ai_pages_7d": 4433,
+    "ai_search_reads_7d": 333,
+    "ai_search_paths_7d": 275,
+    "ai_user_reads_7d": 46,
     "gsc_impr_7d_avg": 4.7,
     "gsc_impr_prev21_avg": 19.8,
     "gsc_clicks_28d": 6,
     "gsc_impressions_28d": 448,
     "gsc_position": 8.7,
-    "gsc_indexed": 804,
-    "gsc_checked": 962,
-    "gsc_hant_indexed": 27,
-    "gsc_hant_checked": 30,
-    "bing_in_index": 3291,
+    "gsc_indexed": 835,
+    "gsc_checked": 1008,
+    "gsc_hant_indexed": 28,
+    "gsc_hant_checked": 37,
+    "bing_in_index": 3222,
     "bing_impressions": 400,
     "bing_clicks": 31,
-    "indexnow_submitted": 0,
+    "indexnow_submitted": 32,
     "geo_asked": 0,
     "geo_cited": null
    },

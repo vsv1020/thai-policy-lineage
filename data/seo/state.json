@@ -2,6 +2,7 @@
 "audited": {
 "https://www.thaipolicy.com/": "2026-12-18",
 "https://www.thaipolicy.com/about.html": "2026-12-18",
+"https://www.thaipolicy.com/p/guide/boi-faq.html": "2026-12-20",
 "https://www.thaipolicy.com/p/guide/boi-local-content.html": "2026-12-20",
 "https://www.thaipolicy.com/p/guide/royal-gazette.html": "2026-12-20",
 "https://www.thaipolicy.com/p/index.html": "2026-11-19",
@@ -122,6 +123,11 @@
 "https://www.thaipolicy.com/p/th-boi-20261117-139685.html": "2026-11-19",
 "https://www.thaipolicy.com/p/th-boi-20261117-139686.html": "2026-11-19",
 "https://www.thaipolicy.com/p/th-boi-20261124-139724.html": "2026-11-27",
+"https://www.thaipolicy.com/p/th-boi-20261214-139798.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-boi-20261214-139799.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-boi-20261214-139800.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-boi-20261214-139801.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-boi-20261214-139803.html": "2026-12-20",
 "https://www.thaipolicy.com/p/th-cabx-20241129-1c9f2f6e21.html": "2026-11-23",
 "https://www.thaipolicy.com/p/th-cabx-20241129-20.html": "2026-11-23",
 "https://www.thaipolicy.com/p/th-cabx-20241129-2566-0adfe5c0.html": "2026-11-23",
@@ -577,6 +583,7 @@
 "https://www.thaipolicy.com/p/th-cabx-20260310-2569-2571.html": "2026-12-16",
 "https://www.thaipolicy.com/p/th-cabx-20260317-11721c1055.html": "2026-12-10",
 "https://www.thaipolicy.com/p/th-cabx-20260317-330e08aef6.html": "2026-12-10",
+"https://www.thaipolicy.com/p/th-cabx-20260317-3d34738f77.html": "2026-12-20",
 "https://www.thaipolicy.com/p/th-cabx-20260317-65be84cc73.html": "2026-12-10",
 "https://www.thaipolicy.com/p/th-cabx-20260317-be873d587b.html": "2026-12-19",
 "https://www.thaipolicy.com/p/th-cabx-20260326-7-9-81-2569.html": "2026-12-10",
@@ -733,6 +740,9 @@
 "https://www.thaipolicy.com/p/th-cabx-20261208-3184536c44.html": "2026-12-17",
 "https://www.thaipolicy.com/p/th-cabx-20261208-47b3834f39.html": "2026-12-15",
 "https://www.thaipolicy.com/p/th-cabx-20261208-4a9e1a66c3.html": "2026-12-17",
+"https://www.thaipolicy.com/p/th-cabx-20261215-05ca0b52e3.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-cabx-20261215-2569.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-cabx-20261215-4e8c7a5188.html": "2026-12-20",
 "https://www.thaipolicy.com/p/th-gaz-20230602-2566.html": "2026-11-19",
 "https://www.thaipolicy.com/p/th-gaz-20230615-2566.html": "2026-11-19",
 "https://www.thaipolicy.com/p/th-gaz-20230619-2566.html": "2026-11-19",
@@ -1014,12 +1024,25 @@
 "https://www.thaipolicy.com/p/th-gaz-20260304-3-4-2568.html": "2026-11-10",
 "https://www.thaipolicy.com/p/th-gaz-20260305-1-m-n-2568.html": "2026-11-10",
 "https://www.thaipolicy.com/p/th-gaz-20260305-2-l-2568.html": "2026-11-10",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-100333.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-101966.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-101992.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-103489.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-103560.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-93171.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-93600.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-93857.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-94155.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-94405.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-96008.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-96395.html": "2026-12-20",
 "https://www.thaipolicy.com/p/th-gaz-20260305-2569.html": "2026-11-10",
 "https://www.thaipolicy.com/p/th-gaz-20260305-3-m-n-2568.html": "2026-11-10",
 "https://www.thaipolicy.com/p/th-gaz-20260306-1-2569.html": "2026-11-11",
 "https://www.thaipolicy.com/p/th-gaz-20260306-10-2569.html": "2026-11-11",
 "https://www.thaipolicy.com/p/th-gaz-20260306-2-2569.html": "2026-12-10",
 "https://www.thaipolicy.com/p/th-gaz-20260306-2541-2569.html": "2026-11-11",
+"https://www.thaipolicy.com/p/th-gaz-20260306-3-2569-108498.html": "2026-12-20",
 "https://www.thaipolicy.com/p/th-gaz-20260306-3-2569.html": "2026-11-11",
 "https://www.thaipolicy.com/p/th-gaz-20260306-5-2569.html": "2026-11-11",
 "https://www.thaipolicy.com/p/th-gaz-20260306-7-2569.html": "2026-11-11",
@@ -1037,6 +1060,16 @@
 "https://www.thaipolicy.com/p/th-gaz-20260311-863-47-7-3-4.html": "2026-11-11",
 "https://www.thaipolicy.com/p/th-gaz-20260311-wto-2-2569.html": "2026-11-11",
 "https://www.thaipolicy.com/p/th-gaz-20260312-20-2568.html": "2026-11-11",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-100183.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-102612.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-92385.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-92387.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-92701.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-93153.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-96354.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-96540.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-97647.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-gaz-20260312-2569-102207.html": "2026-12-20",
 "https://www.thaipolicy.com/p/th-gaz-20260312-30-2569.html": "2026-11-12",
 "https://www.thaipolicy.com/p/th-gaz-20260312-31-2569.html": "2026-11-12",
 "https://www.thaipolicy.com/p/th-gaz-20260312-5-2569.html": "2026-11-12",
@@ -1395,8 +1428,8 @@
 "https://www.thaipolicy.com/p/week/2026-W48.html": "2026-11-28",
 "https://www.thaipolicy.com/p/week/index.html": "2026-12-13",
 "https://www.thaipolicy.com/p/who/consumer.html": "2026-12-13",
-"https://www.thaipolicy.com/p/who/foreign_company.html": "2026-12-19",
-"https://www.thaipolicy.com/p/who/foreign_investor.html": "2026-12-19",
+"https://www.thaipolicy.com/p/who/foreign_company.html": "2026-12-20",
+"https://www.thaipolicy.com/p/who/foreign_investor.html": "2026-12-20",
 "https://www.thaipolicy.com/p/who/foreign_resident.html": "2026-12-19",
 "https://www.thaipolicy.com/p/who/importer.html": "2026-12-13",
 "https://www.thaipolicy.com/p/who/local_government.html": "2026-12-15",
@@ -1412,13 +1445,16 @@
 "https://www.thaipolicy.com/zh-hant/p/t/income-tax.html": "2026-12-20",
 "https://www.thaipolicy.com/zh-hant/p/t/land-use.html": "2026-12-20",
 "https://www.thaipolicy.com/zh-hant/p/th-boi-20261124-139724.html": "2026-11-27",
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139798.html": "2026-12-20",
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139799.html": "2026-12-20",
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139801.html": "2026-12-20",
 "https://www.thaipolicy.com/zh-hant/p/topic/biz.html": "2026-12-19",
 "https://www.thaipolicy.com/zh-hant/p/topic/land.html": "2026-11-28",
 "https://www.thaipolicy.com/zh-hant/p/topic/tax.html": "2026-12-18",
 "https://www.thaipolicy.com/zh-hant/p/week/2026-W48.html": "2026-11-28",
 "https://www.thaipolicy.com/zh-hant/p/week/index.html": "2026-11-28",
-"https://www.thaipolicy.com/zh-hant/p/who/foreign_company.html": "2026-11-28",
-"https://www.thaipolicy.com/zh-hant/p/who/foreign_investor.html": "2026-12-02",
+"https://www.thaipolicy.com/zh-hant/p/who/foreign_company.html": "2026-12-20",
+"https://www.thaipolicy.com/zh-hant/p/who/foreign_investor.html": "2026-12-20",
 "https://www.thaipolicy.com/zh-hant/p/who/foreign_resident.html": "2026-12-02",
 "https://www.thaipolicy.com/zh-hant/p/who/importer.html": "2026-12-02",
 "https://www.thaipolicy.com/zh-hant/p/who/local_government.html": "2026-12-02",
@@ -1440,6 +1476,13 @@
 "coverage": "已提交，且已编入索引",
 "last_crawl": "2026-11-22T15:33:13Z",
 "verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/guide/boi-faq.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
 },
 "https://www.thaipolicy.com/p/guide/boi-local-content.html": {
 "canonical": "",
@@ -2278,6 +2321,41 @@
 "canonical": "",
 "checked": "2026-11-27",
 "coverage": "已发现 - 尚未编入索引",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-boi-20261214-139798.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-boi-20261214-139799.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-boi-20261214-139800.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-boi-20261214-139801.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-boi-20261214-139803.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
 "last_crawl": "",
 "verdict": "NEUTRAL"
 },
@@ -6628,6 +6706,13 @@
 "last_crawl": "2026-11-22T09:00:32Z",
 "verdict": "PASS"
 },
+"https://www.thaipolicy.com/p/th-cabx-20260317-3d34738f77.html": {
+"canonical": "https://www.thaipolicy.com/p/th-cabx-20260317-3d34738f77.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T06:41:05Z",
+"verdict": "PASS"
+},
 "https://www.thaipolicy.com/p/th-cabx-20260317-65be84cc73.html": {
 "canonical": "https://www.thaipolicy.com/p/th-cabx-20260317-65be84cc73.html",
 "checked": "2026-12-09",
@@ -7716,6 +7801,27 @@
 "https://www.thaipolicy.com/p/th-cabx-20261208-4a9e1a66c3.html": {
 "canonical": "",
 "checked": "2026-12-16",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-cabx-20261215-05ca0b52e3.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-cabx-20261215-2569.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-cabx-20261215-4e8c7a5188.html": {
+"canonical": "",
+"checked": "2026-12-20",
 "coverage": "Google 无法识别此网址",
 "last_crawl": "",
 "verdict": "NEUTRAL"
@@ -9954,39 +10060,39 @@
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2568-100333.html": {
-"canonical": "",
-"checked": "2026-11-21",
-"coverage": "Google 无法识别此网址",
-"last_crawl": "",
-"verdict": "NEUTRAL"
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-100333.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-21T07:58:11Z",
+"verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2568-101966.html": {
-"canonical": "",
-"checked": "2026-11-21",
-"coverage": "Google 无法识别此网址",
-"last_crawl": "",
-"verdict": "NEUTRAL"
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-101966.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-25T17:16:45Z",
+"verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2568-101992.html": {
 "canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-101992.html",
-"checked": "2026-11-21",
+"checked": "2026-12-20",
 "coverage": "已提交，且已编入索引",
-"last_crawl": "2026-11-20T11:08:47Z",
+"last_crawl": "2026-12-03T19:16:54Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2568-103489.html": {
-"canonical": "",
-"checked": "2026-11-21",
-"coverage": "Google 无法识别此网址",
-"last_crawl": "",
-"verdict": "NEUTRAL"
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-103489.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T03:22:38Z",
+"verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2568-103560.html": {
-"canonical": "",
-"checked": "2026-11-21",
-"coverage": "Google 无法识别此网址",
-"last_crawl": "",
-"verdict": "NEUTRAL"
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-103560.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T07:57:24Z",
+"verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2568-106837.html": {
 "canonical": "",
@@ -10059,17 +10165,52 @@
 "verdict": "NEUTRAL"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2568-93171.html": {
-"canonical": "",
-"checked": "2026-11-21",
-"coverage": "Google 无法识别此网址",
-"last_crawl": "",
-"verdict": "NEUTRAL"
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-93171.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-25T11:42:50Z",
+"verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2568-93600.html": {
 "canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-93600.html",
 "checked": "2026-11-21",
 "coverage": "已提交，且已编入索引",
 "last_crawl": "2026-11-20T11:48:49Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-93857.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-93857.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T00:13:50Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-94155.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-94155.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T09:18:13Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-94405.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-94405.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T19:35:03Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-96008.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-96008.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T09:13:12Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260305-2568-96395.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260305-2568-96395.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-21T13:24:45Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260305-2569.html": {
@@ -10113,6 +10254,13 @@
 "coverage": "已提交，且已编入索引",
 "last_crawl": "2026-12-06T05:55:20Z",
 "verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260306-3-2569-108498.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260306-3-2569-108498.html",
+"checked": "2026-12-20",
+"coverage": "被“noindex”标记排除了",
+"last_crawl": "2026-12-04T16:37:57Z",
+"verdict": "NEUTRAL"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260306-3-2569.html": {
 "canonical": "https://www.thaipolicy.com/p/th-gaz-20260306-3-2569.html",
@@ -10233,6 +10381,76 @@
 "last_crawl": "2026-11-22T21:39:36Z",
 "verdict": "PASS"
 },
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-100183.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-100183.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T01:22:43Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-102612.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-102612.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T19:17:21Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-92385.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-92385.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T09:36:53Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-92387.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-92387.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-20T11:02:54Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-92701.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-92701.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-23T17:18:01Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-93153.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-93153.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T19:52:46Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-96354.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-96354.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T20:19:08Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-96540.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-96540.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T09:16:58Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2568-97647.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-2568-97647.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T03:23:50Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260312-2569-102207.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
 "https://www.thaipolicy.com/p/th-gaz-20260312-30-2569.html": {
 "canonical": "https://www.thaipolicy.com/p/th-gaz-20260312-30-2569.html",
 "checked": "2026-12-13",
@@ -10324,6 +10542,13 @@
 "last_crawl": "2026-11-23T09:36:32Z",
 "verdict": "PASS"
 },
+"https://www.thaipolicy.com/p/th-gaz-20260313-2569-108120.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260313-2569-108120.html",
+"checked": "2026-12-20",
+"coverage": "已抓取 - 尚未编入索引",
+"last_crawl": "2026-11-22T03:24:32Z",
+"verdict": "NEUTRAL"
+},
 "https://www.thaipolicy.com/p/th-gaz-20260313-2569.html": {
 "canonical": "",
 "checked": "2026-12-13",
@@ -10345,12 +10570,26 @@
 "last_crawl": "2026-11-22T04:31:21Z",
 "verdict": "PASS"
 },
+"https://www.thaipolicy.com/p/th-gaz-20260316-2569-106526.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 无法识别此网址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
 "https://www.thaipolicy.com/p/th-gaz-20260316-8-2568.html": {
 "canonical": "https://www.thaipolicy.com/p/th-gaz-20260316-8-2568.html",
 "checked": "2026-12-13",
 "coverage": "已提交，且已编入索引",
 "last_crawl": "2026-11-20T01:16:41Z",
 "verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260316-a6fbaaba26.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260316-a6fbaaba26.html",
+"checked": "2026-12-20",
+"coverage": "被“noindex”标记排除了",
+"last_crawl": "2026-12-04T02:37:59Z",
+"verdict": "NEUTRAL"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260317-1-2569.html": {
 "canonical": "https://www.thaipolicy.com/p/th-gaz-20260317-1-2569.html",
@@ -10469,6 +10708,76 @@
 "checked": "2026-12-16",
 "coverage": "已提交，且已编入索引",
 "last_crawl": "2026-11-22T23:18:47Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-100392.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-100392.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-25T18:56:44Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-103893.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-103893.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-21T14:46:41Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-104638.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-104638.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-23T19:50:13Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-105188.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-105188.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-21T05:09:10Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-105345.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-105345.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T16:27:27Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-105602.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-105602.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T09:15:43Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-96676.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-96676.html",
+"checked": "2026-12-20",
+"coverage": "被“noindex”标记排除了",
+"last_crawl": "2026-12-19T18:09:38Z",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-96677.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-96677.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-24T00:21:50Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-96920.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-96920.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T13:42:46Z",
+"verdict": "PASS"
+},
+"https://www.thaipolicy.com/p/th-gaz-20260318-2568-99081.html": {
+"canonical": "https://www.thaipolicy.com/p/th-gaz-20260318-2568-99081.html",
+"checked": "2026-12-20",
+"coverage": "已提交，且已编入索引",
+"last_crawl": "2026-11-22T09:11:50Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/p/th-gaz-20260318-4-2569.html": {
@@ -12886,6 +13195,13 @@
 "last_crawl": "",
 "verdict": "NEUTRAL"
 },
+"https://www.thaipolicy.com/zh-hant/p/guide/boi-faq.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 無法辨識的網址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
 "https://www.thaipolicy.com/zh-hant/p/guide/boi-local-content.html": {
 "canonical": "",
 "checked": "2026-12-20",
@@ -12993,14 +13309,14 @@
 },
 "https://www.thaipolicy.com/zh-hant/p/t/land-property.html": {
 "canonical": "https://www.thaipolicy.com/zh-hant/p/t/land-property.html",
-"checked": "2026-12-19",
+"checked": "2026-12-20",
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-11-19T13:24:19Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/zh-hant/p/t/land-use.html": {
 "canonical": "https://www.thaipolicy.com/zh-hant/p/t/land-use.html",
-"checked": "2026-12-19",
+"checked": "2026-12-20",
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-11-20T03:50:56Z",
 "verdict": "PASS"
@@ -13723,6 +14039,41 @@
 "canonical": "",
 "checked": "2026-11-27",
 "coverage": "已找到 - 目前尚未建立索引",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139798.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 無法辨識的網址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139799.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 無法辨識的網址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139800.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 無法辨識的網址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139801.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 無法辨識的網址",
+"last_crawl": "",
+"verdict": "NEUTRAL"
+},
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139803.html": {
+"canonical": "",
+"checked": "2026-12-20",
+"coverage": "Google 無法辨識的網址",
 "last_crawl": "",
 "verdict": "NEUTRAL"
 },
@@ -14554,42 +14905,42 @@
 },
 "https://www.thaipolicy.com/zh-hant/p/th-cabx-20260317-be873d587b.html": {
 "canonical": "https://www.thaipolicy.com/zh-hant/p/th-cabx-20260317-be873d587b.html",
-"checked": "2026-12-19",
+"checked": "2026-12-20",
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-11-22T08:23:59Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/zh-hant/p/th-gaz-20250926-2-2568.html": {
 "canonical": "https://www.thaipolicy.com/zh-hant/p/th-gaz-20250926-2-2568.html",
-"checked": "2026-12-19",
+"checked": "2026-12-20",
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-11-22T14:34:41Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/zh-hant/p/th-gaz-20260119-63a9b56f63.html": {
 "canonical": "https://www.thaipolicy.com/zh-hant/p/th-gaz-20260119-63a9b56f63.html",
-"checked": "2026-12-19",
+"checked": "2026-12-20",
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-11-22T05:12:02Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/zh-hant/p/th-gaz-20260211-466.html": {
 "canonical": "https://www.thaipolicy.com/zh-hant/p/th-gaz-20260211-466.html",
-"checked": "2026-12-19",
+"checked": "2026-12-20",
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-11-23T02:03:20Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/zh-hant/p/th-gaz-20260312-30-2569.html": {
 "canonical": "https://www.thaipolicy.com/zh-hant/p/th-gaz-20260312-30-2569.html",
-"checked": "2026-12-19",
+"checked": "2026-12-20",
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-11-22T14:53:36Z",
 "verdict": "PASS"
 },
 "https://www.thaipolicy.com/zh-hant/p/th-gaz-20260324-2-2569.html": {
 "canonical": "https://www.thaipolicy.com/zh-hant/p/th-gaz-20260324-2-2569.html",
-"checked": "2026-12-19",
+"checked": "2026-12-20",
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-12-18T05:58:12Z",
 "verdict": "PASS"
@@ -14642,17 +14993,25 @@
 "coverage": "已提交並建立索引",
 "last_crawl": "2026-11-20T04:05:01Z",
 "verdict": "PASS"
+},
+"https://www.thaipolicy.com/zh-hant/p/who/foreign_investor.html": {
+"canonical": "https://www.thaipolicy.com/zh-hant/p/who/foreign_investor.html",
+"checked": "2026-12-20",
+"coverage": "已提交並建立索引",
+"last_crawl": "2026-11-19T17:24:52Z",
+"verdict": "PASS"
 }
 },
 "indexnow": {
 "https://www.thaipolicy.com/": "2026-12-15",
 "https://www.thaipolicy.com/about.html": "2026-12-12",
+"https://www.thaipolicy.com/p/guide/boi-faq.html": "2026-12-20",
 "https://www.thaipolicy.com/p/guide/boi-local-content.html": "2026-12-19",
 "https://www.thaipolicy.com/p/guide/royal-gazette.html": "2026-12-19",
 "https://www.thaipolicy.com/p/index.html": "2026-12-15",
-"https://www.thaipolicy.com/p/t/boi.html": "2026-12-19",
+"https://www.thaipolicy.com/p/t/boi.html": "2026-12-20",
 "https://www.thaipolicy.com/p/t/data-protection.html": "2026-08-05",
-"https://www.thaipolicy.com/p/t/energy.html": "2026-11-24",
+"https://www.thaipolicy.com/p/t/energy.html": "2026-12-15",
 "https://www.thaipolicy.com/p/t/environment.html": "2026-12-01",
 "https://www.thaipolicy.com/p/t/ev-auto.html": "2026-10-06",
 "https://www.thaipolicy.com/p/t/excise.html": "2026-12-08",
@@ -14662,7 +15021,7 @@
 "https://www.thaipolicy.com/p/t/import-control.html": "2026-11-24",
 "https://www.thaipolicy.com/p/t/income-tax.html": "2026-12-19",
 "https://www.thaipolicy.com/p/t/industrial-standards.html": "2026-04-10",
-"https://www.thaipolicy.com/p/t/land-property.html": "2026-12-14",
+"https://www.thaipolicy.com/p/t/land-property.html": "2026-12-15",
 "https://www.thaipolicy.com/p/t/land-use.html": "2026-12-19",
 "https://www.thaipolicy.com/p/t/social-security.html": "2026-12-15",
 "https://www.thaipolicy.com/p/th-boi-20241010-136030.html": "2024-10-10",
@@ -14767,6 +15126,11 @@
 "https://www.thaipolicy.com/p/th-boi-20261117-139685.html": "2026-11-17",
 "https://www.thaipolicy.com/p/th-boi-20261117-139686.html": "2026-11-17",
 "https://www.thaipolicy.com/p/th-boi-20261124-139724.html": "2026-11-24",
+"https://www.thaipolicy.com/p/th-boi-20261214-139798.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-boi-20261214-139799.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-boi-20261214-139800.html": "2026-12-14",
+"https://www.thaipolicy.com/p/th-boi-20261214-139801.html": "2026-12-20",
+"https://www.thaipolicy.com/p/th-boi-20261214-139803.html": "2026-12-14",
 "https://www.thaipolicy.com/p/th-cabx-20241129-1c9f2f6e21.html": "2024-11-29",
 "https://www.thaipolicy.com/p/th-cabx-20241129-20.html": "2024-11-29",
 "https://www.thaipolicy.com/p/th-cabx-20241129-2566-0adfe5c0.html": "2024-11-29",
@@ -16306,6 +16670,9 @@
 "https://www.thaipolicy.com/p/th-cabx-20261208-3184536c44.html": "2026-12-08",
 "https://www.thaipolicy.com/p/th-cabx-20261208-47b3834f39.html": "2026-12-08",
 "https://www.thaipolicy.com/p/th-cabx-20261208-4a9e1a66c3.html": "2026-12-08",
+"https://www.thaipolicy.com/p/th-cabx-20261215-05ca0b52e3.html": "2026-12-15",
+"https://www.thaipolicy.com/p/th-cabx-20261215-2569.html": "2026-12-15",
+"https://www.thaipolicy.com/p/th-cabx-20261215-4e8c7a5188.html": "2026-12-15",
 "https://www.thaipolicy.com/p/th-gaz-20230602-2566.html": "2023-06-02",
 "https://www.thaipolicy.com/p/th-gaz-20230615-2566.html": "2023-06-15",
 "https://www.thaipolicy.com/p/th-gaz-20230619-2566.html": "2023-06-19",
@@ -17340,16 +17707,16 @@
 "https://www.thaipolicy.com/p/th-rd-20261104-dc812.html": "2026-11-04",
 "https://www.thaipolicy.com/p/th-rd-20261105-dg472a.html": "2026-11-05",
 "https://www.thaipolicy.com/p/th-rd-20261105-dg473a.html": "2026-11-05",
-"https://www.thaipolicy.com/p/topic/biz.html": "2026-12-14",
+"https://www.thaipolicy.com/p/topic/biz.html": "2026-12-15",
 "https://www.thaipolicy.com/p/topic/customs.html": "2026-12-08",
 "https://www.thaipolicy.com/p/topic/digital.html": "2026-12-15",
 "https://www.thaipolicy.com/p/topic/education.html": "2026-11-10",
 "https://www.thaipolicy.com/p/topic/finance.html": "2026-12-15",
 "https://www.thaipolicy.com/p/topic/health.html": "2026-12-08",
 "https://www.thaipolicy.com/p/topic/labor.html": "2026-12-15",
-"https://www.thaipolicy.com/p/topic/land.html": "2026-12-08",
-"https://www.thaipolicy.com/p/topic/tax.html": "2026-12-08",
-"https://www.thaipolicy.com/p/topic/visa.html": "2026-12-08",
+"https://www.thaipolicy.com/p/topic/land.html": "2026-12-15",
+"https://www.thaipolicy.com/p/topic/tax.html": "2026-12-15",
+"https://www.thaipolicy.com/p/topic/visa.html": "2026-12-15",
 "https://www.thaipolicy.com/p/week/2023-W25.html": "2023-06-21",
 "https://www.thaipolicy.com/p/week/2023-W34.html": "2023-08-24",
 "https://www.thaipolicy.com/p/week/2023-W36.html": "2023-09-06",
@@ -17458,21 +17825,22 @@
 "https://www.thaipolicy.com/p/week/2026-W48.html": "2026-11-24",
 "https://www.thaipolicy.com/p/week/index.html": "2026-12-15",
 "https://www.thaipolicy.com/p/who/consumer.html": "2026-12-15",
-"https://www.thaipolicy.com/p/who/foreign_company.html": "2026-12-15",
-"https://www.thaipolicy.com/p/who/foreign_investor.html": "2026-12-15",
+"https://www.thaipolicy.com/p/who/foreign_company.html": "2026-12-20",
+"https://www.thaipolicy.com/p/who/foreign_investor.html": "2026-12-20",
 "https://www.thaipolicy.com/p/who/foreign_resident.html": "2026-12-15",
 "https://www.thaipolicy.com/p/who/importer.html": "2026-12-08",
-"https://www.thaipolicy.com/p/who/local_government.html": "2026-12-08",
+"https://www.thaipolicy.com/p/who/local_government.html": "2026-12-15",
 "https://www.thaipolicy.com/p/who/sme.html": "2026-12-15",
 "https://www.thaipolicy.com/p/who/thai_employer.html": "2026-12-15",
-"https://www.thaipolicy.com/p/who/traveller.html": "2026-12-08",
+"https://www.thaipolicy.com/p/who/traveller.html": "2026-12-15",
 "https://www.thaipolicy.com/privacy.html": "",
 "https://www.thaipolicy.com/zh-hant/": "2026-12-15",
 "https://www.thaipolicy.com/zh-hant/about.html": "",
+"https://www.thaipolicy.com/zh-hant/p/guide/boi-faq.html": "2026-12-20",
 "https://www.thaipolicy.com/zh-hant/p/guide/boi-local-content.html": "2026-12-19",
 "https://www.thaipolicy.com/zh-hant/p/guide/royal-gazette.html": "2026-12-19",
 "https://www.thaipolicy.com/zh-hant/p/index.html": "2026-12-15",
-"https://www.thaipolicy.com/zh-hant/p/t/boi.html": "2026-12-19",
+"https://www.thaipolicy.com/zh-hant/p/t/boi.html": "2026-12-20",
 "https://www.thaipolicy.com/zh-hant/p/t/data-protection.html": "2026-08-05",
 "https://www.thaipolicy.com/zh-hant/p/t/energy.html": "2026-11-24",
 "https://www.thaipolicy.com/zh-hant/p/t/environment.html": "2026-11-24",
@@ -17484,7 +17852,7 @@
 "https://www.thaipolicy.com/zh-hant/p/t/import-control.html": "2026-11-24",
 "https://www.thaipolicy.com/zh-hant/p/t/income-tax.html": "2026-12-19",
 "https://www.thaipolicy.com/zh-hant/p/t/industrial-standards.html": "2026-04-10",
-"https://www.thaipolicy.com/zh-hant/p/t/land-property.html": "2026-12-14",
+"https://www.thaipolicy.com/zh-hant/p/t/land-property.html": "2026-12-15",
 "https://www.thaipolicy.com/zh-hant/p/t/land-use.html": "2026-12-19",
 "https://www.thaipolicy.com/zh-hant/p/t/social-security.html": "2026-11-10",
 "https://www.thaipolicy.com/zh-hant/p/th-boi-20241010-136030.html": "2024-10-10",
@@ -17589,6 +17957,11 @@
 "https://www.thaipolicy.com/zh-hant/p/th-boi-20261117-139685.html": "2026-11-17",
 "https://www.thaipolicy.com/zh-hant/p/th-boi-20261117-139686.html": "2026-11-17",
 "https://www.thaipolicy.com/zh-hant/p/th-boi-20261124-139724.html": "2026-11-24",
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139798.html": "2026-12-20",
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139799.html": "2026-12-20",
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139800.html": "2026-12-14",
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139801.html": "2026-12-20",
+"https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139803.html": "2026-12-14",
 "https://www.thaipolicy.com/zh-hant/p/th-cabx-20241129-1c9f2f6e21.html": "2024-11-29",
 "https://www.thaipolicy.com/zh-hant/p/th-cabx-20241129-20.html": "2024-11-29",
 "https://www.thaipolicy.com/zh-hant/p/th-cabx-20241129-2566-0adfe5c0.html": "2024-11-29",
@@ -20141,7 +20514,7 @@
 "https://www.thaipolicy.com/zh-hant/p/th-rd-20261104-dc812.html": "2026-11-04",
 "https://www.thaipolicy.com/zh-hant/p/th-rd-20261105-dg472a.html": "2026-11-05",
 "https://www.thaipolicy.com/zh-hant/p/th-rd-20261105-dg473a.html": "2026-11-05",
-"https://www.thaipolicy.com/zh-hant/p/topic/biz.html": "2026-12-14",
+"https://www.thaipolicy.com/zh-hant/p/topic/biz.html": "2026-12-15",
 "https://www.thaipolicy.com/zh-hant/p/topic/customs.html": "2026-11-24",
 "https://www.thaipolicy.com/zh-hant/p/topic/digital.html": "2026-11-24",
 "https://www.thaipolicy.com/zh-hant/p/topic/education.html": "2026-11-10",
@@ -20149,7 +20522,7 @@
 "https://www.thaipolicy.com/zh-hant/p/topic/health.html": "2026-11-17",
 "https://www.thaipolicy.com/zh-hant/p/topic/labor.html": "2026-11-10",
 "https://www.thaipolicy.com/zh-hant/p/topic/land.html": "2026-11-24",
-"https://www.thaipolicy.com/zh-hant/p/topic/tax.html": "2026-12-08",
+"https://www.thaipolicy.com/zh-hant/p/topic/tax.html": "2026-12-15",
 "https://www.thaipolicy.com/zh-hant/p/topic/visa.html": "2026-11-17",
 "https://www.thaipolicy.com/zh-hant/p/week/2023-W25.html": "2023-06-21",
 "https://www.thaipolicy.com/zh-hant/p/week/2023-W34.html": "2023-08-24",
@@ -20259,8 +20632,8 @@
 "https://www.thaipolicy.com/zh-hant/p/week/2026-W48.html": "2026-11-24",
 "https://www.thaipolicy.com/zh-hant/p/week/index.html": "2026-11-24",
 "https://www.thaipolicy.com/zh-hant/p/who/consumer.html": "2026-11-24",
-"https://www.thaipolicy.com/zh-hant/p/who/foreign_company.html": "2026-12-15",
-"https://www.thaipolicy.com/zh-hant/p/who/foreign_investor.html": "2026-11-24",
+"https://www.thaipolicy.com/zh-hant/p/who/foreign_company.html": "2026-12-20",
+"https://www.thaipolicy.com/zh-hant/p/who/foreign_investor.html": "2026-12-20",
 "https://www.thaipolicy.com/zh-hant/p/who/foreign_resident.html": "2026-11-24",
 "https://www.thaipolicy.com/zh-hant/p/who/importer.html": "2026-11-24",
 "https://www.thaipolicy.com/zh-hant/p/who/local_government.html": "2026-11-24",
