@@ -133,6 +133,9 @@
     <div id="panel-seo" hidden>
       <div class="sub" id="seo-sub" style="margin:4px 0 10px;color:var(--muted);font-size:12px">加载中……</div>
       <div class="adm-grid kpis" id="seo-kpis"></div>
+      <div class="adm-grid"><div class="adm-card"><h3>AI 搜索读取了哪些页面</h3>
+        <div class="sub">按 User-Agent 推断用途，可能被伪造。仅计返回 200 的网页请求。曝光和回答引用需另行验证。</div>
+        <div id="seo-reads" style="overflow-wrap:anywhere"></div></div></div>
       <div class="adm-grid"><div class="adm-card"><h3>Google 重点页面 · 简繁对照</h3>
         <div id="seo-focus" style="overflow-wrap:anywhere"></div></div></div>
       <div class="adm-grid"><div class="adm-card"><h3>今日待处理 · 监控日报</h3>
@@ -145,7 +148,7 @@
       </div>
       <div class="adm-grid g2">
         <div class="adm-card"><h3>Google 搜索词</h3><div class="sub">Search Console · 近 28 天(数据有 2–3 天延迟)</div><div id="seo-queries"></div></div>
-        <div class="adm-card"><h3>GEO 实测</h3><div class="sub">用真实问题问 AI 搜索,看回答是否引用本站</div><div id="seo-geo"></div></div>
+        <div class="adm-card"><h3>GEO 实测</h3><div class="sub">用真实问题问 AI 搜索,看回答是否引用本站</div><div id="seo-geo" style="overflow-wrap:anywhere"></div></div>
       </div>
       <div class="adm-grid g2">
         <div class="adm-card"><h3>每日变化</h3><div id="seo-trend"></div></div>
@@ -174,7 +177,7 @@
 
 <script src="js/echarts.min.js"></script>
 <script src="js/ops.js"></script>
-<script src="js/seo-admin.js?v=20261219"></script>
+<script src="js/seo-admin.js?v=20261220"></script>
 <script src="js/admin.js?v=20261219"></script>
 </body>
 </html>

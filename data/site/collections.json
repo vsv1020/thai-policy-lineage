@@ -28,7 +28,7 @@
    "n": 105,
    "href": "p/t/boi.html",
    "date": "2026-12-14",
-   "edited": "2026-12-19"
+   "edited": "2026-12-20"
   },
   {
    "id": "excise",
@@ -122,14 +122,16 @@
    "zh": "外资企业",
    "n": 1669,
    "href": "p/who/foreign_company.html",
-   "date": "2026-12-15"
+   "date": "2026-12-15",
+   "edited": "2026-12-20"
   },
   {
    "id": "foreign_investor",
    "zh": "外资投资者",
    "n": 783,
    "href": "p/who/foreign_investor.html",
-   "date": "2026-12-15"
+   "date": "2026-12-15",
+   "edited": "2026-12-20"
   },
   {
    "id": "foreign_resident",

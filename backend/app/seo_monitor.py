@@ -424,6 +424,10 @@ def server_stats(client: httpx.Client, rep: Report, token: str, baidu_on: bool =
         rep.metrics.update({
             "crawl_search_pages_7d": sum(b["page_hits"] for b in d["crawlers"]["bots"] if b["group"] == "search"),
             "crawl_ai_pages_7d": sum(b["page_hits"] for b in d["crawlers"]["bots"] if b["group"] == "ai")})
+    if reads := d.get("ai_reads"):
+        rep.metrics.update({"ai_search_reads_7d": reads["search"]["hits"],
+                            "ai_search_paths_7d": reads["search"]["pages"],
+                            "ai_user_reads_7d": reads["user"]["hits"]})
     # 百度默认不追踪(不做百度推送时,蜘蛛来不来不是需要处理的问题);配了 BAIDU_PUSH_TOKEN 才提醒
     watch = [("Googlebot", "Google"), ("Bingbot", "Bing")] + ([("Baiduspider", "百度")] if baidu_on else [])
     for b, name in watch:
@@ -527,7 +531,7 @@ def weekly(daily: list[dict]) -> list[dict]:
 
 
 # 重点专题单独查询，避免按点击排序的前 25 个入口遗漏低曝光页面。
-FOCUS_PATHS = ("p/guide/royal-gazette.html", "p/guide/boi-local-content.html",
+FOCUS_PATHS = ("p/guide/boi-faq.html", "p/guide/royal-gazette.html", "p/guide/boi-local-content.html",
                "p/t/land-use.html", "p/t/boi.html", "p/t/income-tax.html")
 
 
@@ -870,7 +874,28 @@ def _answer_sources(data: dict) -> tuple[str, set[str]]:
         if isinstance(row, dict) and str(row.get("id")) in refs and row.get("url"):
             sources.add(row["url"])
     sources.update(re.findall(r"\]\((https?://[^)\s]+)\)", answer))
-    return answer, {_host(url) for url in sources if _host(url)}
+    return answer, sources
+
+
+def _citation_pages(urls: set[str], apex: str) -> tuple[set[str], list[str]]:
+    """保留本站被引用的具体公开页面和题目锚点，丢弃查询参数及非本站链接。"""
+    hosts, pages = set(), set()
+    for url in urls:
+        try:
+            parsed = urlsplit(url)
+            host = parsed.hostname
+        except ValueError:
+            continue
+        if not host or parsed.scheme not in ("https", "http"):
+            continue
+        hosts.add(host)
+        if host not in (apex, "www." + apex):
+            continue
+        path = parsed.path or "/"
+        if re.fullmatch(r"/(?:zh-hant/)?(?:(?:p/)?[a-zA-Z0-9_/-]+\.html)?", path):
+            anchor = parsed.fragment
+            pages.add(path + ("#" + anchor if re.fullmatch(r"[a-zA-Z0-9_-]+", anchor) else ""))
+    return hosts, sorted(pages)
 
 
 PPLX_HINT = {
@@ -936,14 +961,15 @@ def geo_probe(client: httpx.Client, rep: Report, key: str, questions: list[str])
         if isinstance(d, dict) and d.get("status") in ("failed", "cancelled", "incomplete"):
             results.append({"q": q, "error": f"回答未完成:{d.get('status')} {_api_error(r)}"[:200]})
             continue
-        answer, hosts = _answer_sources(d if isinstance(d, dict) else {})
+        answer, urls = _answer_sources(d if isinstance(d, dict) else {})
+        hosts, pages = _citation_pages(urls, apex)
         if not answer:
             results.append({"q": q, "error": "未读到回答正文"})
             continue
         own = {h for h in hosts if h == apex or h.endswith("." + apex)}
         for h in sorted(hosts - own):
             competitors[h] = competitors.get(h, 0) + 1
-        results.append({"q": q, "cited": bool(own), "sources": sorted(own) + sorted(hosts - own)[:10],
+        results.append({"q": q, "cited": bool(own), "pages": pages, "sources": sorted(own) + sorted(hosts - own)[:10],
                         "mentioned": bool(re.search(r"政策脉络|政策脈絡|Thai Policy Lineage", answer, re.I))})
     asked = [x for x in results if "error" not in x]
     cited = [x for x in asked if x["cited"]]
@@ -1067,6 +1093,15 @@ def render_md(d: dict, prev: dict | None) -> str:
         out += [f"| {x['bot']} | {'搜索' if x['group'] == 'search' else 'AI'} | {x['hits']} | {x.get('page_hits', '—')} "
                 f"| {x['pages']} | {x['last_seen']} |"
                 for x in srv["crawlers"]["bots"]] or ["| — | — | 0 | — | 0 | — |"]
+        if reads := srv.get("ai_reads"):
+            out += ["", "## AI 页面读取（近 7 天）", "",
+                    "按 User-Agent 推断用途，只计返回 200 的网页请求。抓取记录无法证明曝光或引用。", "",
+                    "| 用途 | 读取次数 | 不同地址 |", "|---|---|---|"]
+            for key, label in (("search", "AI 搜索"), ("user", "用户请求读取"), ("other", "其他 AI")):
+                out.append(f"| {label} | {reads[key]['hits']} | {reads[key]['pages']} |")
+            out += ["", "AI 搜索读取较多的页面", ""]
+            out += [f"- {r['path']}（{r['hits']} 次）" for r in reads["top_search"]
+                    if re.fullmatch(r"/[a-zA-Z0-9_./-]*", r["path"])] or ["- 暂无"]
         if srv.get("ai_sources") or srv.get("search_sources"):
             out += ["", "## 来访渠道(近 7 天)", ""]
             out += [f"- 搜索 · {x['key']}:{x['n']}" for x in srv.get("search_sources", [])]
@@ -1082,6 +1117,7 @@ def render_md(d: dict, prev: dict | None) -> str:
                        f"直接引用本站 {m['geo_cited']}/{n}（{m['geo_cited']/n:.0%}）。")
         out += [f"- {'⚠️' if x.get('error') else '✅' if x.get('cited') else '❌'} {x['q']}" + (f" —— 引用:{', '.join(x.get('sources', [])[:5])}"
                                                                    if x.get("sources") else f" —— {x.get('error', '')}")
+                + (" · 本站页面 " + "、".join(x["pages"]) if x.get("pages") else "")
                 for x in geo["results"]]
         if geo.get("top_cited_domains"):
             out.append("- 被引用最多的其他站点:" + "、".join(f"{h}({n})" for h, n in geo["top_cited_domains"][:8]))

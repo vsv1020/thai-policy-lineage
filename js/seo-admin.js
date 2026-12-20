@@ -20,6 +20,13 @@
     const bots = d.crawlers.bots || [];
     const sum = g => bots.filter(b => b.group === g).reduce((a, b) => a + b.hits, 0);
     const cov = d.coverage || {};
+    const reads = d.ai_reads;
+    put('seo-reads', reads ? '<table class="t"><thead><tr><th>用途</th><th class="n">读取次数</th><th class="n">不同地址</th></tr></thead><tbody>'
+      + [['search', 'AI 搜索'], ['user', '用户请求读取'], ['other', '其他 AI']].map(([key, label]) =>
+        `<tr><td>${label}</td><td class="n">${E(reads[key].hits)}</td><td class="n">${E(reads[key].pages)}</td></tr>`).join('')
+      + '</tbody></table><h3 style="margin-top:14px">AI 搜索读取最多的页面</h3>'
+      + list(reads.top_search.map(row => [E(row.path), row.hits]), '暂无 AI 搜索读取记录')
+      : '<div class="empty">该版本尚未区分抓取用途。</div>');
     put('seo-sub', `统计区间 ${d.range.start} ~ ${d.range.end}` + (mon
       ? ` · 最近一次监控:${E(mon.date)}(每天曼谷时间 03:00 自动运行)`
       : ' · 还没有监控日报:合并后每天 03:00 由 GitHub Actions「SEO / GEO 每日监控」生成'));
@@ -29,7 +36,7 @@
         m.gsc_checked ? (m.gsc_hant_checked ? `繁体另有 ${m.gsc_hant_indexed || 0} / ${m.gsc_hant_checked} 已确认` : '已收录 / 已检查') : '未接入 Search Console'),
       kpi('Bing 已收录', m.bing_in_index, m.bing_in_index == null ? '未接入 Bing Webmaster' : 'Bing 站长平台'),
       kpi('搜索爬虫抓取', sum('search'), `落地页覆盖 ${cov.search_pct == null ? '—' : cov.search_pct + '%'}`),
-      kpi('AI 爬虫抓取', sum('ai'), 'GPTBot、ClaudeBot、PerplexityBot 等'),
+      kpi('AI 搜索读页', reads?.search.hits, reads ? `${reads.search.pages} 个地址 · 全部 AI 请求 ${sum('ai')} 次` : '暂无分类数据'),
       kpi('搜索来访', (d.channels || {}).search || 0, '从搜索结果点进来'),
       kpi('AI 来访', (d.channels || {}).ai || 0, '从 ChatGPT、Perplexity 等点进来'),
       kpi('Google 曝光 / 点击', m.gsc_impressions_28d == null ? null : `${m.gsc_impressions_28d} / ${m.gsc_clicks_28d}`, '近 28 天'),
@@ -78,8 +85,9 @@
       : '<div class="empty">接入 Search Console 后显示 Google 搜索词。</div>');
 
     const geo = ((mon && mon.sections && mon.sections.geo) || {}).results || [];
-    put('seo-geo', geo.length ? geo.map(x => `<div style="font-size:13px;padding:4px 0">${x.error ? '未测成' : x.cited ? '已引用' : '未引用'} · ${E(x.q)}
-      <div style="font-size:12px;color:var(--muted)">${E((x.sources || []).slice(0, 5).join('、') || x.error || '')}</div></div>`).join('')
+    put('seo-geo', geo.length ? geo.map(x => `<div style="font-size:13px;padding:4px 0">${x.error ? '未测成' : x.cited ? '已引用' : x.mentioned ? '仅提及' : '未引用'} · ${E(x.q)}
+      <div style="font-size:12px;color:var(--muted)">${E((x.sources || []).slice(0, 5).join('、') || x.error || '')}</div>
+      ${(x.pages || []).map(path => `<div>${E(path)}</div>`).join('')}</div>`).join('')
       : '<div class="empty">配置 PERPLEXITY_API_KEY 后,每天实测几个问题,看 AI 回答是否引用本站。</div>');
 
     const trend = (mon && mon.trend) || [];
