@@ -113,7 +113,8 @@ def test_google_focus_compares_equal_weeks_per_language():
     with httpx.Client(transport=httpx.MockTransport(handler)) as c:
         data = M.focus_traffic(c, "https://example.test/report", {}, SITE, END)
     pages = {r["path"]: r for r in data["pages"]}
-    assert len(pages) == 10
+    assert len(pages) == 12
+    assert "zh-hant/p/guide/boi-faq.html" in pages
     assert pages["p/t/boi.html"] == dict(path="p/t/boi.html", prev_impr=10, prev_clicks=1, impr=7, clicks=2)
     assert pages["zh-hant/p/t/boi.html"]["impr"] == 8
     assert pages["p/guide/boi-local-content.html"]["clicks"] == 0

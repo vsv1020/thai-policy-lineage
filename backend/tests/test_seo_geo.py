@@ -712,3 +712,75 @@ def test_geo_no_responses_is_not_zero_citations():
     client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(401, json={})))
     M.geo_probe(client, rep, "key", ["q"])
     assert rep.metrics["geo_asked"] == 0 and rep.metrics.get("geo_cited") is None
+
+
+def test_ai_reads_separate_search_from_agent_and_other(clean_hits):
+    now = datetime(2026, 12, 20, 8, tzinfo=BKK)
+    with session_scope() as s:
+        for bot, path, status in [
+                ("OAI-SearchBot", "/p/a.html", 200), ("PerplexityBot", "/p/a.html", 200),
+                ("Claude-SearchBot", "/", 200), ("ChatGPT-User", "/p/a.html", 200),
+                ("GPTBot", "/p/b.html", 200), ("Amazonbot", "/p/b.html", 200),
+                ("OAI-SearchBot", "/old.html", 301), ("ClaudeBot", "/missing.html", 404),
+                ("PerplexityBot", "/robots.txt", 200), ("Googlebot", "/p/a.html", 200)]:
+            s.add(CrawlHit(ts=now, day=now.date(), bot=bot, group=T.classify_bot(bot)[1], path=path, status=status))
+    with session_scope() as s:
+        reads = T.report(s, 7, now=now)["ai_reads"]
+    assert reads == {"search": {"hits": 3, "pages": 2}, "user": {"hits": 1, "pages": 1},
+                     "other": {"hits": 2, "pages": 1},
+                     "top_search": [{"path": "/p/a.html", "hits": 2}, {"path": "/", "hits": 1}]}
+
+
+def test_citations_keep_real_page_and_anchor_only():
+    path = "/p/guide/boi-faq.html"
+    body = {"output_text": "中文答案 [1]", "search_results": [
+        {"id": 1, "url": SITE + path + "?utm_source=example#sme"},
+        {"id": 2, "url": SITE + "/unused.html"}],
+        "citations": [SITE + path + "#sme", "https://thaipolicy.com.example.com/p/wrong.html", "http://["]}
+    rep = M.Report(SITE, date(2026, 12, 20))
+    client = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(200, json=body)))
+    out = M.geo_probe(client, rep, "key", ["q"])
+    assert out["results"][0]["pages"] == [path + "#sme"]
+    assert "boi-faq.html#sme" in M.render_md({**rep.to_dict(), "sections": {"geo": out}}, None)
+
+
+def test_boi_faq_requires_every_source_and_body():
+    from app import boi_faq as faq
+    docs = [dict(uid=q.uid, date="2026-12-14", points=["内容"], official="https://www.boi.go.th/a.pdf")
+            for q in faq.QUESTIONS]
+    assert faq.sources(docs)
+    for item in [dict(points=[]), dict(official="https://www.boi.go.th.example.com/a.pdf"), dict(official="")]:
+        assert not faq.sources([dict(docs[0], **item), *docs[1:]])
+    assert not faq.sources(docs[:-1])
+
+
+def test_boi_faq_public_content_matches_schema_and_markdown():
+    import re
+    from pathlib import Path
+    from app import boi_faq as faq
+
+    root = Path(__file__).resolve().parents[2]
+    sitemap = {node.text for node in ET.parse(root / "sitemap.xml").findall(".//{*}loc")}
+    docs = {x["uid"]: x for x in json.loads((root / "data/site/policies.json").read_text())["policies"]}
+    texts = [(root / f).read_text() for f in ("llms.txt", "llms-full.txt")]
+    for prefix in ("", "zh-hant/"):
+        page = (root / prefix / faq.PATH).read_text()
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', page)[1])
+        assert ld["@type"] == "FAQPage" and ld["url"] in sitemap
+        assert "noindex" not in page.split("</head>")[0]
+        assert len(ld["mainEntity"]) == len({x.anchor for x in faq.QUESTIONS}) == 7
+        for q, row in zip(faq.QUESTIONS, ld["mainEntity"]):
+            section = page.split(f'<section id="{q.anchor}"')[1].split("</section>")[0]
+            assert row["url"] == ld["url"] + "#" + q.anchor
+            assert "<h2>" + row["name"] + "</h2>" in section
+            answer = row["acceptedAnswer"]
+            assert "<p>" + answer["text"] + "</p>" in section
+            assert answer["citation"] == docs[q.uid]["source_url"] and answer["citation"] in section
+            assert ld["url"].split("/p/guide/")[0] + "/p/" + q.uid.lower() + ".html" in sitemap
+            if not prefix:
+                for text in texts:
+                    assert row["url"] in text and answer["text"] in text and answer["citation"] in text
+        for entry in ("index.html", "p/index.html", "p/who/foreign_investor.html", "p/who/foreign_company.html", "p/t/boi.html"):
+            assert faq.PATH in (root / prefix / entry).read_text()
+    for uid in ("TH-BOI-20261214-139798", "TH-BOI-20261214-139801"):
+        assert "2570" in docs[uid]["summary_zh"] and not docs[uid]["dates"].get("effective_from")

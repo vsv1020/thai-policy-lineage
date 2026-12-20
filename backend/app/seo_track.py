@@ -162,6 +162,30 @@ def latest_monitor() -> dict | None:
         return None
 
 
+# 按明确用途分组。Amazonbot、GPTBot 等不计入搜索，UA 只是抓取信号。
+AI_SEARCH = ("OAI-SearchBot", "PerplexityBot", "Claude-SearchBot", "DuckAssistBot", "YouBot")
+AI_USER = ("ChatGPT-User", "Perplexity-User", "Claude-User", "MistralAI-User")
+
+
+def _ai_reads(s: Session, rng) -> dict:
+    """按路径去重，同页被多个搜索引擎读取只算一个地址，忽略重定向和资源。"""
+    purpose = case((CrawlHit.bot.in_(AI_SEARCH), "search"), (CrawlHit.bot.in_(AI_USER), "user"),
+                   else_="other")
+    rows = s.execute(
+        select(purpose, CrawlHit.path, func.count())
+        .where(rng, CrawlHit.group == "ai", CrawlHit.status == 200,
+               or_(CrawlHit.path.like("%.html"), CrawlHit.path.like("%/")))
+        .group_by(purpose, CrawlHit.path))
+    groups = {k: {"hits": 0, "pages": 0} for k in ("search", "user", "other")}
+    top = []
+    for kind, path, hits in rows:
+        groups[kind]["hits"] += hits
+        groups[kind]["pages"] += 1
+        if kind == "search":
+            top.append({"path": path, "hits": hits})
+    return {**groups, "top_search": sorted(top, key=lambda x: (-x["hits"], x["path"]))[:10]}
+
+
 def report(s: Session, days: int = 30, now: datetime | None = None) -> dict:
     now = now or now_bkk()
     end = now.date()
@@ -233,6 +257,7 @@ def report(s: Session, days: int = 30, now: datetime | None = None) -> dict:
                      "top_paths": [{"path": p, "n": n} for p, n in s.execute(
                          select(CrawlHit.path, func.count()).where(rng).group_by(CrawlHit.path)
                          .order_by(func.count().desc(), CrawlHit.path).limit(20)).all()]},
+        "ai_reads": _ai_reads(s, rng),
         "coverage": cov,
         "channels": channels,
         "direct_breakdown": direct_breakdown(s, start, end),

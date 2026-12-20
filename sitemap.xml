@@ -17,7 +17,7 @@
   <url><loc>https://www.thaipolicy.com/p/t/land-property.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/land-use.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/import-control.html</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://www.thaipolicy.com/p/t/boi.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/t/boi.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/excise.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/financial-regulation.html</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/gsb-savings.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -30,8 +30,8 @@
   <url><loc>https://www.thaipolicy.com/p/t/energy.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/t/environment.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/who/consumer.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.thaipolicy.com/p/who/foreign_company.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.thaipolicy.com/p/who/foreign_investor.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/who/foreign_company.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/who/foreign_investor.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/who/foreign_resident.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/who/importer.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/who/local_government.html</loc><lastmod>2026-12-15</lastmod></url>
@@ -39,6 +39,7 @@
   <url><loc>https://www.thaipolicy.com/p/who/thai_employer.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/who/traveller.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/guide/royal-gazette.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/guide/boi-faq.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/guide/boi-local-content.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/week/index.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/week/2026-W45.html</loc><lastmod>2026-11-05</lastmod></url>
@@ -102,6 +103,11 @@
   <url><loc>https://www.thaipolicy.com/p/th-cabx-20261215-05ca0b52e3.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/th-cabx-20261215-2569.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/th-cabx-20261215-4e8c7a5188.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/th-boi-20261214-139798.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/th-boi-20261214-139799.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/th-boi-20261214-139800.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/th-boi-20261214-139801.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/p/th-boi-20261214-139803.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/th-cabx-20261208-041f26eb9a.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/th-cabx-20261208-1-4000-one-map-fine.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://www.thaipolicy.com/p/th-cabx-20261208-2567-2568-1-2569.html</loc><lastmod>2026-12-08</lastmod></url>
@@ -1008,14 +1014,21 @@
   <url><loc>https://www.thaipolicy.com/zh-hant/p/topic/tax.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/t/land-property.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/t/land-use.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://www.thaipolicy.com/zh-hant/p/t/boi.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/t/boi.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/t/gsb-savings.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/t/income-tax.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/t/ev-auto.html</loc><lastmod>2026-10-06</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/t/industrial-standards.html</loc><lastmod>2026-04-10</lastmod></url>
-  <url><loc>https://www.thaipolicy.com/zh-hant/p/who/foreign_company.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/who/foreign_company.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/who/foreign_investor.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/guide/royal-gazette.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/guide/boi-faq.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/guide/boi-local-content.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139798.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139799.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139800.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139801.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139803.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/th-rd-20261002-dg469a.html</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/th-boi-20260715-139067.html</loc><lastmod>2026-07-15</lastmod></url>
   <url><loc>https://www.thaipolicy.com/zh-hant/p/th-boi-20260715-139068.html</loc><lastmod>2026-07-15</lastmod></url>

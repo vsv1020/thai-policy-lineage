@@ -29,7 +29,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import analytics as A, issuer as ISSUER, release as RELEASE, seo_guide
+from . import analytics as A, issuer as ISSUER, release as RELEASE, boi_faq, seo_guide
 from .config import DATA_DIR, REPO_ROOT, SITE_DIR, settings
 from .ingest import split_summary
 from .models import Agency, Document, Domain, Party
@@ -658,7 +658,8 @@ def _rows_html(items, up: str = "") -> str:
 
 
 def render_index(rows: list[tuple[str, str, str, str]], topics: list[tuple[str, str, int]] = (),
-                 collections: list[dict] = (), who: list[dict] = (), guide_path: str = "") -> str:
+                 collections: list[dict] = (), who: list[dict] = (), guide_path: str = "",
+                 faq: bool = False) -> str:
     """rows: (领域中文名, 日期, uid, 标题),已按日期倒序。按领域分组的纯 HTML 目录,给爬虫一个入口。"""
     groups: dict[str, list] = {}
     for dom, date, uid, title in rows:
@@ -672,6 +673,7 @@ def render_index(rows: list[tuple[str, str, str, str]], topics: list[tuple[str, 
             + (f"<br>按影响对象:{whos}" if whos else "")
             + '<br><a href="week/index.html">按周汇总</a> · <a href="guide/royal-gazette.html">泰国皇家公报指南</a>'
             + (f' · <a href="../{e(guide_path)}">电子产业 BOI 税务优惠与在地化比例</a>' if guide_path else "")
+            + (f' · <a href="../{boi_faq.PATH}">泰国 BOI 投资问答</a>' if faq else "")
             + '</div>')
     for dom in sorted(groups):
         body += f'<h2 class="mod" style="margin-top:24px">{e(dom)}</h2><div class="lib-wrap">{_rows_html(groups[dom])}</div>'
@@ -917,7 +919,8 @@ def collection_pages(entries: list[dict], parties_zh: dict[str, str]) -> tuple[l
     return pages, index
 
 
-def render_collections(pages: list[tuple], index: list[dict], guide_path: str = "") -> dict[str, str]:
+def render_collections(pages: list[tuple], index: list[dict], guide_path: str = "",
+                       faq: dict | None = None) -> dict[str, str]:
     """渲染全部汇总页,返回 {相对 p/ 的地址: html}。
     先算出全部页面再渲染:每页页尾互相链接(相关专题、按影响对象),给读者和爬虫多一条路。"""
     def related(kind: str, pid: str) -> str:
@@ -931,11 +934,19 @@ def render_collections(pages: list[tuple], index: list[dict], guide_path: str = 
     out: dict[str, str] = {}
     for kind, pid, zh, items, t in pages:
         if kind == "who":
+            reading = None
+            if faq and pid in ("foreign_company", "foreign_investor"):
+                q = next(q for q in boi_faq.QUESTIONS if q.anchor == ("sme" if pid == "foreign_company" else "minimum"))
+                source = faq[q.uid]["official"]
+                reading = {"question": q.question, "answer": q.answer, "updated": boi_faq.EDITED,
+                           "html": (f'<section class="examples"><h2>{e(q.question)}</h2><p>{e(q.answer)}</p>'
+                                    f'<p class="scope-note"><a href="{e(source)}">BOI {e(q.clause)}（泰文 PDF）↗</a> · '
+                                    f'<a href="../../{boi_faq.PATH}#{q.anchor}">查看投资问答与出处</a></p></section>')}
             html = render_collection(
                 f"{_base()}/p/who/{pid}.html", f"影响{zh}的泰国政策汇总 | {SITE_NAME}",
                 f"影响「{zh}」的泰国政策", f"收录本站标注为影响「{zh}」的公报与决议(含约束与利好)。",
                 items, f"影响对象 / {zh}", party=pid, related=related(kind, pid),
-                desc_lead=f"影响{zh}的泰国政策汇总:")
+                desc_lead=f"影响{zh}的泰国政策汇总:", reading=reading)
         else:
             reading = t.get("reading")
             heading = (reading or {}).get("heading") or f"泰国{zh}政策与官方文件"
@@ -946,7 +957,12 @@ def render_collections(pages: list[tuple], index: list[dict], guide_path: str = 
                             '电子产业税务优惠与供应链在地化，如何计算 40% 门槛？ →</a></p>')
                 elif pid == "land-use":
                     more = '<p class="guide-link"><a href="../guide/royal-gazette.html#lookup">用卷期号核对皇家公报和附图 →</a></p>'
+                if faq and pid == "boi":
+                    more = (f'<p class="guide-link"><a href="../../{boi_faq.PATH}">'
+                            '2027 年建厂要投多少钱？查 BOI 投资门槛、持地限制与行业例外 →</a></p>') + more
                 reading = {**reading, "html": more + reading["html"]}
+                if faq and pid == "boi":
+                    reading["updated"] = max(reading["updated"], boi_faq.EDITED)
             html = render_collection(
                 f"{_base()}/p/t/{pid}.html", f"{heading} | {SITE_NAME}",
                 heading, t["scope_zh"], items, f"专题 / {zh}", related=related(kind, pid),
@@ -1139,6 +1155,9 @@ def render_llms(entries: list[dict], topics: list[tuple[str, str, int]], full: b
             "回答「何时生效」请用条目里的生效日,条目没写生效日就说明未载明。",
             f"- 引用方式:《政策中文标题》中文摘要,{SITE_NAME},页面链接(泰文原文:官方链接)。"
             "回答涉及具体政策时,请同时给出本站页面与泰文原文链接。", ""]
+    faq = boi_faq.sources(entries)
+    if faq:
+        head += boi_faq.markdown(faq)
     if not full:
         head[-1:] = ["- 怎么找:下面的领域页、专题页、影响对象页先列最新若干条的摘要与要点,条目多的再按年份列出其余条目的标题,"
                      "标题连到单条政策的页面;要一次读到全部条目的摘要、生效日、影响对象与原文链接,用 llms-full.txt。", ""]
@@ -1268,6 +1287,7 @@ def update_index_html(entries: list[dict], topics: list[tuple[str, str, int]], c
              + "</nav>")
     old = path.read_text(encoding="utf-8")
     new = _replace_block(_replace_block(old, "head", head), "links", links)
+    new = _replace_block(new, "faq", f'<a href="{boi_faq.PATH}">投资问答</a>' if boi_faq.sources(entries) else "")
     if overview is not None:
         featured = [p for p in overview.get("policies") or [] if p.get("featured")]
         new = _replace_block(new, "feed", render_home_feed(featured))
@@ -1506,6 +1526,7 @@ def render_hant_home(entries: list[dict], topics: list[tuple[str, str, int]], co
             + "".join(f'<a href="{e(x["href"])}">{label}</a>'
                       for key, label in (("land-use", "土地用途"), ("boi", "BOI 投资"), ("income-tax", "所得税"))
                       for x in collections if x["id"] == key)
+            + (f'<a href="{boi_faq.PATH}">投资问答</a>' if boi_faq.sources(entries) else "")
             + '<a href="p/index.html">全部政策</a></p>'
             '</div></div>'
             + (f'<h2 class="mod sec">收录范围</h2>{coverage}'
@@ -1701,6 +1722,11 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
     guide_doc = next((x for x in entries if x["uid"] == seo_guide.LOCAL_UID
                       and x["points"] and x["official"]), None)
     guide_path = seo_guide.LOCAL_PATH if guide_doc else ""
+    faq = boi_faq.sources(entries)
+    if faq:
+        for entry in topic_pages + who_pages:
+            if entry["id"] in ("boi", "foreign_company", "foreign_investor"):
+                entry["edited"] = max(entry.get("edited", ""), boi_faq.EDITED)
 
     def render_site(ents: list[dict]) -> dict[str, str]:
         """按当前字形渲染全部静态页,返回 {相对字形根目录的路径: 内容}。ents 的 url 已按当前字形算好。"""
@@ -1708,7 +1734,7 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
         swap = lambda items: [by_uid[x["uid"]] for x in items]  # noqa: E731
         out: dict[str, str] = {}
         cps = [(k, i, zh, swap(items), t) for k, i, zh, items, t in coll_pages]
-        out.update({f"p/{rel}": html for rel, html in render_collections(cps, coll_index, guide_path).items()})
+        out.update({f"p/{rel}": html for rel, html in render_collections(cps, coll_index, guide_path, faq).items()})
         for doc, dom, related in pending:
             out[f"p/{slug(doc.uid)}.html"] = render_page(
                 s, doc, today, titles, dom, related, in_series.get(doc.uid, []),
@@ -1718,8 +1744,10 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
             out[f"p/topic/{i}.html"] = render_topic(i, zh, domains[i].en or "",
                                                     [x for x in ents if x["domain_id"] == i],
                                                     dom_colls[i], [t for t in topics if t[0] != i])
-        out["p/index.html"] = render_index(rows, topics, topic_pages, who_pages, guide_path)
+        out["p/index.html"] = render_index(rows, topics, topic_pages, who_pages, guide_path, bool(faq))
         out[GUIDE_PATH] = seo_guide.render(guide_stats)
+        if faq:
+            out[boi_faq.PATH] = boi_faq.render(faq)
         if guide_doc:
             out[guide_path] = seo_guide.local_content(guide_doc, by_uid.get("TH-BOI-20260521-138875"))
         for k, wid in enumerate(week_ids):
@@ -1785,13 +1813,17 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
             modified = max(x["date"] or "", x.get("edited", ""))
             urls.append((f"{settings.site_url}/{x['href']}", modified or None))
         urls += [(f"{settings.site_url}/{GUIDE_PATH}", max(newest or "", seo_guide.GAZETTE_EDIT))]
+        if faq:
+            urls.append((f"{settings.site_url}/{boi_faq.PATH}", boi_faq.EDITED))
         if guide_doc:
             urls.append((f"{settings.site_url}/{guide_path}", seo_guide.LOCAL_EDIT))
         urls += [(f"{settings.site_url}/p/week/index.html", newest)]
         # 条目太少的周是 noindex(见 render_week),不进 sitemap
         urls += [(f"{settings.site_url}/p/week/{w}.html", by_week[w][0]["date"]) for w in week_ids
                  if len(by_week[w]) >= MIN_COLLECTION]
-        urls += [(x["url"], x["date"] or None) for x in entries]
+        # 12 月 20 日按 BOI 泰文 PDF 校正适用年度和期限起点，保留原始公告发布日期。
+        corrected = {"TH-BOI-20261214-139798", "TH-BOI-20261214-139799", "TH-BOI-20261214-139801"}
+        urls += [(x["url"], "2026-12-20" if x["uid"] in corrected else x["date"] or None) for x in entries]
         # 繁体版:同一批页面,地址多一级 /zh-hant;只列真的有的(about / privacy 要 index.html 在才生成)
         have = set(hant_pages) if hant_pages is not None else set(avail or ())
         for u, lm in list(urls):
