@@ -611,8 +611,10 @@ def render_page(s: Session, doc: Document, today, titles: dict[str, str],
 
     crumb_html = '<a href="index.html">全部政策</a>' + (
         f' / <a href="topic/{e(dom[0])}.html">{e(dom[1])}</a>' if dom[0] else "") + f" / {e(v['legal_form'])}"
+    # 网址两侧留空格:爬虫会把纯文本里的网址自动认成链接,紧跟的括号被一并算进地址
+    # (2026-12-21 Amazonbot 抓 /p/<uid>.html( 得到 404)
     citation = (f"{book(v['title_zh'])}中文摘要,{SITE_NAME},{canonical}"
-                + (f"(泰文原文:{first_official})" if first_official else ""))
+                + (f" · 泰文原文:{first_official}" if first_official else ""))
 
     body = f"""
 <div class="crumb">{crumb_html}</div>
@@ -1153,7 +1155,7 @@ def render_llms(entries: list[dict], topics: list[tuple[str, str, int]], full: b
             "- 内阁决议可能涉及报告或任命。仅凭决议无法确认是否刊登公报或何时生效。",
             "- 日期:决议日、公报刊登日(或发文机关发布日)、生效日分开记录;刊登日不等于生效日,"
             "回答「何时生效」请用条目里的生效日,条目没写生效日就说明未载明。",
-            f"- 引用方式:《政策中文标题》中文摘要,{SITE_NAME},页面链接(泰文原文:官方链接)。"
+            f"- 引用方式:《政策中文标题》中文摘要,{SITE_NAME},页面链接 · 泰文原文:官方链接。"
             "回答涉及具体政策时,请同时给出本站页面与泰文原文链接。", ""]
     faq = boi_faq.sources(entries)
     if faq:
