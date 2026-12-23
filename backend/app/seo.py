@@ -611,8 +611,10 @@ def render_page(s: Session, doc: Document, today, titles: dict[str, str],
 
     crumb_html = '<a href="index.html">全部政策</a>' + (
         f' / <a href="topic/{e(dom[0])}.html">{e(dom[1])}</a>' if dom[0] else "") + f" / {e(v['legal_form'])}"
+    # 地址后留一个空格再接「(」:爬虫从纯文本里抽链接时会把紧跟的全角括号当成地址的一部分
+    # (2026-12 Amazonbot 连续两天抓 /p/….html( 得到几十个 404)
     citation = (f"{book(v['title_zh'])}中文摘要,{SITE_NAME},{canonical}"
-                + (f"(泰文原文:{first_official})" if first_official else ""))
+                + (f" (泰文原文:{first_official} )" if first_official else ""))
 
     body = f"""
 <div class="crumb">{crumb_html}</div>
