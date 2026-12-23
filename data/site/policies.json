@@ -1,7 +1,7 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-22T07:07:59+07:00",
+ "updated_at": "2026-12-23T07:08:00+07:00",
  "stats": {
   "total": 2714,
   "research": 0,
@@ -89,8 +89,8 @@
   {
    "domain": "tax",
    "label": "税务",
-   "score": 0.49,
-   "n": 34,
+   "score": 0.53,
+   "n": 33,
    "direction": "loose"
   },
   {
