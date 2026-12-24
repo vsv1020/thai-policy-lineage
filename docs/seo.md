@@ -86,6 +86,7 @@
 1. **体检线上站点**:首页、robots、sitemap、llms.txt、feed、IndexNow 核验文件、http→https 与裸域→www 跳转;每天抽查 40 个页面(最新 10 页,简繁各 5 页 + 其余轮换),检查 `<html lang>` 与三条 hreflang 是否齐全;繁体首页 `/zh-hant/` 能打开、`/zh-hant` 301 过去,检查 canonical、noindex、标题、描述、H1、结构化数据、分享图、官方原文链接、内容是否单薄;线上 sitemap 与仓库对比,发现服务器没同步。
 2. **查收录**:Search Console 的 URL 检查接口逐页查 Google 收录状态(每天 60 页轮换,结果累积;名额简体 3/4、繁体 1/4。收录率等主指标与告警只算简体,繁体单列 `gsc_hant_*`;繁体页被 Google 归并到对应简体页单独归为提示,不套用「内容过于相似」的建议)、28 天搜索表现、sitemap 状态;Bing 已收录页数与搜索词;服务器的爬虫抓取与来源渠道。
 3. **提交新页面**:IndexNow(Bing、Yandex、Naver、Seznam 共用)、百度普通收录、GSC sitemap —— 只提交新增或变更的页面,进度记在 `data/seo/state.json`。
+   离开 sitemap 的地址会从 IndexNow 提交记录里删掉,分批放出时重新出现就按「新增」提交(原先记录一直留着,lastmod 又没变,2026-12-13 起放出的约 480 页几乎都没有重新通知 Bing)。
    改了页面模板(措辞、标题、描述)而数据日期没变时,lastmod 不变,IndexNow 不会重交:把 `config/seo.json` 里 `indexnow_resubmit.epoch` 改成一个新值,下一次监控就整站向 IndexNow 重新提交一次(成功后记在 `state.json` 的 `indexnow_epoch`)。线上还没部署到仓库这一版时(仓库 sitemap 里有线上没有的地址)整站重交顺延到下一次,免得 Bing 抓到旧模板。百度配额很小(约 10 条/天),不跟着重推,也不推繁体页。
 4. **GEO 实测**使用 `config/seo.json` 的固定问题。分别记录回答中的品牌提及和实际引用。只有正文标出的来源、引用注解或明确的引用列表才算引用。仅检索到页面不计。接口失败和空回答不进分母，零份有效回答时引用率留空。
 5. **写日报**:`data/seo/latest.md`(人看)、`latest.json`(后台与例行会话读)、`history.jsonl`(趋势),提交回仓库。
