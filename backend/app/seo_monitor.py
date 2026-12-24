@@ -778,6 +778,11 @@ def indexnow(client: httpx.Client, rep: Report, key: str, sitemap: dict, live: s
     与上次记下的不同时,把已提交记录视为全部过期,整站重新提交一次:改模板不会改 lastmod
     (lastmod 取数据日期),不这样 Bing 不会知道要重抓。成功后才记下新的 epoch,失败了明天重试。"""
     done = state.setdefault("indexnow", {})
+    # 离开 sitemap 的地址(改成 noindex)不留提交记录:分批放出时它带着原来的 lastmod 回来,
+    # 留着旧记录就会被当成「已提交」,Bing 不知道 noindex 已经撤掉
+    if sitemap:
+        for u in [u for u in done if u not in sitemap]:
+            del done[u]
     resubmit = bool(epoch) and state.get("indexnow_epoch") != epoch
     todo = [u for u in changed_urls(sitemap, {} if resubmit else done) if u in live][:INDEXNOW_MAX]
     if not todo:

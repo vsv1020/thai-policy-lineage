@@ -59,6 +59,21 @@ def test_indexnow_resubmit_retries_after_failure_and_respects_limit(monkeypatch)
         assert M.indexnow(c, _Rep(), "k" * 32, sm, set(sm), state, epoch="e1")["submitted"] == 2, "第二天补交其余"
 
 
+def test_indexnow_submits_page_again_when_it_returns_to_sitemap():
+    """分批放出:页面先 noindex 并离开 sitemap,放出时 lastmod 没变,也要重新提交。"""
+    a, b = f"{SITE}/p/a.html", f"{SITE}/p/b.html"
+    full = {a: "2026-01-01", b: "2026-01-01"}
+    state = {"indexnow": dict(full)}
+    calls: list = []
+    with _client(calls) as c:
+        assert M.indexnow(c, _Rep(), "k" * 32, {}, set(), state)["submitted"] == 0
+        assert state["indexnow"] == full, "仓库 sitemap 读不到时不清记录"
+        assert M.indexnow(c, _Rep(), "k" * 32, {a: "2026-01-01"}, {a}, state)["submitted"] == 0
+        assert M.indexnow(c, _Rep(), "k" * 32, full, set(full), state)["submitted"] == 1
+        assert calls[-1]["urlList"] == [b]
+        assert M.indexnow(c, _Rep(), "k" * 32, full, set(full), state)["submitted"] == 0
+
+
 def test_seo_config_has_resubmit_epoch():
     cfg = json.loads((Path(__file__).resolve().parents[2] / "config" / "seo.json").read_text(encoding="utf-8"))
     rs = cfg["indexnow_resubmit"]
