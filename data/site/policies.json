@@ -1,12 +1,12 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-23T07:08:00+07:00",
+ "updated_at": "2026-12-24T07:08:36+07:00",
  "stats": {
-  "total": 2714,
+  "total": 2729,
   "research": 0,
   "demo": 0,
-  "with_points": 2650,
+  "with_points": 2665,
   "date_from": "2023-06-02",
   "date_to": "2026-12-15",
   "gazette_to": "2026-04-22",
@@ -15,22 +15,22 @@
    {
     "id": "biz",
     "zh": "公司投资",
-    "n": 829
+    "n": 832
    },
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 562
+    "n": 563
    },
    {
     "id": "customs",
     "zh": "海关贸易",
-    "n": 280
+    "n": 282
    },
    {
     "id": "finance",
     "zh": "金融外汇",
-    "n": 278
+    "n": 281
    },
    {
     "id": "health",
@@ -40,7 +40,7 @@
    {
     "id": "tax",
     "zh": "税务",
-    "n": 144
+    "n": 146
    },
    {
     "id": "labor",
@@ -55,7 +55,7 @@
    {
     "id": "visa",
     "zh": "签证居留",
-    "n": 81
+    "n": 85
    },
    {
     "id": "education",
@@ -68,36 +68,36 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.01,
-   "n": 114,
+   "score": 0.03,
+   "n": 119,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
    "score": -0.02,
-   "n": 53,
+   "n": 54,
    "direction": "neutral"
   },
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.36,
-   "n": 44,
+   "score": 0.37,
+   "n": 47,
    "direction": "loose"
   },
   {
    "domain": "tax",
    "label": "税务",
-   "score": 0.53,
-   "n": 33,
+   "score": 0.54,
+   "n": 35,
    "direction": "loose"
   },
   {
    "domain": "customs",
    "label": "海关贸易",
-   "score": -0.3,
-   "n": 25,
+   "score": -0.29,
+   "n": 27,
    "direction": "tight"
   },
   {
@@ -124,8 +124,8 @@
   {
    "domain": "visa",
    "label": "签证居留",
-   "score": 0.26,
-   "n": 9,
+   "score": 0.28,
+   "n": 13,
    "direction": "loose"
   },
   {
@@ -208,6 +208,54 @@
    "featured": true
   },
   {
+   "uid": "TH-CABX-20261215-1-2569",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "customs",
+   "domain_label": "海关贸易",
+   "direction": "neutral",
+   "title_zh": "食用油植物与植物油委员会第1/2569次会议决议摘要",
+   "title_th": "สรุปมติการประชุมคณะกรรมการพืชน้ำมันและน้ำมันพืช ครั้งที่ 1/2569",
+   "summary_zh": "内阁会议于2026年12月15日审议食用油植物与植物油委员会第1/2569次会议决议摘要，决定知悉并同意该委员会所提事项。会议同时要求该委员会、农业与合作社部及相关单位，就公共卫生部和预算局提出的意见在各自职责范围内予以考虑并落实。财政部、外交部、商务部、公共卫生部和预算局此前已就该事项提交意见供内阁参考。",
+   "key_points": [
+    "内阁知悉并同意食用油植物与植物油委员会第1/2569次会议决议摘要。",
+    "要求该委员会、农业与合作社部及相关单位考虑公共卫生部与预算局意见。",
+    "财政部、外交部、商务部、公共卫生部、预算局已提交意见供内阁参考。"
+   ],
+   "org": "内阁 · 农业与合作社部 (MOAC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "农业与合作社部 (MOAC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417023",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417023_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [],
+   "featured": true
+  },
+  {
    "uid": "TH-CABX-20261215-2569",
    "issue_id": null,
    "date": "2026-12-15",
@@ -268,7 +316,70 @@
      "label": "外籍长居个人"
     }
    ],
-   "featured": true
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-2569-E2964F6A",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "loose",
+   "title_zh": "关于批准智能基础设施升级项目以支持可再生能源、替代能源并促进环保车辆使用的申请——依据《2569年授权财政部借款以解决能源危机影响并推动国家能源转型的紧急法令》（追加）",
+   "title_th": "ขออนุมัติโครงการยกระดับโครงสร้างพื้นฐานอัจฉริยะเพื่อรองรับพลังงานทดแทน พลังงานทางเลือกและส่งเสริมการใช้ยานพาหนะที่เป็นมิตรต่อสิ่งแวดล้อม ภายใต้พระราชกำหนดให้อำนาจกระทรวงการคลังกู้เงินเพื่อแก้ไขปัญหาผลกระทบจากสถานการณ์วิกฤตด้านพลังงานและสร้างการเปลี่ยนผ่านด้านพลังงานของประเทศ พ.ศ. 2569 (เพิ่มเติม)",
+   "summary_zh": "内阁于2569年12月15日会议批准内政部提出的智能基础设施升级项目，用于支持可再生能源、替代能源并促进环保车辆使用，资金依据《2569年授权财政部借款以解决能源危机影响并推动国家能源转型的紧急法令》（追加）安排。内阁要求内政部及相关单位严格控制支出，确保符合目的、法律、规章和相关内阁决议，并制定严密的防腐败措施。同时要求内政部、大都会电力局及相关单位采纳财政部、预算局和法制委员会办公室的意见办理。",
+   "key_points": [
+    "内阁批准内政部提出的智能基础设施升级项目，支持可再生能源与环保车辆。",
+    "项目资金依据2569年能源危机借款紧急法令（追加）安排。",
+    "内政部及相关单位须严格控制支出，符合目的、法律、规章及内阁决议。",
+    "须制定严密的防腐败措施。",
+    "内政部、大都会电力局等须采纳财政部、预算局、法制委员会办公室意见。"
+   ],
+   "org": "内阁 · 内政部 (MOI) · 财政部 (MOF)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI) · 财政部 (MOF)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417027",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417027_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "support",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261215-2569-E9A2C3CC",
@@ -328,6 +439,137 @@
      "party_id": "foreign_company",
      "stance": "neutral",
      "label": "外资企业"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-2569-EA7ADDFA",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "neutral",
+   "title_zh": "关于批准智能电表系统与储能系统开发项目的申请（隶属推动国家能源转型的电力系统基础设施投资开发项目，依据佛历2569年授权财政部借款以解决能源危机影响并推动国家能源转型的紧急法令（增补））",
+   "title_th": "ขออนุมัติโครงการพัฒนาระบบมิเตอร์อัจฉริยะ และระบบกักเก็บพลังงาน (ภายใต้โครงการลงทุนพัฒนาโครงสร้างพื้นฐานระบบไฟฟ้า เพื่อขับเคลื่อนการเปลี่ยนผ่านด้านพลังงานของประเทศ) ภายใต้พระราชกำหนดให้อำนาจกระทรวงการคลังกู้เงินเพื่อแก้ไขปัญหาผลกระทบจากสถานการณ์วิกฤตด้านพลังงานและสร้างการเปลี่ยนผ่านด้านพลังงานของประเทศ พ.ศ. 2569 (เพิ่มเติม)",
+   "summary_zh": "内阁于佛历2569年12月15日会议批准内政部提出的智能电表系统与储能系统开发项目，该项目隶属电力系统基础设施投资开发项目，依据佛历2569年授权财政部借款以解决能源危机影响并推动国家能源转型的紧急法令（增补）。内阁要求内政部及相关单位严格控制支出，确保符合项目目的、法律、规章及相关内阁决议，并制定防腐败措施。内政部、地方电力局、紧急法令借款支出评估委员会及相关单位须一并考虑财政部、预算局和法制委员会办公室的意见。",
+   "key_points": [
+    "内阁批准内政部提出的智能电表系统与储能系统开发项目。",
+    "项目隶属电力系统基础设施投资开发项目，依据佛历2569年紧急法令借款实施。",
+    "内政部及相关单位须严格控制支出，确保符合目的、法律、规章及内阁决议。",
+    "须制定防腐败措施，并考虑财政部、预算局、法制委员会办公室的意见。",
+    "地方电力局、借款支出评估委员会等单位为相关执行与监督方。"
+   ],
+   "org": "内阁 · 内政部 (MOI) · 财政部 (MOF) · 地方电力局 (PEA)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI) · 财政部 (MOF) · 地方电力局 (PEA)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417028",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417028_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-2570",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "visa",
+   "domain_label": "签证居留",
+   "direction": "neutral",
+   "title_zh": "关于新年节庆期间便利民众出行的措施（佛历2570年）",
+   "title_th": "การอำนวยความสะดวกในการเดินทางของประชาชนในช่วงเทศกาลปีใหม่ พ.ศ. 2570",
+   "summary_zh": "内阁会议通过总理提出的新年节庆期间出行便利与安全措施。要求交通部、内政部、公共卫生部、皇家警察总署等相关部门整合协作，管理交通、备足公路、铁路、水路和航空公共交通运力，防范并减少道路事故，并做好紧急救助准备。内政部须督促各府府尹宣传道路安全与「喝酒不开车」，并与府警察协调设置检查站；内政部（防灾减灾厅）须尽快设立中央指挥中心，相关部长每日参会跟踪。",
+   "key_points": [
+    "交通部、内政部、公共卫生部、警察总署等须整合协作保障出行安全",
+    "须备足公路、铁路、水路、航空公共交通运力并防范道路事故",
+    "内政部督促府尹宣传道路安全及「喝酒不开车」，协调府警察设检查站",
+    "内政部防灾减灾厅须尽快设立中央指挥中心，相关部长每日参会跟踪"
+   ],
+   "org": "内阁 · 交通部 (MOT) · 内政部 (MOI) · 公共卫生部 (MOPH) · 皇家警察总署 (RTP)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT) · 内政部 (MOI) · 公共卫生部 (MOPH) · 皇家警察总署 (RTP)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417032",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417032_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "support",
+     "label": "外籍长居个人"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "constrain",
+     "label": "府级与地方政府"
+    },
+    {
+     "id": "traveller",
+     "party_id": "traveller",
+     "stance": "support",
+     "label": "短期入境者"
     }
    ],
    "featured": false
@@ -443,6 +685,124 @@
    "featured": false
   },
   {
+   "uid": "TH-CABX-20261215-27-2569-SOLAR-2569",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "neutral",
+   "title_zh": "关于重新审议2026年10月27日内阁决议的请求（事项：依据《2026年授权财政部借款以解决能源危机影响并推动国家能源转型的紧急法令》的民众太阳能项目）",
+   "title_th": "ขอทบทวนมติคณะรัฐมนตรีเมื่อวันที่ 27 ตุลาคม 2569 (เรื่อง โครงการ Solar ภาคประชาชนภายใต้พระราชกำหนดให้อำนาจกระทรวงการคลังกู้เงินเพื่อแก้ไขปัญหาผลกระทบจากสถานการณ์วิกฤตด้านพลังงานและสร้างการเปลี่ยนผ่านด้านพลังงานของประเทศ พ.ศ. 2569)",
+   "summary_zh": "内阁于2026年12月15日审议内政部提出的重新审议请求，批准内政部所提方案，并要求内政部及相关单位严格按照目的、法律、规章和相关内阁决议控制资金使用，同时制定严密的防腐败措施。内政部、紧急法令借款支出评估委员会及相关单位须采纳财政部、预算局、国家经济与社会发展委员会办公室和借款支出筛选委员会的意见，在各自职责范围内继续办理。",
+   "key_points": [
+    "内阁批准内政部提出的重新审议请求，涉及紧急法令下的民众太阳能项目。",
+    "内政部及相关单位须严格按目的、法律、规章和内阁决议控制资金使用。",
+    "须制定严密的防腐败措施。",
+    "内政部、借款支出评估委员会等须采纳财政部、预算局、国家经济与社会发展委员会办公室及借款支出筛选委员会的意见。"
+   ],
+   "org": "内阁 · 内政部 (MOI) · 财政部 (MOF)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI) · 财政部 (MOF)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417015",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417015_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-48827C9FF3",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "visa",
+   "domain_label": "签证居留",
+   "direction": "loose",
+   "title_zh": "延长对持日本护照或替代护照证件者以短期商务联系为目的临时入境泰国的免签停留期限（特别及临时措施）",
+   "title_th": "การขยายระยะเวลาการยกเว้นการตรวจลงตราให้แก่ผู้ถือหนังสือเดินทางหรือเอกสารใช้แทนหนังสือเดินทางสัญชาติญี่ปุ่นซึ่งเข้ามาในราชอาณาจักรเป็นการชั่วคราวเพื่อการติดต่อธุรกิจระยะสั้นเป็นกรณีพิเศษและเป็นการชั่วคราว",
+   "summary_zh": "内阁于2026年12月15日会议批准外交部提议，同意延长对持日本护照或替代护照证件、以短期商务联系为目的临时入境泰国的免签停留期限，并原则批准内政部关于延长相关部令施行期限的公告草案。该公告草案规定此类人员免签入境后可在泰停留不超过30天，属特别及临时措施。内政部须按法律委员会意见修改草案格式后，提交总理和内政部长签署并在皇家公报公布。",
+   "key_points": [
+    "适用对象：持日本护照或替代护照证件、以短期商务联系为目的临时入境者",
+    "免签入境后可在泰停留不超过30天，属特别及临时措施",
+    "内阁原则批准内政部公告草案，须按法律委员会意见修改格式",
+    "由内政部提交总理及内政部长签署后在皇家公报公布"
+   ],
+   "org": "内阁 · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417030",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417030_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "support",
+     "label": "外资投资者"
+    },
+    {
+     "id": "traveller",
+     "party_id": "traveller",
+     "stance": "support",
+     "label": "短期入境者"
+    }
+   ],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261215-4E8C7A5188",
    "issue_id": null,
    "date": "2026-12-15",
@@ -493,6 +853,185 @@
      "party_id": "traveller",
      "stance": "constrain",
      "label": "短期入境者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-5611DBD998",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "visa",
+   "domain_label": "签证居留",
+   "direction": "neutral",
+   "title_zh": "总理府与内政部公告草案:规定每年在泰王国境内取得居留权的外国人人数",
+   "title_th": "ร่างประกาศสำนักนายกรัฐมนตรีและกระทรวงมหาดไทย เรื่อง กำหนดจำนวนคนต่างด้าวซึ่งจะมีถิ่นที่อยู่ในราชอาณาจักร ประจำปี พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月15日会议通过内政部提交的总理府与内政部公告草案,该公告规定每年可在泰王国境内取得居留权的外国人人数。内阁同时要求内政部及相关机构就劳工部与国家安全委员会办公室的意见在各自职责范围内继续处理,并安排签署后送交内阁秘书处刊登公报。草案具体人数与年度尚未确定,待正式公告核对。",
+   "key_points": [
+    "内阁通过规定每年在泰取得居留权外国人人数上限的公告草案",
+    "草案由内政部提出,内政部及相关机构须采纳劳工部与国家安全委员会办公室意见",
+    "公告签署后送交内阁秘书处刊登公报,具体人数与年度待正式公告确认"
+   ],
+   "org": "内阁 · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417020",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417020_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "neutral",
+     "label": "外籍长居个人"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-5EF2FBE395",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "tight",
+   "title_zh": "提升娱乐场所许可与法律执行水平及防范国家工作人员腐败",
+   "title_th": "ยกระดับการอนุญาตและการบังคับใช้กฎหมายเกี่ยวกับสถานบริการและป้องกันการทุจริตของเจ้าหน้าที่รัฐ",
+   "summary_zh": "内阁于2026年12月14日会议知悉关于提升娱乐场所许可与法律执行、防范国家工作人员腐败的指导方针，并责成内政部、公共卫生部及其他相关机构按各自职责权限研究落实，并将执行结果通报国家反腐败委员会办公室。总理府秘书处已将此事通知旅游与体育部长、内政部长、公共卫生部长、法律委员会秘书长、皇家警察总署署长及曼谷市长等相关人员。",
+   "key_points": [
+    "内阁知悉提升娱乐场所许可与执法、防范官员腐败的指导方针。",
+    "责成内政部、公共卫生部及相关机构按职责落实并通报结果。",
+    "执行结果须向国家反腐败委员会办公室报告。",
+    "已通知旅游与体育部、皇家警察总署、曼谷市等相关单位。"
+   ],
+   "org": "内阁 · 内政部 (MOI) · 公共卫生部 (MOPH) · 国家反腐败委员会 (NACC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI) · 公共卫生部 (MOPH) · 国家反腐败委员会 (NACC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417017",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417017_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    },
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "constrain",
+     "label": "外资企业"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-66F4B118FB",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "loose",
+   "title_zh": "关于降低特别开发区内合伙企业与有限公司规费费率的部令草案（佛历……年）",
+   "title_th": "ร่างกฎกระทรวงลดอัตราค่าธรรมเนียมสำหรับห้างหุ้นส่วนและบริษัทจำกัดในพื้นที่เขตพัฒนาพิเศษเฉพาะกิจ พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月15日会议批准商务部提出的部令草案，降低特别开发区内合伙企业与有限公司的规费费率；该草案已经法律委员会办公室审查。内阁要求商务部及相关机构继续办理，并采纳财政部、工业部、预算局及国家经济与社会发展委员会办公室的意见，随后签署并送交内阁秘书处，以便在政府公报上刊登。具体费率与适用范围以最终刊登的部令为准。",
+   "key_points": [
+    "内阁批准降低特别开发区内合伙企业与有限公司的规费费率",
+    "适用对象为特别开发区内的合伙企业与有限公司",
+    "由商务部负责后续签署并送交内阁秘书处刊登公报",
+    "要求商务部等采纳财政部、工业部、预算局及国家经济与社会发展委员会办公室的意见"
+   ],
+   "org": "内阁 · 商务部 (MOC) · 商业发展厅 (DBD)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "商务部 (MOC) · 商业发展厅 (DBD)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417035",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417035_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "support",
+     "label": "外资企业"
+    },
+    {
+     "id": "sme",
+     "party_id": "sme",
+     "stance": "support",
+     "label": "中小企业"
     }
    ],
    "featured": false
@@ -554,6 +1093,128 @@
      "party_id": "foreign_company",
      "stance": "neutral",
      "label": "外资企业"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-7CE0FA2E3A",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "东部经济走廊政策委员会关于国有财产土地或宣布为特别经济促进区的国有土地租赁登记的规程草案",
+   "title_th": "ร่างระเบียบคณะกรรมการนโยบายเขตพัฒนาพิเศษภาคตะวันออก ว่าด้วยการจดทะเบียนการเช่าที่ดินอันเป็นที่ราชพัสดุหรือที่ดินของรัฐที่ประกาศเป็นเขตส่งเสริมเศรษฐกิจพิเศษ พ.ศ. ….",
+   "summary_zh": "内阁于2026年12月14日会议知悉东部经济走廊政策委员会提交的上述规程草案，并同意继续推进。该草案规定国有财产土地或宣布为特别经济促进区的国有土地租赁的登记事项。内阁秘书处已通知财政部、内政部和法律委员会办公室，并要求委员会主席签署后送回秘书处以在公报刊登。",
+   "key_points": [
+    "内阁知悉并同意继续推进该租赁登记规程草案",
+    "适用于国有财产土地或特别经济促进区国有土地的租赁登记",
+    "内阁秘书处已通知财政部、内政部及法律委员会办公室",
+    "签署后送回内阁秘书处以在公报刊登"
+   ],
+   "org": "东部经济走廊办公室 (EEC) · 内阁",
+   "org_label": "相关机关",
+   "org_issuer": "",
+   "org_related": "东部经济走廊办公室 (EEC) · 内阁",
+   "org_shown": "",
+   "org_issuer_ids": [],
+   "doc_no": "417021",
+   "doc_no_label": "文号",
+   "legal_form": "规程/指令 · ระเบียบ 层级",
+   "stability": 2,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417021_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-84ACB47799",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "tax",
+   "domain_label": "税务",
+   "direction": "loose",
+   "title_zh": "根据《税法典》关于降低印花税税率的皇家法令草案（第..号）佛历....年（针对与东部航空城特别经济促进区相关或对其有益的文书行为降低印花税税率）",
+   "title_th": "ร่างพระราชกฤษฎีกาออกตามความในประมวลรัษฎากร ว่าด้วยการลดอัตราอากรแสตมป์ (ฉบับที่ ..) พ.ศ. .... (การลดอัตราอากรแสตมป์สำหรับการกระทำตราสารที่เกี่ยวข้องหรือเป็นประโยชน์แก่เขตส่งเสริมเศรษฐกิจพิเศษ : เมืองการบินภาคตะวันออก)",
+   "summary_zh": "内阁于2026年12月15日批准财政部提出的《税法典》印花税税率下调皇家法令草案的原则，该草案针对与东部航空城特别经济促进区相关或对其有益的文书行为降低印花税税率。内阁要求法律委员会办公室作为紧急事项审查，并责成财政部、东部经济走廊政策委员会办公室及相关机构研究预算局的意见。草案尚未公布施行，具体税率与适用范围待正式文本核对。",
+   "key_points": [
+    "内阁批准降低印花税税率的皇家法令草案原则",
+    "适用对象为与东部航空城特别经济促进区相关或对其有益的文书行为",
+    "草案送法律委员会办公室紧急审查，尚未生效",
+    "财政部与东部经济走廊政策委员会办公室须研究预算局意见"
+   ],
+   "org": "内阁 · 财政部 (MOF) · 东部经济走廊办公室 (EEC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF) · 东部经济走廊办公室 (EEC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417018",
+   "doc_no_label": "文号",
+   "legal_form": "皇家法令 · พ.ร.ฎ. 层级",
+   "stability": 4,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417018_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "support",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "support",
+     "label": "外资投资者"
     }
    ],
    "featured": false
@@ -621,6 +1282,130 @@
    "featured": false
   },
   {
+   "uid": "TH-CABX-20261215-AB0114AA18",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "tax",
+   "domain_label": "税务",
+   "direction": "neutral",
+   "title_zh": "部令草案:规定消费税税率表(第..号)佛历....年,以规定饮料类商品中膳食补充剂产品的消费税税率",
+   "title_th": "ร่างกฎกระทรวงกำหนดพิกัดอัตราภาษีสรรพสามิต (ฉบับที่ ..) พ.ศ. .... เพื่อกำหนดพิกัดอัตราภาษีสรรพสามิตสินค้าเครื่องดื่มประเภทผลิตภัณฑ์เสริมอาหาร",
+   "summary_zh": "内阁于2026年12月15日会议批准财政部提出的部令草案原则,该草案为饮料类商品中的膳食补充剂产品规定消费税税率表。内阁同时要求将草案送交法律委员会办公室审查后继续办理,并让财政部吸收预算办公室及国家经济与社会发展委员会办公室的意见。具体税率与生效日期在正文中未载明。",
+   "key_points": [
+    "内阁批准财政部提出的消费税税率表部令草案原则",
+    "草案针对饮料类商品中的膳食补充剂产品设定消费税税率",
+    "草案须送法律委员会办公室审查后再继续办理",
+    "财政部须吸收预算办公室与国家经济与社会发展委员会办公室意见"
+   ],
+   "org": "内阁 · 财政部 (MOF) · 消费税厅 (EXCISE)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF) · 消费税厅 (EXCISE)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417024",
+   "doc_no_label": "文号",
+   "legal_form": "部令 · กฎ 层级",
+   "stability": 3,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417024_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    },
+    {
+     "id": "importer",
+     "party_id": "importer",
+     "stance": "neutral",
+     "label": "进口商与经销商"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-BCE4E445CF",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "loose",
+   "title_zh": "关于支持国防工业",
+   "title_th": "การสนับสนุนอุตสาหกรรมป้องกันประเทศ",
+   "summary_zh": "内阁会议审议并通过总理提出的支持国防工业的提案。国防工业被列为泰国目标产业（S-Curve 11）之一，政府将全力支持该产业，并推动其发展、延伸和提升至国际认可水平。内阁责成国防部、各军种、皇家警察总署及其他需使用武器装备的机关，优先采购符合标准的国产武器装备；同时责成国防部与高等教育、科学、研究与创新部支持该产业经营者的研发。",
+   "key_points": [
+    "国防工业被列为泰国目标产业（S-Curve 11）之一",
+    "国防部、各军种、警察总署等须优先采购符合标准的国产武器装备",
+    "国防部与高等教育、科学、研究与创新部须支持该产业经营者研发",
+    "政府支持该产业发展并提升至国际认可水平"
+   ],
+   "org": "内阁 · 国防部 (MOD) · 高等教育、科学、研究与创新部 (MHESI) · 皇家警察总署 (RTP)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "国防部 (MOD) · 高等教育、科学、研究与创新部 (MHESI) · 皇家警察总署 (RTP)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417025",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417025_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "support",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "support",
+     "label": "外资投资者"
+    }
+   ],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261215-D0E871EAD4",
    "issue_id": null,
    "date": "2026-12-15",
@@ -671,6 +1456,67 @@
      "party_id": "consumer",
      "stance": "neutral",
      "label": "消费者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-D69EC3C7E5",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "visa",
+   "domain_label": "签证居留",
+   "direction": "neutral",
+   "title_zh": "关于防止警察局内酷刑及不当待遇建议的内阁决议",
+   "title_th": "ข้อเสนอแนะกรณีการป้องกันการทรมานและการปฏิบัติที่ไม่เหมาะสมในสถานีตำรวจ",
+   "summary_zh": "内阁于2026年12月15日决议，知悉国家人权委员会提出的关于防止警察局内酷刑及不当待遇的建议。内阁指定皇家警察总署为主责机关，与内政部、预算局、政府人力资源目标与政策委员会、地方行政组织分权委员会及相关单位共同研究该建议的可行性与适当性。皇家警察总署须在收到内阁秘书处通知之日起30日内，将整体审议或执行结果汇总报送内阁秘书处，以便提交内阁。",
+   "key_points": [
+    "内阁知悉国家人权委员会关于防止警察局内酷刑及不当待遇的建议。",
+    "皇家警察总署为主责机关，会同内政部、预算局等研究建议的可行性。",
+    "皇家警察总署须在收到通知起30日内向内阁秘书处报送整体审议或执行结果。"
+   ],
+   "org": "内阁 · 皇家警察总署 (RTP) · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "皇家警察总署 (RTP) · 内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417019",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417019_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "neutral",
+     "label": "外籍长居个人"
+    },
+    {
+     "id": "traveller",
+     "party_id": "traveller",
+     "stance": "neutral",
+     "label": "短期入境者"
     }
    ],
    "featured": false
@@ -793,6 +1639,69 @@
      "party_id": "foreign_investor",
      "stance": "neutral",
      "label": "外资投资者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-WTO-2569-2571",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "customs",
+   "domain_label": "海关贸易",
+   "direction": "neutral",
+   "title_zh": "根据世界贸易组织（WTO）协定承诺开放农产品市场 2026—2028年",
+   "title_th": "การเปิดตลาดสินค้าเกษตรตามพันธกรณีความตกลงองค์การการค้าโลก (WTO) ปี 2569 - 2571",
+   "summary_zh": "内阁于2026年12月15日会议通过农业与合作社政策与规划委员会提出的《根据WTO协定承诺开放农产品市场2026—2028年》方案。内阁要求该委员会、大蒜/红葱/洋葱/马铃薯生产与市场管理小组委员会、农业与合作社部及相关单位，一并考虑财政部、外交部、预算局的意见后执行。文件未列明具体开放品种、配额或税率。",
+   "key_points": [
+    "内阁通过WTO承诺下2026—2028年农产品市场开放方案",
+    "由农业与合作社政策与规划委员会负责推进",
+    "大蒜、红葱、洋葱、马铃薯生产与市场管理小组委员会参与执行",
+    "农业与合作社部及相关单位须采纳财政部、外交部、预算局意见",
+    "文件未列明具体品种、配额或税率，需查附件"
+   ],
+   "org": "内阁 · 农业与合作社部 (MOAC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "农业与合作社部 (MOAC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417022",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417022_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    },
+    {
+     "id": "importer",
+     "party_id": "importer",
+     "stance": "neutral",
+     "label": "进口商与经销商"
     }
    ],
    "featured": false
