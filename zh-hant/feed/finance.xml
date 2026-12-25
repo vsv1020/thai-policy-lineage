@@ -5,8 +5,16 @@
   <link href="https://www.thaipolicy.com/zh-hant/feed/finance.xml" rel="self"/>
   <link href="https://www.thaipolicy.com/zh-hant/p/topic/finance.html"/>
   <id>https://www.thaipolicy.com/zh-hant/feed/finance.xml</id>
-  <updated>2026-12-15T00:00:00+07:00</updated>
+  <updated>2026-12-22T00:00:00+07:00</updated>
   <author><name>政策脈絡 · 泰國</name></author>
+  <entry>
+    <title>佛曆2571年度（2028年）財政年度支出預算額度</title>
+    <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20261222-2571.html"/>
+    <id>https://www.thaipolicy.com/zh-hant/p/th-cabx-20261222-2571.html</id>
+    <updated>2026-12-22T00:00:00+07:00</updated>
+    <category term="金融外匯"/>
+    <summary>內閣會議於佛曆2569年12月22日（2026年12月22日）審議並同意預算局提出的佛曆2571年度支出預算額度方案，並指示預算局及相關單位按總理和審議會議的指示執行，同時吸收國家經濟與社會發展委員會的意見。預算局自內閣決議之日起解除該文件的保密等級。具體預算金額在抽取文本中未顯示。</summary>
+  </entry>
   <entry>
     <title>內閣關於參議院經濟、金融與財政委員會《通過提交〈證券與證券交易所法（第..號）佛曆....年〉草案增強泰國資本市場信心》研究報告審議結果的決定</title>
     <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20261215-f162f396f6.html"/>
@@ -398,13 +406,5 @@
     <updated>2026-09-01T00:00:00+07:00</updated>
     <category term="金融外匯"/>
     <summary>內閣於2026年9月1日會議決議知悉眾議院協調委員會2026年8月31日會議結果,該結果建議將4份法律草案提交眾議院列為緊急議題審議,包括證券與證券交易所法草案、期貨合約法草案、資本市場交易信託法草案,以及數字資產經營緊急法令佛曆2561年修正草案。內閣秘書處已將上述4份草案送交眾議院,供其作為緊急議題繼續審議。</summary>
-  </entry>
-  <entry>
-    <title>關於《2026年授予財政部借款權力以解決能源危機影響並推動國家能源轉型的緊急法令》的憲法法院第8/2569號裁決結果通報</title>
-    <link href="https://www.thaipolicy.com/zh-hant/p/th-cabx-20260825-8-2569-2569.html"/>
-    <id>https://www.thaipolicy.com/zh-hant/p/th-cabx-20260825-8-2569-2569.html</id>
-    <updated>2026-08-25T00:00:00+07:00</updated>
-    <category term="金融外匯"/>
-    <summary>內閣秘書處向眾議院秘書長通報憲法法院第8/2569號裁決結果,該裁決涉及《2026年授予財政部借款權力以解決能源危機影響並推動國家能源轉型的緊急法令》。內閣秘書處已將上述裁決提交內閣,內閣於2026年8月25日知悉。本文件為通報知悉性質。</summary>
   </entry>
 </feed>

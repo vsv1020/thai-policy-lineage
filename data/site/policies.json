@@ -1,21 +1,21 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-24T07:08:36+07:00",
+ "updated_at": "2026-12-25T07:08:08+07:00",
  "stats": {
-  "total": 2729,
+  "total": 2735,
   "research": 0,
   "demo": 0,
-  "with_points": 2665,
+  "with_points": 2671,
   "date_from": "2023-06-02",
-  "date_to": "2026-12-15",
+  "date_to": "2026-12-22",
   "gazette_to": "2026-04-22",
   "agency_n": 124,
   "by_domain": [
    {
     "id": "biz",
     "zh": "公司投资",
-    "n": 832
+    "n": 835
    },
    {
     "id": "land",
@@ -25,12 +25,12 @@
    {
     "id": "customs",
     "zh": "海关贸易",
-    "n": 282
+    "n": 284
    },
    {
     "id": "finance",
     "zh": "金融外汇",
-    "n": 281
+    "n": 282
    },
    {
     "id": "health",
@@ -69,7 +69,7 @@
    "domain": "biz",
    "label": "公司投资",
    "score": 0.03,
-   "n": 119,
+   "n": 122,
    "direction": "neutral"
   },
   {
@@ -82,8 +82,8 @@
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.37,
-   "n": 47,
+   "score": 0.36,
+   "n": 48,
    "direction": "loose"
   },
   {
@@ -96,8 +96,8 @@
   {
    "domain": "customs",
    "label": "海关贸易",
-   "score": -0.29,
-   "n": 27,
+   "score": -0.28,
+   "n": 29,
    "direction": "tight"
   },
   {
@@ -152,6 +152,291 @@
  ],
  "policies": [
   {
+   "uid": "TH-CABX-20261222-2570-16439124",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "customs",
+   "domain_label": "海关贸易",
+   "direction": "neutral",
+   "title_zh": "商务部公告草案:关于根据东盟自由贸易区协定在2560年(佛历)进口用作饲料原料的玉米",
+   "title_th": "ร่างประกาศกระทรวงพาณิชย์ เรื่อง การนำข้าวโพดที่ใช้เป็นวัตถุดิบอาหารสัตว์เข้ามาในราชอาณาจักรตามความตกลงภายใต้เขตการค้าเสรีอาเซียน สำหรับปี 2570 พ.ศ. ....",
+   "summary_zh": "内阁于2560年12月22日批准商务部提交的公告草案,规定根据东盟自由贸易区协定进口用作饲料原料的玉米事宜,适用年度为2560年。内阁要求商务部在公告中注明内阁决议日期,随后签署并送交内阁秘书处刊登公报。具体进口条件、数量与期限以公告原文为准。",
+   "key_points": [
+    "内阁批准商务部关于东盟自贸区项下饲料玉米进口的公告草案",
+    "适用年度为2560年(佛历)",
+    "商务部须在公告中注明内阁决议日期后签署并刊登公报"
+   ],
+   "org": "内阁 · 商务部 (MOC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "商务部 (MOC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417045",
+   "doc_no_label": "文号",
+   "legal_form": "公告 · ประกาศ 层级",
+   "stability": 2,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417045_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "importer",
+     "party_id": "importer",
+     "stance": "neutral",
+     "label": "进口商与经销商"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261222-2570-BBDEA09A",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "customs",
+   "domain_label": "海关贸易",
+   "direction": "neutral",
+   "title_zh": "2560年饲料玉米及替代原料进口措施",
+   "title_th": "มาตรการนำเข้าสินค้าข้าวโพดเลี้ยงสัตว์และวัตถุดิบทดแทน ปี 2570",
+   "summary_zh": "内阁于2560年12月22日会议通过饲料玉米及替代原料进口措施：批准在世界贸易组织框架下对饲料玉米实行配额内进口管理，并批准用于生产动物饲料的小麦进口措施；同时知悉东盟自由贸易协定框架下的饲料玉米进口措施（由饲料玉米政策与管理委员会2560年11月20日第3/2560次会议决议确定）。内阁要求饲料玉米政策与管理委员会及相关机构结合财政部、商务部、预算局的意见及国家经济与社会发展委员会办公室的建议，在各自职责范围内继续办理。",
+   "key_points": [
+    "批准WTO框架下饲料玉米配额内进口管理措施",
+    "批准用于生产动物饲料的小麦进口措施",
+    "知悉东盟自贸协定框架下的饲料玉米进口措施",
+    "要求饲料玉米政策与管理委员会等按财政部、商务部、预算局意见办理"
+   ],
+   "org": "内阁 · 商务部 (MOC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "商务部 (MOC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417047",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417047_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "importer",
+     "party_id": "importer",
+     "stance": "constrain",
+     "label": "进口商与经销商"
+    },
+    {
+     "id": "thai_employer",
+     "party_id": "thai_employer",
+     "stance": "neutral",
+     "label": "本地雇主"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261222-2571",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "neutral",
+   "title_zh": "佛历2571年度（2028年）财政年度支出预算额度",
+   "title_th": "วงเงินงบประมาณรายจ่ายประจำปีงบประมาณ พ.ศ. 2571",
+   "summary_zh": "内阁会议于佛历2569年12月22日（2026年12月22日）审议并同意预算局提出的佛历2571年度支出预算额度方案，并指示预算局及相关单位按总理和审议会议的指示执行，同时吸收国家经济与社会发展委员会的意见。预算局自内阁决议之日起解除该文件的保密等级。具体预算金额在抽取文本中未显示。",
+   "key_points": [
+    "内阁同意预算局提出的佛历2571年度支出预算额度方案",
+    "预算局及相关单位须按总理和审议会议的指示执行",
+    "须吸收国家经济与社会发展委员会的意见办理",
+    "预算局自内阁决议之日起解除该文件保密等级"
+   ],
+   "org": "内阁 · 总理府 (OPM)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "总理府 (OPM)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417055",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417055_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261222-468B04B635",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "tight",
+   "title_zh": "解决污染与电子垃圾问题",
+   "title_th": "การแก้ไขปัญหามลพิษและขยะอิเล็กทรอนิกส์",
+   "summary_zh": "内阁会议通过总理提出的方案，要求内政部督促各府府尹统筹整合本府污染与电子垃圾治理，依法查处违法行为，并防止电子垃圾在府际转移。同时要求工业部会同自然资源与环境部、内政部、农业与合作社部、商务部等相关部门，审查现行法律、法规和机制中的限制与漏洞，必要时尽快修订或制定新法。",
+   "key_points": [
+    "内政部督促各府府尹统筹本府污染与电子垃圾治理，依法查处违法行为",
+    "不得让电子垃圾在府际转移，避免给其他地区造成问题",
+    "工业部牵头会同自然资源与环境部、内政部、农业与合作社部、商务部等审查法规漏洞",
+    "如现行法律存在障碍，须尽快修订或制定新法",
+    "相关部委已获通知，按内阁决议执行"
+   ],
+   "org": "内阁 · 内政部 (MOI) · 工业部 (MOI-IND) · 自然资源与环境部 (MNRE) · 农业与合作社部 (MOAC) · 商务部 (MOC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI) · 工业部 (MOI-IND) · 自然资源与环境部 (MNRE) · 农业与合作社部 (MOAC) · 商务部 (MOC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417057",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417057_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "constrain",
+     "label": "外资企业"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "constrain",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261222-6D1DEE3608",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "泰国能源部与缅甸联邦共和国电力与能源部能源合作谅解备忘录草案",
+   "title_th": "ร่างบันทึกความเข้าใจระหว่างกระทรวงพลังงานแห่งราชอาณาจักรไทยและกระทรวงไฟฟ้าและพลังงานแห่งสาธารณรัฐแห่งสหภาพเมียนมาว่าด้วยความร่วมมือด้านพลังงาน",
+   "summary_zh": "内阁于2026年12月22日会议审议并批准能源部提交的泰国能源部与缅甸电力与能源部能源合作谅解备忘录草案。若日后需对草案作不影响实质内容、不违背内阁批准原则的修改，可由能源部自行办理，事后向内阁报告并说明理由、必要性与泰国所获利益。能源部及相关机构须一并考虑外交部、高等教育科研创新部、自然资源与环境部、商务部、预算局和国家经济与社会发展委员会的意见。",
+   "key_points": [
+    "内阁批准泰缅能源合作谅解备忘录草案。",
+    "不影响实质内容的修改可由能源部自行办理，事后报内阁。",
+    "修改须说明理由、必要性与泰国所获利益。",
+    "能源部须考虑自然资源与环境部、商务部、预算局意见。"
+   ],
+   "org": "内阁 · 能源部 (MOEN)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "能源部 (MOEN)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417046",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417046_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261215-05CA0B52E3",
    "issue_id": null,
    "date": "2026-12-15",
@@ -205,7 +490,7 @@
      "label": "府级与地方政府"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261215-1-2569",
@@ -253,7 +538,7 @@
     "doc_no": "high"
    },
    "parties": [],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261215-2569",
@@ -736,6 +1021,68 @@
      "party_id": "local_government",
      "stance": "neutral",
      "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261215-4",
+   "issue_id": null,
+   "date": "2026-12-15",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "loose",
+   "title_zh": "设立4个特别经济促进区",
+   "title_th": "การจัดตั้งเขตส่งเสริมเศรษฐกิจพิเศษ จำนวน 4 แห่ง",
+   "summary_zh": "内阁会议于2026年12月14日知悉东部经济走廊政策委员会提出的设立4个特别经济促进区事项。该事项此前经东部经济走廊政策委员会2026年10月26日第3/2569次会议决议通过,后续将由该委员会在皇家公报上发布设立公告。内阁秘书处已将此事通知相关部委及机构。",
+   "key_points": [
+    "内阁知悉东部经济走廊政策委员会提出的设立4个特别经济促进区事项",
+    "该事项经东部经济走廊政策委员会2026年10月26日第3/2569次会议决议通过",
+    "后续由该委员会在皇家公报发布设立公告",
+    "内阁秘书处已通知相关部委及机构"
+   ],
+   "org": "内阁 · 东部经济走廊办公室 (EEC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "东部经济走廊办公室 (EEC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417044",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417044_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-15",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "support",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "support",
+     "label": "外资投资者"
     }
    ],
    "featured": false
