@@ -1,19 +1,19 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
- "n": 2735,
+ "n": 2740,
  "kpis": {
-  "total": 2735,
+  "total": 2740,
   "avg_stability": 1.93,
   "binding_pct": 17.7,
   "in_force_pct": 3.9,
   "high_tier_pct": 11.4,
-  "tight": 551,
-  "loose": 700
+  "tight": 552,
+  "loose": 702
  },
  "insights": [
-  "库内 2735 条政策中,决议 / 指引层级最多(占 45.4%);可诉、强制力较强的占 17.7%,现行有效的占 3.9%。",
+  "库内 2740 条政策中,决议 / 指引层级最多(占 45.4%);可诉、强制力较强的占 17.7%,现行有效的占 3.9%。",
   "「医疗」的政策层级最高(平均稳定性 2.64),多以内阁决议出台;「教育」最低(平均 1.08),以内阁决议为主,规则更容易调整。",
-  "方向上,收紧 551 条、放宽 700 条,整体偏放宽。",
+  "方向上,收紧 552 条、放宽 702 条,整体偏放宽。",
   "与 2025Q1–2025Q4 相比,2026Q1–2026Q4 新出台政策的平均层级上升了 0.5(稳定性 1–5),规则更趋向以高层级立法固定。"
  ],
  "legal_forms": [
@@ -54,8 +54,8 @@
    "zh": "公告",
    "stability": 2,
    "justiciable": false,
-   "n": 866,
-   "pct": 31.7
+   "n": 867,
+   "pct": 31.6
   },
   {
    "id": "rabiap",
@@ -78,7 +78,7 @@
    "zh": "内阁决议",
    "stability": 1,
    "justiciable": false,
-   "n": 1219,
+   "n": 1223,
    "pct": 44.6
   }
  ],
@@ -104,13 +104,13 @@
   {
    "stability": 2,
    "label": "公告 / 规程",
-   "n": 1009,
+   "n": 1010,
    "pct": 36.9
   },
   {
    "stability": 1,
    "label": "决议 / 指引",
-   "n": 1241,
+   "n": 1245,
    "pct": 45.4
   }
  ],
@@ -119,21 +119,21 @@
    "id": "supply",
    "zh": "供给型",
    "desc": "政府直接投入",
-   "n": 979,
+   "n": 981,
    "pct": 35.8
   },
   {
    "id": "environment",
    "zh": "环境型",
    "desc": "规则与激励塑造环境",
-   "n": 1685,
+   "n": 1688,
    "pct": 61.6
   },
   {
    "id": "demand",
    "zh": "需求型",
    "desc": "直接拉动市场",
-   "n": 520,
+   "n": 521,
    "pct": 19.0
   }
  ],
@@ -141,22 +141,22 @@
   {
    "zh": "标准与准入管制",
    "class": "环境型",
-   "n": 1262
+   "n": 1263
   },
   {
    "zh": "公共服务与系统供给",
    "class": "供给型",
-   "n": 693
+   "n": 695
   },
   {
    "zh": "执法、排查与处罚",
    "class": "环境型",
-   "n": 369
+   "n": 370
   },
   {
    "zh": "申报、备案与披露",
    "class": "环境型",
-   "n": 329
+   "n": 330
   },
   {
    "zh": "资金与预算投入",
@@ -176,7 +176,7 @@
   {
    "zh": "补贴与价格优惠",
    "class": "需求型",
-   "n": 168
+   "n": 169
   }
  ],
  "statuses": [
@@ -196,7 +196,7 @@
    "id": "gazetted",
    "zh": "已刊公报",
    "n": 1020,
-   "pct": 37.3
+   "pct": 37.2
   },
   {
    "id": "in_force",
@@ -225,7 +225,7 @@
   {
    "id": "resolved",
    "zh": "内阁已作出决议",
-   "n": 1591,
+   "n": 1596,
    "pct": 58.2
   },
   {
@@ -321,14 +321,14 @@
     261,
     37,
     17,
-    416
+    418
    ],
    [
     92,
     0,
     18,
     28,
-    192,
+    193,
     53,
     1,
     179
@@ -351,7 +351,7 @@
     54,
     1,
     1,
-    201
+    202
    ],
    [
     72,
@@ -381,7 +381,7 @@
     39,
     2,
     0,
-    65
+    66
    ],
    [
     3,
@@ -419,23 +419,23 @@
   {
    "id": "biz",
    "zh": "公司投资",
-   "n": 835,
+   "n": 837,
    "avg_stability": 1.72,
-   "binding_pct": 12.5,
+   "binding_pct": 12.4,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 49.8,
+   "dominant_form_pct": 49.9,
    "dominant_class": "环境型",
    "tight": 144,
-   "loose": 220
+   "loose": 221
   },
   {
    "id": "land",
    "zh": "房产土地",
-   "n": 563,
+   "n": 564,
    "avg_stability": 2.28,
    "binding_pct": 24.5,
    "dominant_form": "公告",
-   "dominant_form_pct": 34.1,
+   "dominant_form_pct": 34.2,
    "dominant_class": "环境型",
    "tight": 135,
    "loose": 128
@@ -455,14 +455,14 @@
   {
    "id": "finance",
    "zh": "金融外汇",
-   "n": 282,
+   "n": 283,
    "avg_stability": 1.5,
-   "binding_pct": 8.9,
+   "binding_pct": 8.8,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 71.3,
+   "dominant_form_pct": 71.4,
    "dominant_class": "供给型",
    "tight": 25,
-   "loose": 84
+   "loose": 85
   },
   {
    "id": "health",
@@ -491,13 +491,13 @@
   {
    "id": "labor",
    "zh": "劳工用工",
-   "n": 143,
-   "avg_stability": 2.0,
-   "binding_pct": 25.9,
+   "n": 144,
+   "avg_stability": 1.99,
+   "binding_pct": 25.7,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 45.5,
+   "dominant_form_pct": 45.8,
    "dominant_class": "环境型",
-   "tight": 10,
+   "tight": 11,
    "loose": 37
   },
   {
@@ -624,14 +624,14 @@
   },
   {
    "quarter": "2026Q4",
-   "n": 255,
-   "avg_stability": 1.68,
+   "n": 260,
+   "avg_stability": 1.67,
    "tiers": {
     "法律": 10,
     "皇家法令": 16,
     "部令": 26,
-    "公告 / 规程": 33,
-    "决议 / 指引": 170
+    "公告 / 规程": 34,
+    "决议 / 指引": 174
    }
   }
  ]

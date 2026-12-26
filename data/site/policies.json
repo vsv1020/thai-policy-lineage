@@ -1,12 +1,12 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-25T07:08:08+07:00",
+ "updated_at": "2026-12-26T07:08:13+07:00",
  "stats": {
-  "total": 2735,
+  "total": 2740,
   "research": 0,
   "demo": 0,
-  "with_points": 2671,
+  "with_points": 2676,
   "date_from": "2023-06-02",
   "date_to": "2026-12-22",
   "gazette_to": "2026-04-22",
@@ -15,12 +15,12 @@
    {
     "id": "biz",
     "zh": "公司投资",
-    "n": 835
+    "n": 837
    },
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 563
+    "n": 564
    },
    {
     "id": "customs",
@@ -30,7 +30,7 @@
    {
     "id": "finance",
     "zh": "金融外汇",
-    "n": 282
+    "n": 283
    },
    {
     "id": "health",
@@ -45,7 +45,7 @@
    {
     "id": "labor",
     "zh": "劳工用工",
-    "n": 143
+    "n": 144
    },
    {
     "id": "digital",
@@ -68,22 +68,22 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.03,
-   "n": 122,
+   "score": 0.05,
+   "n": 125,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
    "score": -0.02,
-   "n": 54,
+   "n": 55,
    "direction": "neutral"
   },
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.36,
-   "n": 48,
+   "score": 0.38,
+   "n": 49,
    "direction": "loose"
   },
   {
@@ -110,9 +110,9 @@
   {
    "domain": "labor",
    "label": "劳工用工",
-   "score": 0.24,
-   "n": 16,
-   "direction": "loose"
+   "score": 0.15,
+   "n": 17,
+   "direction": "neutral"
   },
   {
    "domain": "digital",
@@ -151,6 +151,136 @@
   }
  ],
  "policies": [
+  {
+   "uid": "TH-CABX-20261222-2556",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "内政部公告草案：修订佛历2556年佛统府总体城市规划实施部令",
+   "title_th": "ร่างประกาศกระทรวงมหาดไทย เรื่อง แก้ไขเพิ่มเติมกฎกระทรวงให้ใช้บังคับผังเมืองรวมจังหวัดนครปฐม พ.ศ. 2556 พ.ศ. ....",
+   "summary_zh": "内阁于佛历2568年12月22日会议通过内政部提交的公告草案，修订佛历2556年佛统府总体城市规划实施部令。内阁同时要求内政部采纳交通部、自然资源与环境部及国家水资源办公室的意见继续办理，并请内政部签署后连同电子数据送交内阁秘书处，以便在皇家公报上刊登。",
+   "key_points": [
+    "内阁通过内政部提交的佛统府总体城市规划实施部令修订草案",
+    "要求内政部采纳交通部、自然资源与环境部、国家水资源办公室意见",
+    "内政部签署后送内阁秘书处，以便在皇家公报上刊登"
+   ],
+   "org": "内阁 · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417063",
+   "doc_no_label": "文号",
+   "legal_form": "公告 · ประกาศ 层级",
+   "stability": 2,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417063_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261222-2569",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "loose",
+   "title_zh": "关于执行《佛历2569年便利民众许可审批与服务提供法》的落实工作",
+   "title_th": "การดำเนินการตามพระราชบัญญัติการอำนวยความสะดวกในการพิจารณาอนุญาตและการให้บริการแก่ประชาชน พ.ศ. 2569",
+   "summary_zh": "内阁会议审议了总理提出的《便利民众许可审批与服务提供法》执行准备事项，并决议同意。该法自佛历2550年1月5日起施行，要求政府机关明确各环节办理时限、减少不必要审批、采用技术手段办理许可与服务，并仅在必要时行使审批裁量权。内阁要求相关政府部门和国有机构抓紧准备：打通身份证、户籍、商业登记、法人登记、纳税人登记等跨部门数据共享，避免再向民众索取政府已出具的证件或复印件；精简流程并发展网站式数字服务，不必要不新建应用程序；更新面向民众的办事指南；尽快完成各自负责的次级法规制定。",
+   "key_points": [
+    "该法自佛历2550年1月5日起施行，要求明确各环节办理时限并减少不必要审批。",
+    "推动身份证、户籍、商业登记、法人登记、纳税人登记等跨部门数据共享，不再向民众索取政府已出具的证件或复印件。",
+    "精简流程并发展网站式数字服务，不必要不新建应用程序。",
+    "更新面向民众的办事指南，载明步骤、时限和办理渠道。",
+    "各机关须尽快完成其负责的次级法规制定。"
+   ],
+   "org": "内阁 · 总理府 (OPM) · 总理",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "总理府 (OPM) · 总理",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417061",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417061_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    },
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "support",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "support",
+     "label": "外籍长居个人"
+    }
+   ],
+   "featured": true
+  },
   {
    "uid": "TH-CABX-20261222-2570-16439124",
    "issue_id": null,
@@ -204,7 +334,7 @@
      "label": "进口商与经销商"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261222-2570-BBDEA09A",
@@ -266,7 +396,7 @@
      "label": "本地雇主"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261222-2571",
@@ -388,6 +518,61 @@
    "featured": false
   },
   {
+   "uid": "TH-CABX-20261222-4EADCFEEDD",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "关于对监察专员办公室「综合消费者保护与救济措施」建议的审议结果及总体意见的总结报告",
+   "title_th": "รายงานสรุปผลการพิจารณาและความเห็นในภาพรวมต่อข้อเสนอแนะของผู้ตรวจการแผ่นดิน เรื่อง แนวทางการคุ้มครองและมาตรการเยียวยาผู้บริโภคแบบบูรณาการ",
+   "summary_zh": "内阁于2026年12月22日会议知悉总理府（消费者保护委员会办公室）提交的总结报告，该报告汇总了各机关对监察专员办公室关于「综合消费者保护与救济措施」建议的审议结果与总体意见。此前内阁已于2026年5月5日知悉监察专员办公室关于部分国家机关未完整履行宪法第五章国家职责的报告。内阁决议要求将本报告内容告知监察专员办公室。",
+   "key_points": [
+    "内阁知悉总理府（消费者保护委员会办公室）提交的审议结果总结报告",
+    "报告内容为各机关对监察专员办公室消费者保护与救济建议的总体意见",
+    "内阁决议要求将报告内容告知监察专员办公室"
+   ],
+   "org": "内阁 · 总理府 (OPM)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "总理府 (OPM)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417065",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417065_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    }
+   ],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261222-6D1DEE3608",
    "issue_id": null,
    "date": "2026-12-22",
@@ -434,6 +619,132 @@
     "doc_no": "high"
    },
    "parties": [],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261222-9FAEA0229A",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "labor",
+   "domain_label": "劳工用工",
+   "direction": "tight",
+   "title_zh": "打击跨国人口贩运",
+   "title_th": "การปราบปรามการค้ามนุษย์ข้ามชาติ",
+   "summary_zh": "内阁会议就甲米府某岛发现被拘禁的孟加拉国人和罗兴亚人一事，要求内政部（各府府尹）、国防部、社会发展与人类安全部、劳工部、皇家警察总署、司法部（特别案件调查厅）、国内安全行动指挥部等机构密切协作，严厉打击跨国人口贩运网络，并深入追查幕后支持者。同时要求反洗钱办公室联合相关机构追查涉案资金与资产，切断犯罪团伙的资金链；外交部与来源国政府协调，在保障受害者安全和人道原则下安排遣返或提供其他救助。",
+   "key_points": [
+    "内政部（各府府尹）、国防部、社会发展与人类安全部、劳工部、警察总署、司法部（特别案件调查厅）等须协同打击跨国人口贩运网络。",
+    "要求深入侦查、追查并扩大案件，追至幕后支持者与主使者。",
+    "反洗钱办公室须联合相关机构追查涉案人员资金与资产，依法切断资金链。",
+    "外交部须与来源国政府协调，在保障受害者安全与人道原则下安排遣返或救助。",
+    "须对受害者提供适当救助、照顾与保护，并符合人权原则。"
+   ],
+   "org": "内阁 · 内政部 (MOI) · 国防部 (MOD) · 社会发展与人类安全部 (MSDHS) · 劳工部 (MOL) · 皇家警察总署 (RTP) · 司法部 (MOJ) · 反洗钱办公室 (AMLO)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI) · 国防部 (MOD) · 社会发展与人类安全部 (MSDHS) · 劳工部 (MOL) · 皇家警察总署 (RTP) · 司法部 (MOJ) · 反洗钱办公室 (AMLO)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417068",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417068_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "support",
+     "label": "外籍长居个人"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "constrain",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261222-PORTFOLIO-GUARANTEE-SCHEME-11",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "loose",
+   "title_zh": "延长第11期贷款组合担保计划（Portfolio Guarantee Scheme）期限",
+   "title_th": "การขยายระยะเวลาโครงการค้ำประกันสินเชื่อ Portfolio Guarantee Scheme ระยะที่ 11",
+   "summary_zh": "内阁于2026年12月22日会议批准财政部提出的延长第11期贷款组合担保计划（Portfolio Guarantee Scheme）期限的提案，并要求财政部及相关机构一并考虑国家经济与社会发展委员会办公室的意见。预算办公室、国家经济与社会发展委员会办公室和泰国央行已就此提交意见供内阁审议。具体延长期限及条件以财政部提案为准，本文件未载明。",
+   "key_points": [
+    "内阁批准延长第11期贷款组合担保计划期限，由财政部提出。",
+    "预算办公室、国家经济与社会发展委员会办公室、泰国央行已提交意见。",
+    "财政部及相关机构须考虑国家经济与社会发展委员会办公室的意见。",
+    "已通知商务部、工业部、中小企业促进办公室、国家审计署、泰国央行及小工业信贷公司等。",
+    "具体延长期限与担保条件未在本文件中列明。"
+   ],
+   "org": "内阁 · 财政部 (MOF) · 泰国央行 (BOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF) · 泰国央行 (BOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417058",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417058_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "sme",
+     "party_id": "sme",
+     "stance": "support",
+     "label": "中小企业"
+    }
+   ],
    "featured": false
   },
   {
