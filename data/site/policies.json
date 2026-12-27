@@ -1,7 +1,7 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-26T07:08:13+07:00",
+ "updated_at": "2026-12-27T07:07:58+07:00",
  "stats": {
   "total": 2740,
   "research": 0,
@@ -75,8 +75,8 @@
   {
    "domain": "land",
    "label": "房产土地",
-   "score": -0.02,
-   "n": 55,
+   "score": -0.04,
+   "n": 54,
    "direction": "neutral"
   },
   {
@@ -108,17 +108,17 @@
    "direction": "neutral"
   },
   {
-   "domain": "labor",
-   "label": "劳工用工",
-   "score": 0.15,
-   "n": 17,
-   "direction": "neutral"
-  },
-  {
    "domain": "digital",
    "label": "数字与数据",
    "score": 0.05,
    "n": 16,
+   "direction": "neutral"
+  },
+  {
+   "domain": "labor",
+   "label": "劳工用工",
+   "score": 0.01,
+   "n": 15,
    "direction": "neutral"
   },
   {
