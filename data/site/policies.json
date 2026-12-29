@@ -1,7 +1,7 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-28T13:58:30+07:00",
+ "updated_at": "2026-12-29T14:25:51+07:00",
  "stats": {
   "total": 2740,
   "research": 0,
@@ -68,22 +68,22 @@
   {
    "domain": "biz",
    "label": "公司投资",
-   "score": 0.05,
-   "n": 125,
+   "score": 0.08,
+   "n": 113,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
    "score": -0.04,
-   "n": 54,
+   "n": 50,
    "direction": "neutral"
   },
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.38,
-   "n": 49,
+   "score": 0.34,
+   "n": 43,
    "direction": "loose"
   },
   {
@@ -96,8 +96,8 @@
   {
    "domain": "customs",
    "label": "海关贸易",
-   "score": -0.28,
-   "n": 29,
+   "score": -0.22,
+   "n": 27,
    "direction": "tight"
   },
   {
@@ -111,14 +111,14 @@
    "domain": "digital",
    "label": "数字与数据",
    "score": 0.05,
-   "n": 16,
+   "n": 15,
    "direction": "neutral"
   },
   {
    "domain": "labor",
    "label": "劳工用工",
    "score": 0.01,
-   "n": 15,
+   "n": 14,
    "direction": "neutral"
   },
   {
@@ -131,8 +131,8 @@
   {
    "domain": "education",
    "label": "教育",
-   "score": 0.47,
-   "n": 3,
+   "score": 0.35,
+   "n": 2,
    "direction": "loose"
   }
  ],
