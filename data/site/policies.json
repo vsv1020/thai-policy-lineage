@@ -1,12 +1,12 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-29T14:25:51+07:00",
+ "updated_at": "2026-12-30T13:51:14+07:00",
  "stats": {
-  "total": 2740,
+  "total": 2744,
   "research": 0,
   "demo": 0,
-  "with_points": 2676,
+  "with_points": 2680,
   "date_from": "2023-06-02",
   "date_to": "2026-12-22",
   "gazette_to": "2026-04-22",
@@ -15,12 +15,12 @@
    {
     "id": "biz",
     "zh": "公司投资",
-    "n": 837
+    "n": 839
    },
    {
     "id": "land",
     "zh": "房产土地",
-    "n": 564
+    "n": 565
    },
    {
     "id": "customs",
@@ -30,7 +30,7 @@
    {
     "id": "finance",
     "zh": "金融外汇",
-    "n": 283
+    "n": 284
    },
    {
     "id": "health",
@@ -69,28 +69,28 @@
    "domain": "biz",
    "label": "公司投资",
    "score": 0.08,
-   "n": 113,
+   "n": 114,
    "direction": "neutral"
   },
   {
    "domain": "land",
    "label": "房产土地",
    "score": -0.04,
-   "n": 50,
+   "n": 52,
    "direction": "neutral"
   },
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.34,
-   "n": 43,
+   "score": 0.36,
+   "n": 44,
    "direction": "loose"
   },
   {
    "domain": "tax",
    "label": "税务",
-   "score": 0.54,
-   "n": 35,
+   "score": 0.52,
+   "n": 34,
    "direction": "loose"
   },
   {
@@ -104,7 +104,7 @@
    "domain": "health",
    "label": "医疗",
    "score": -0.12,
-   "n": 18,
+   "n": 17,
    "direction": "neutral"
   },
   {
@@ -151,6 +151,68 @@
   }
  ],
  "policies": [
+  {
+   "uid": "TH-CABX-20261222-1",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "关于批准将跨铁路交叉点桥梁建设另列为新合同的内阁决议——泰中政府合作发展区域互联高速铁路系统项目（曼谷—廊开段，第一期曼谷—那空叻差是玛段）",
+   "title_th": "ขออนุมัติก่อสร้างสะพานข้ามจุดตัดทางรถไฟโดยแยกเป็นสัญญาใหม่อีกสัญญา โครงการความร่วมมือระหว่างรัฐบาลแห่งราชอาณาจักรไทยและรัฐบาลแห่งสาธารณรัฐประชาชนจีน ในการพัฒนาระบบรถไฟความเร็วสูงเพื่อเชื่อมโยงภูมิภาค ช่วงกรุงเทพมหานคร - หนองคาย (ระยะที่ 1 ช่วงกรุงเทพมหานคร - นครราชสีมา)",
+   "summary_zh": "内阁于2026年12月22日批准将泰中高速铁路项目（曼谷—廊开段第一期曼谷—那空叻差是玛段）中跨铁路交叉点桥梁的建设另列为一份新合同，预算框架为797.29百万泰铢，从剩余预算框架10,863.47百万泰铢中调剂，该框架属于内阁于2017年7月11日和2020年9月29日批准的179,412.21百万泰铢总额之内。决议要求泰国国家铁路局按财政部和预算局的意见与建议执行费用承担及预算明细调整，并要求交通部和泰国国家铁路局一并考虑财政部、自然资源与环境部、预算局及国家经济与社会发展委员会办公室的意见。",
+   "key_points": [
+    "批准将跨铁路交叉点桥梁建设另列为新合同，预算框架797.29百万泰铢",
+    "费用从剩余预算框架10,863.47百万泰铢中调剂，属179,412.21百万泰铢总额内",
+    "泰国国家铁路局须按财政部和预算局意见执行费用承担与预算明细调整",
+    "交通部和泰国国家铁路局须一并考虑财政部、自然资源与环境部、预算局及国家经济与社会发展委员会办公室的意见"
+   ],
+   "org": "内阁 · 交通部 (MOT) · 泰国国家铁路局 (SRT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT) · 泰国国家铁路局 (SRT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417074",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417074_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": true
+  },
   {
    "uid": "TH-CABX-20261222-2556",
    "issue_id": null,
@@ -279,7 +341,7 @@
      "label": "外籍长居个人"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261222-2570-16439124",
@@ -573,6 +635,69 @@
    "featured": false
   },
   {
+   "uid": "TH-CABX-20261222-5",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "loose",
+   "title_zh": "南部五府（宋卡府、沙敦府、也拉府、那拉提瓦府、北大年府）经营者信贷项目",
+   "title_th": "โครงการสินเชื่อสำหรับผู้ประกอบการในพื้นที่ 5 จังหวัดภาคใต้ (จังหวัดสงขลา จังหวัดสตูล จังหวัดยะลา จังหวัดนราธิวาส และจังหวัดปัตตานี)",
+   "summary_zh": "内阁会议批准财政部提出的南部五府经营者信贷项目，涉及宋卡、沙敦、也拉、那拉提瓦、北大年五府。项目由财政部及政府储蓄银行、农业与农业合作社银行、中小企业发展银行、进出口银行、伊斯兰银行等国有银行及相关机构负责落实，并须吸收商务部、工业部、预算局、国家经济与社会发展委员会办公室、南部边境府行政管理中心及泰国央行的意见。文件自内阁决议之日起解密。",
+   "key_points": [
+    "内阁批准财政部提出的南部五府经营者信贷项目。",
+    "适用地区为宋卡、沙敦、也拉、那拉提瓦、北大年五府。",
+    "由财政部及政府储蓄银行、农业与农业合作社银行、中小企业发展银行、进出口银行、伊斯兰银行等落实。",
+    "相关机构须吸收商务部、工业部、预算局、国家经济与社会发展委员会办公室、南部边境府行政管理中心及泰国央行的意见。",
+    "文件自内阁决议之日起解密。"
+   ],
+   "org": "内阁 · 财政部 (MOF) · 政府储蓄银行 (GSB) · 中小企业促进委员会 · 泰国央行 (BOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF) · 政府储蓄银行 (GSB) · 中小企业促进委员会 · 泰国央行 (BOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417072",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417072_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "sme",
+     "party_id": "sme",
+     "stance": "support",
+     "label": "中小企业"
+    }
+   ],
+   "featured": false
+  },
+  {
    "uid": "TH-CABX-20261222-6D1DEE3608",
    "issue_id": null,
    "date": "2026-12-22",
@@ -679,6 +804,130 @@
      "id": "local_government",
      "party_id": "local_government",
      "stance": "constrain",
+     "label": "府级与地方政府"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261222-A5F87B5545",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "land",
+   "domain_label": "房产土地",
+   "direction": "neutral",
+   "title_zh": "关于规定曼谷市挽帕区挽奥分区、杜斯特区吞纳空猜西分区及挽赐区挽赐分区征用土地范围的法令草案",
+   "title_th": "ร่างพระราชกฤษฎีกากำหนดเขตที่ดินที่จะเวนคืน ในท้องที่แขวงบางอ้อ เขตบางพลัด แขวงถนนนครไชยศรีเขตดุสิต และแขวงบางซื่อ เขตบางซื่อ กรุงเทพมหานคร พ.ศ. ....",
+   "summary_zh": "内阁于2026年12月22日批准内政部提交的上述法令草案原则，该草案划定曼谷市挽帕区挽奥分区、杜斯特区吞纳空猜西分区和挽赐区挽赐分区内将被征用的土地范围。内阁同时要求内政部吸收交通部、自然资源与环境部及众议院秘书处的意见，并将草案送交法律委员会办公室审查后继续推进。",
+   "key_points": [
+    "内阁批准法令草案原则，划定曼谷三处分区内的征用土地范围",
+    "涉及挽帕区挽奥分区、杜斯特区吞纳空猜西分区、挽赐区挽赐分区",
+    "草案送法律委员会办公室审查后继续推进",
+    "内政部须吸收交通部、自然资源与环境部及众议院秘书处意见"
+   ],
+   "org": "内阁 · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417075",
+   "doc_no_label": "文号",
+   "legal_form": "皇家法令 · พ.ร.ฎ. 层级",
+   "stability": 4,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417075_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    },
+    {
+     "id": "foreign_resident",
+     "party_id": "foreign_resident",
+     "stance": "neutral",
+     "label": "外籍长居个人"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261222-D2D1928B83",
+   "issue_id": null,
+   "date": "2026-12-22",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "关于绿线主线、绿线延伸线及金线轨道交通项目运营事宜",
+   "title_th": "การดำเนินกิจการรถไฟฟ้าในโครงการรถไฟฟ้าสายสีเขียวส่วนหลัก สายสีเขียวส่วนต่อขยายและสายสีทอง",
+   "summary_zh": "内阁于2026年12月22日决议，批准泰国大众捷运局依据《泰国大众捷运局法》第75条第(1)项运营绿线主线、绿线延伸线及金线轨道交通项目。同时批准将曼谷市上述三个项目移交泰国大众捷运局的谅解备忘录草案原则，并要求按最高检察院的意见完成后再签署。交通部、泰国大众捷运局及相关单位须研究财政部、预算局、国家经济与社会发展委员会及曼谷市提出的意见并落实。",
+   "key_points": [
+    "批准泰国大众捷运局依据《泰国大众捷运局法》第75条第(1)项运营绿线主线、延伸线及金线项目",
+    "批准曼谷市将上述三个项目移交泰国大众捷运局的谅解备忘录草案原则",
+    "签署备忘录前须按最高检察院意见完成整改",
+    "交通部、捷运局及相关单位须研究财政部、预算局、国家经济与社会发展委员会及曼谷市的意见"
+   ],
+   "org": "内阁 · 交通部 (MOT) · 曼谷市 (BMA)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "交通部 (MOT) · 曼谷市 (BMA)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417073",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417073_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-22",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    },
+    {
+     "id": "local_government",
+     "party_id": "local_government",
+     "stance": "neutral",
      "label": "府级与地方政府"
     }
    ],

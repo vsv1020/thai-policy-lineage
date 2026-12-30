@@ -1,19 +1,19 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
- "n": 2740,
+ "n": 2744,
  "kpis": {
-  "total": 2740,
+  "total": 2744,
   "avg_stability": 1.93,
   "binding_pct": 17.7,
   "in_force_pct": 3.9,
   "high_tier_pct": 11.4,
   "tight": 552,
-  "loose": 702
+  "loose": 703
  },
  "insights": [
-  "库内 2740 条政策中,决议 / 指引层级最多(占 45.4%);可诉、强制力较强的占 17.7%,现行有效的占 3.9%。",
+  "库内 2744 条政策中,决议 / 指引层级最多(占 45.5%);可诉、强制力较强的占 17.7%,现行有效的占 3.9%。",
   "「医疗」的政策层级最高(平均稳定性 2.64),多以内阁决议出台;「教育」最低(平均 1.08),以内阁决议为主,规则更容易调整。",
-  "方向上,收紧 552 条、放宽 702 条,整体偏放宽。",
+  "方向上,收紧 552 条、放宽 703 条,整体偏放宽。",
   "与 2025Q1–2025Q4 相比,2026Q1–2026Q4 新出台政策的平均层级上升了 0.5(稳定性 1–5),规则更趋向以高层级立法固定。"
  ],
  "legal_forms": [
@@ -38,7 +38,7 @@
    "zh": "皇家法令",
    "stability": 4,
    "justiciable": true,
-   "n": 66,
+   "n": 67,
    "pct": 2.4
   },
   {
@@ -78,8 +78,8 @@
    "zh": "内阁决议",
    "stability": 1,
    "justiciable": false,
-   "n": 1223,
-   "pct": 44.6
+   "n": 1226,
+   "pct": 44.7
   }
  ],
  "tiers": [
@@ -92,7 +92,7 @@
   {
    "stability": 4,
    "label": "皇家法令",
-   "n": 66,
+   "n": 67,
    "pct": 2.4
   },
   {
@@ -105,13 +105,13 @@
    "stability": 2,
    "label": "公告 / 规程",
    "n": 1010,
-   "pct": 36.9
+   "pct": 36.8
   },
   {
    "stability": 1,
    "label": "决议 / 指引",
-   "n": 1245,
-   "pct": 45.4
+   "n": 1248,
+   "pct": 45.5
   }
  ],
  "instrument_classes": [
@@ -119,15 +119,15 @@
    "id": "supply",
    "zh": "供给型",
    "desc": "政府直接投入",
-   "n": 981,
-   "pct": 35.8
+   "n": 985,
+   "pct": 35.9
   },
   {
    "id": "environment",
    "zh": "环境型",
    "desc": "规则与激励塑造环境",
    "n": 1688,
-   "pct": 61.6
+   "pct": 61.5
   },
   {
    "id": "demand",
@@ -146,7 +146,7 @@
   {
    "zh": "公共服务与系统供给",
    "class": "供给型",
-   "n": 695
+   "n": 696
   },
   {
    "zh": "执法、排查与处罚",
@@ -161,7 +161,7 @@
   {
    "zh": "资金与预算投入",
    "class": "供给型",
-   "n": 232
+   "n": 234
   },
   {
    "zh": "税收减免与追缴",
@@ -225,8 +225,8 @@
   {
    "id": "resolved",
    "zh": "内阁已作出决议",
-   "n": 1596,
-   "pct": 58.2
+   "n": 1600,
+   "pct": 58.3
   },
   {
    "id": "published",
@@ -321,12 +321,12 @@
     261,
     37,
     17,
-    418
+    420
    ],
    [
     92,
     0,
-    18,
+    19,
     28,
     193,
     53,
@@ -351,7 +351,7 @@
     54,
     1,
     1,
-    202
+    203
    ],
    [
     72,
@@ -419,11 +419,11 @@
   {
    "id": "biz",
    "zh": "公司投资",
-   "n": 837,
+   "n": 839,
    "avg_stability": 1.72,
    "binding_pct": 12.4,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 49.9,
+   "dominant_form_pct": 50.1,
    "dominant_class": "环境型",
    "tight": 144,
    "loose": 221
@@ -431,9 +431,9 @@
   {
    "id": "land",
    "zh": "房产土地",
-   "n": 564,
-   "avg_stability": 2.28,
-   "binding_pct": 24.5,
+   "n": 565,
+   "avg_stability": 2.29,
+   "binding_pct": 24.6,
    "dominant_form": "公告",
    "dominant_form_pct": 34.2,
    "dominant_class": "环境型",
@@ -455,14 +455,14 @@
   {
    "id": "finance",
    "zh": "金融外汇",
-   "n": 283,
+   "n": 284,
    "avg_stability": 1.5,
    "binding_pct": 8.8,
    "dominant_form": "内阁决议",
-   "dominant_form_pct": 71.4,
+   "dominant_form_pct": 71.5,
    "dominant_class": "供给型",
    "tight": 25,
-   "loose": 85
+   "loose": 86
   },
   {
    "id": "health",
@@ -624,14 +624,14 @@
   },
   {
    "quarter": "2026Q4",
-   "n": 260,
+   "n": 264,
    "avg_stability": 1.67,
    "tiers": {
     "法律": 10,
-    "皇家法令": 16,
+    "皇家法令": 17,
     "部令": 26,
     "公告 / 规程": 34,
-    "决议 / 指引": 174
+    "决议 / 指引": 177
    }
   }
  ]
