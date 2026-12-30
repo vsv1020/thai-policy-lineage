@@ -157,3 +157,15 @@ def test_build_never_removes_pages_dir(monkeypatch, tmp_path):
         seo.build(s)
         seo.build(s)                      # 第二次:目录里已有文件
     assert any(pages.glob("*.html"))
+
+
+def test_directory_names_country_and_freshness():
+    """目录页:H1 与 <title> 同名且写明泰国;描述开头是条数与最新日期(行的顺序不影响)。"""
+    rows = [("税务", "2026-12-01", "TH-A-1", "甲"), ("签证居留", "2026-12-22", "TH-B-2", "乙")]
+    t = seo.render_index(rows)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t).group(1)
+    assert h1 == "泰国政策中文目录"
+    assert re.search(r"<title>(.*?)</title>", t).group(1).startswith(h1)
+    desc = re.search(r'<meta name="description" content="(.*?)"', t).group(1)
+    assert desc.startswith("2 条泰国") and "最新一条 2026-12-22" in desc
+    assert "None" not in seo.render_index([]) and "最新一条" not in seo.render_index([])
