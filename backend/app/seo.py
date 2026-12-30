@@ -669,7 +669,10 @@ def render_index(rows: list[tuple[str, str, str, str]], topics: list[tuple[str, 
     nav = " · ".join(f'<a href="topic/{e(i)}.html">{e(zh)}({n})</a>' for i, zh, n in topics)
     coll = " · ".join(f'<a href="{e(x["href"][2:])}">{e(x["zh"])}({x["n"]})</a>' for x in collections)
     whos = " · ".join(f'<a href="{e(x["href"][2:])}">{e(x["zh"])}({x["n"]})</a>' for x in who)
-    body = ('<h1 class="page">全部政策</h1><div class="page-sub">按领域分组 · 每条均附泰文原文(官方)溯源'
+    newest = max((d for _, d, _, _ in rows if d), default="")
+    # H1 与 <title> 用同一个名字:只写「全部政策」看不出是哪国的,搜索引擎改写标题时常取 H1
+    body = ('<h1 class="page">泰国政策中文目录</h1><div class="page-sub">'
+            + f"共 {len(rows)} 条" + (f",最新一条 {e(newest)}" if newest else "") + ' · 按领域分组 · 每条均附泰文原文(官方)溯源'
             + (f"<br>按领域浏览:{nav}" if nav else "")
             + (f"<br>专题汇总:{coll}" if coll else "")
             + (f"<br>按影响对象:{whos}" if whos else "")
@@ -679,12 +682,13 @@ def render_index(rows: list[tuple[str, str, str, str]], topics: list[tuple[str, 
             + '</div>')
     for dom in sorted(groups):
         body += f'<h2 class="mod" style="margin-top:24px">{e(dom)}</h2><div class="lib-wrap">{_rows_html(groups[dom])}</div>'
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "全部政策",
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "泰国政策中文目录",
           "url": f"{_base()}/p/index.html", "inLanguage": _lang(),
           "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": _home()}}
     return (_head("泰国政策中文目录:皇家公报、内阁决议全部条目 | 政策脉络",
-                  f"泰国皇家公报、内阁决议与各部委政策的中文目录,共 {len(rows)} 条,按签证、税务、劳工、"
-                  "海关贸易等领域分组;每条附泰文原文(泰国政府网站)链接,非官方翻译。",
+                  f"{len(rows)} 条泰国皇家公报、内阁决议与部委政策的中文标题"
+                  + (f",最新一条 {newest}" if newest else "")
+                  + ";按签证、税务、劳工、房产、公司投资等领域查找,每条附泰文原文(泰国政府网站)链接,非官方翻译。",
                   f"{_base()}/p/index.html", ld) + body + _foot())
 
 
