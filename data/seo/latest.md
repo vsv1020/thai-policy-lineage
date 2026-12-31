@@ -1,13 +1,13 @@
-# SEO / GEO 日报 · 2026-12-30
+# SEO / GEO 日报 · 2026-12-31
 
-站点 https://www.thaipolicy.com · 生成于 2026-12-30T08:24:29+07:00(曼谷时间)。本文件由 `python -m app.seo_monitor` 生成,每日例行会话据此修改站点。
+站点 https://www.thaipolicy.com · 生成于 2026-12-31T08:06:30+07:00(曼谷时间)。本文件由 `python -m app.seo_monitor` 生成,每日例行会话据此修改站点。
 
 ## 结论
 
 - 严重问题 0 个,需处理 1 个,建议 4 个。
-- Google 收录(简体):已检查 1368 页,确认收录 1043 页(sitemap 里简体 1368 页)。
+- Google 收录(简体):已检查 1407 页,确认收录 1060 页(sitemap 里简体 1408 页)。
 - Google 收录(繁体,单列):已检查 37 页,确认收录 28 页(sitemap 里繁体 37 页)。
-- 近 7 天抓取:Googlebot 620 · Bingbot 1818 · 百度 449 · AI 爬虫 4471(其中成功取到页面 4182 次);来访:搜索 18 · AI 0。
+- 近 7 天抓取:Googlebot 623 · Bingbot 1842 · 百度 406 · AI 爬虫 3796(其中成功取到页面 3509 次);来访:搜索 27 · AI 0。
 
 ## 待处理问题
 
@@ -15,16 +15,16 @@
   - 建议:账户额度用完(Key 本身有效,不用重新生成):到 console.perplexity.ai → Billing 充值或绑卡;充值后次日日报自动恢复,无需改 GitHub Secret
 - **🔵 建议** `gsc_hant_not_indexed` 已检查 37 个繁体页,9 页未被 Google 收录
   - 建议:优先检查有点击记录的繁体页。核对最近抓取日期、收录指令和简繁互链，观察 Google 选用的规范网址。
-  - https://www.thaipolicy.com/zh-hant/p/guide/boi-faq.html(Google 無法辨識的網址)
-  - https://www.thaipolicy.com/zh-hant/p/guide/boi-local-content.html(已找到 - 目前尚未建立索引)
+  - https://www.thaipolicy.com/zh-hant/p/guide/boi-faq.html(已找到 - 目前尚未建立索引)
+  - https://www.thaipolicy.com/zh-hant/p/guide/boi-local-content.html(Google 無法辨識的網址)
   - https://www.thaipolicy.com/zh-hant/p/th-boi-20260715-139068.html(已找到 - 目前尚未建立索引)
-  - https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139798.html(Google 無法辨識的網址)
+  - https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139798.html(已找到 - 目前尚未建立索引)
   - https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139799.html(已找到 - 目前尚未建立索引)
   - https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139800.html(Google 無法辨識的網址)
   - https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139801.html(Google 無法辨識的網址)
   - https://www.thaipolicy.com/zh-hant/p/th-boi-20261214-139803.html(已找到 - 目前尚未建立索引)
   - ……共 9 项,完整列表见 latest.json
-- **🔵 建议** `gsc_not_indexed` 已检查 1368 个简体页,325 页未被 Google 收录
+- **🔵 建议** `gsc_not_indexed` 已检查 1407 个简体页,347 页未被 Google 收录
   - 建议:「已发现-尚未编入索引」多为权重/内链不足:加内链、丰富内容;「已抓取-尚未编入索引」多为内容单薄或重复
   - https://www.thaipolicy.com/p/guide/boi-faq.html(Google 无法识别此网址)
   - https://www.thaipolicy.com/p/guide/boi-local-content.html(Google 无法识别此网址)
@@ -42,52 +42,52 @@
   - 建议:增加站内链接(首页、专题页、同领域推荐);新页面已通过 IndexNow 与 GSC sitemap 提交
   - /p/th-boi-20241010-136030.html
   - /p/th-boi-20241015-136054.html
-  - /p/th-boi-20241024-136366.html
-  - /p/th-boi-20241025-136110.html
   - /p/th-boi-20241101-136141.html
   - /p/th-boi-20241101-136142.html
   - /p/th-boi-20241118-136216.html
   - /p/th-boi-20241209-136276.html
+  - /p/th-boi-20241209-136277.html
+  - /p/th-boi-20241209-136278.html
   - ……共 20 项,完整列表见 latest.json
 
 ## 关键指标(括号内为较前一日变化)
 
 | 指标 | 今日 |
 |---|---|
-| sitemap 页面数 | 1405 (+40) |
+| sitemap 页面数 | 1445 (+40) |
 | 今日抽查页数 | 40  |
 | 抽查有问题页数 | 0  |
 | 内容单薄页数(抽查) | 0  |
-| Google 已确认收录(简体) | 1043 (+10) |
-| Google 已检查(简体) | 1368 (+40) |
+| Google 已确认收录(简体) | 1060 (+17) |
+| Google 已检查(简体) | 1407 (+39) |
 | Google 已确认收录(繁体) | 28  |
 | Google 已检查(繁体) | 37  |
-| Google 曝光(28 天) | 207 (+1) |
-| Google 点击(28 天) | 2  |
-| Google 日均曝光(近 7 天) | 10.7 (-0.9) |
-| Google 日均曝光(之前 21 天) | 6.3 (+0.3) |
-| Google 平均排名 | 7.7 (-0.1) |
-| Bing 已收录 | 2743  |
+| Google 曝光(28 天) | 208 (+1) |
+| Google 点击(28 天) | 3 (+1) |
+| Google 日均曝光(近 7 天) | 9.6 (-1.1) |
+| Google 日均曝光(之前 21 天) | 6.7 (+0.4) |
+| Google 平均排名 | 7.6 (-0.1) |
+| Bing 已收录 | 2612 (-131) |
 | Bing 曝光 | 480  |
-| Googlebot 抓取(7 天) | 620 (+23) |
-| Bingbot 抓取(7 天) | 1818 (+7) |
-| 百度蜘蛛抓取(7 天) | 449 (-2) |
-| AI 爬虫抓取(7 天) | 4471 (-194) |
-| 搜索爬虫成功取到页面(7 天) | 3126 (+15) |
-| AI 爬虫成功取到页面(7 天) | 4182 (-184) |
-| 简体落地页被搜索爬虫抓取占比 % | 36.4 (+1.0) |
+| Googlebot 抓取(7 天) | 623 (+3) |
+| Bingbot 抓取(7 天) | 1842 (+24) |
+| 百度蜘蛛抓取(7 天) | 406 (-43) |
+| AI 爬虫抓取(7 天) | 3796 (-675) |
+| 搜索爬虫成功取到页面(7 天) | 3152 (+26) |
+| AI 爬虫成功取到页面(7 天) | 3509 (-673) |
+| 简体落地页被搜索爬虫抓取占比 % | 37.2 (+0.8) |
 | 繁体落地页数(sitemap) | 21  |
-| 繁体落地页被搜索爬虫抓取数 | 12 (-1) |
+| 繁体落地页被搜索爬虫抓取数 | 12  |
 | 繁体成品可疑字形(处) | 0  |
-| 搜索来源访问(7 天) | 18 (-2) |
+| 搜索来源访问(7 天) | 27 (+9) |
 | AI 来源访问(7 天) | 0  |
-| 今日 IndexNow 提交 | 40  |
+| 今日 IndexNow 提交 | 42 (+2) |
 
 ## Google 每周曝光(近 90 天,按周一开始的自然周;GSC 数据晚 3 天)
 
 | 周 | 天数 | 曝光 | 日均曝光 | 点击 |
 |---|---|---|---|---|
-| 2026-09-28 | 6 | 31 | 5.2 | 0 |
+| 2026-09-28 | 5 | 30 | 6.0 | 0 |
 | 2026-10-05 | 7 | 65 | 9.3 | 0 |
 | 2026-10-12 | 7 | 105 | 15.0 | 1 |
 | 2026-10-19 | 7 | 129 | 18.4 | 1 |
@@ -100,16 +100,17 @@
 | 2026-12-07 | 7 | 57 | 8.1 | 0 |
 | 2026-12-14 | 7 | 43 | 6.1 | 0 |
 | 2026-12-21 | 7 | 75 | 10.7 | 2 |
+| 2026-12-28 | 1 | 7 | 7.0 | 1 |
 
 ## Google 重点页面的搜索表现
 
-本期 2026-12-21 至 2026-12-27，上期从 2026-12-14 开始。两期各 7 天。零表示未返回曝光或点击记录，新上线的页面可能尚未覆盖完整周期。
+本期 2026-12-22 至 2026-12-28，上期从 2026-12-15 开始。两期各 7 天。零表示未返回曝光或点击记录，新上线的页面可能尚未覆盖完整周期。
 
 | 页面 | 上期曝光 | 本期曝光 | 上期点击 | 本期点击 |
 |---|---:|---:|---:|---:|
 | /p/guide/boi-faq.html | 0 | 0 | 0 | 0 |
 | /zh-hant/p/guide/boi-faq.html | 0 | 0 | 0 | 0 |
-| /p/guide/royal-gazette.html | 10 | 9 | 0 | 1 |
+| /p/guide/royal-gazette.html | 14 | 6 | 0 | 1 |
 | /zh-hant/p/guide/royal-gazette.html | 0 | 0 | 0 | 0 |
 | /p/guide/boi-local-content.html | 0 | 0 | 0 | 0 |
 | /zh-hant/p/guide/boi-local-content.html | 0 | 0 | 0 | 0 |
@@ -122,14 +123,15 @@
 
 ## 未带外部来源域名的浏览
 
-按访客当天的行为归类。当天另有来源或推广标记 19 次，有互动 2 次，短时密集浏览 0 次，其他多次浏览 154 次，仅一次 595 次。
+按访客当天的行为归类。当天另有来源或推广标记 35 次，有互动 2 次，短时密集浏览 0 次，其他多次浏览 172 次，仅一次 622 次。
 短时密集指当天全部浏览集中在 10 秒内，至少 5 个不同路径，未记录来源或互动。仅供排查，仍计入总数。
 
 ## Google 主要入口（28 天，按点击排序）
 
 | 页面 | 曝光 | 点击 | 平均排名 |
 |---|---|---|---|
-| /p/guide/royal-gazette.html | 20 | 1 | 6.2 |
+| /p/guide/royal-gazette.html | 21 | 1 | 6.0 |
+| /p/t/industrial-standards.html | 3 | 1 | 1 |
 | /p/th-gaz-20260210-double-cab.html | 2 | 1 | 1 |
 | / | 11 | 0 | 4.7 |
 | /about.html | 2 | 0 | 3.5 |
@@ -138,12 +140,11 @@
 | /p/t/energy.html | 1 | 0 | 6 |
 | /p/t/ev-auto.html | 4 | 0 | 4.2 |
 | /p/t/gsb-savings.html | 1 | 0 | 8 |
-| /p/t/industrial-standards.html | 2 | 0 | 1 |
 | /p/t/land-property.html | 2 | 0 | 1 |
 | /p/t/land-use.html | 6 | 0 | 4.3 |
 | /p/th-boi-20241209-136276.html | 1 | 0 | 20 |
-| /p/th-boi-20250130-136475.html | 2 | 0 | 5.5 |
-| /p/th-boi-20250218-136583.html | 1 | 0 | 7 |
+| /p/th-boi-20250130-136475.html | 1 | 0 | 1 |
+| /p/th-boi-20250131-136524.html | 1 | 0 | 3 |
 
 ## Google 搜索词(28 天)
 
@@ -157,17 +158,17 @@
 
 ## Google 收录状态分布(已检查的简体页)
 
-- 已提交，且已编入索引:1043
-- Google 无法识别此网址:167
+- 已提交，且已编入索引:1060
+- Google 无法识别此网址:182
 - 已发现 - 尚未编入索引:101
-- 被“noindex”标记排除了:44
-- 已抓取 - 尚未编入索引:13
+- 被“noindex”标记排除了:50
+- 已抓取 - 尚未编入索引:14
 
 ## Google 收录状态分布(已检查的繁体页,单列)
 
 - 已提交並建立索引:28
-- Google 無法辨識的網址:5
-- 已找到 - 目前尚未建立索引:4
+- 已找到 - 目前尚未建立索引:5
+- Google 無法辨識的網址:4
 
 ## Bing 搜索词
 
@@ -186,19 +187,19 @@
 
 | 爬虫 | 类型 | 次数 | 取到页面 | 不同地址数 | 最近 |
 |---|---|---|---|---|---|
-| Sogou | 搜索 | 2113 | 212 | 188 | 2026-12-30 |
-| GPTBot | AI | 1848 | 1811 | 1843 | 2026-12-29 |
-| Bingbot | 搜索 | 1818 | 1762 | 1238 | 2026-12-30 |
-| OAI-SearchBot | AI | 1498 | 1296 | 1294 | 2026-12-30 |
-| Amazonbot | AI | 636 | 634 | 635 | 2026-12-30 |
-| Googlebot | 搜索 | 620 | 380 | 293 | 2026-12-30 |
-| Applebot | 搜索 | 595 | 72 | 94 | 2026-12-30 |
-| PetalBot | 搜索 | 469 | 468 | 457 | 2026-12-30 |
-| Baiduspider | 搜索 | 449 | 84 | 108 | 2026-12-30 |
-| PerplexityBot | AI | 347 | 327 | 275 | 2026-12-30 |
-| YandexBot | 搜索 | 208 | 144 | 138 | 2026-12-30 |
-| ChatGPT-User | AI | 93 | 93 | 56 | 2026-12-30 |
-| Bytespider | AI | 29 | 3 | 14 | 2026-12-30 |
+| Sogou | 搜索 | 2184 | 229 | 205 | 2026-12-31 |
+| Bingbot | 搜索 | 1842 | 1774 | 1295 | 2026-12-31 |
+| GPTBot | AI | 1662 | 1625 | 1657 | 2026-12-30 |
+| OAI-SearchBot | AI | 1210 | 998 | 996 | 2026-12-31 |
+| Amazonbot | AI | 635 | 634 | 634 | 2026-12-30 |
+| Googlebot | 搜索 | 623 | 375 | 274 | 2026-12-31 |
+| Applebot | 搜索 | 542 | 66 | 88 | 2026-12-30 |
+| PetalBot | 搜索 | 483 | 482 | 466 | 2026-12-31 |
+| Baiduspider | 搜索 | 406 | 75 | 101 | 2026-12-31 |
+| YandexBot | 搜索 | 209 | 147 | 141 | 2026-12-31 |
+| PerplexityBot | AI | 154 | 136 | 110 | 2026-12-30 |
+| ChatGPT-User | AI | 96 | 96 | 58 | 2026-12-31 |
+| Bytespider | AI | 19 | 2 | 13 | 2026-12-31 |
 | Meta-AI | AI | 13 | 13 | 13 | 2026-12-27 |
 | DuckAssistBot | AI | 4 | 2 | 3 | 2026-12-25 |
 | DuckDuckBot | 搜索 | 4 | 2 | 3 | 2026-12-25 |
@@ -211,26 +212,26 @@
 
 | 用途 | 读取次数 | 不同地址 |
 |---|---|---|
-| AI 搜索 | 1625 | 1509 |
-| 用户请求读取 | 96 | 59 |
-| 其他 AI | 2461 | 2241 |
+| AI 搜索 | 1136 | 1074 |
+| 用户请求读取 | 99 | 61 |
+| 其他 AI | 2274 | 2078 |
 
 AI 搜索读取较多的页面
 
-- /（9 次）
+- /（8 次）
 - /p/t/boi.html（7 次）
-- /index.html（6 次）
 - /p/who/foreign_company.html（6 次）
 - /p/who/foreign_investor.html（6 次）
-- /p/t/environment.html（3 次）
+- /index.html（5 次）
+- /zh-hant/index.html（4 次）
 - /p/th-cabx-20260602-2570.html（3 次）
 - /p/th-cabx-20261222-2569.html（3 次）
-- /p/topic/digital.html（3 次）
 - /p/week/2026-W52.html（3 次）
+- /zh-hant/p/th-cabx-20261222-2571.html（3 次）
 
 ## 来访渠道(近 7 天)
 
-- 搜索 · Bing:16
+- 搜索 · Bing:25
 - 搜索 · Google:2
 
 ## GEO 实测(Perplexity)
@@ -240,5 +241,5 @@ AI 搜索读取较多的页面
 
 ## 今日提交
 
-- IndexNow:40 个 URL
+- IndexNow:42 个 URL
 - GSC sitemap:已存在
