@@ -97,9 +97,9 @@
   {
    "id": "energy",
    "zh": "能源与电力",
-   "n": 98,
+   "n": 99,
    "href": "p/t/energy.html",
-   "date": "2026-12-22"
+   "date": "2026-12-29"
   },
   {
    "id": "environment",
@@ -113,24 +113,24 @@
   {
    "id": "consumer",
    "zh": "消费者",
-   "n": 632,
+   "n": 639,
    "href": "p/who/consumer.html",
-   "date": "2026-12-22"
+   "date": "2026-12-29"
   },
   {
    "id": "foreign_company",
    "zh": "外资企业",
-   "n": 1679,
+   "n": 1681,
    "href": "p/who/foreign_company.html",
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "edited": "2026-12-20"
   },
   {
    "id": "foreign_investor",
    "zh": "外资投资者",
-   "n": 791,
+   "n": 792,
    "href": "p/who/foreign_investor.html",
-   "date": "2026-12-22",
+   "date": "2026-12-29",
    "edited": "2026-12-20"
   },
   {
@@ -157,9 +157,9 @@
   {
    "id": "sme",
    "zh": "中小企业",
-   "n": 315,
+   "n": 316,
    "href": "p/who/sme.html",
-   "date": "2026-12-22"
+   "date": "2026-12-29"
   },
   {
    "id": "thai_employer",

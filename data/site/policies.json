@@ -1,21 +1,21 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-30T13:51:14+07:00",
+ "updated_at": "2026-12-31T13:52:20+07:00",
  "stats": {
-  "total": 2744,
+  "total": 2755,
   "research": 0,
   "demo": 0,
-  "with_points": 2680,
+  "with_points": 2685,
   "date_from": "2023-06-02",
-  "date_to": "2026-12-22",
+  "date_to": "2026-12-29",
   "gazette_to": "2026-04-22",
   "agency_n": 124,
   "by_domain": [
    {
     "id": "biz",
     "zh": "公司投资",
-    "n": 839
+    "n": 844
    },
    {
     "id": "land",
@@ -23,19 +23,19 @@
     "n": 565
    },
    {
+    "id": "finance",
+    "zh": "金融外汇",
+    "n": 287
+   },
+   {
     "id": "customs",
     "zh": "海关贸易",
     "n": 284
    },
    {
-    "id": "finance",
-    "zh": "金融外汇",
-    "n": 284
-   },
-   {
     "id": "health",
     "zh": "医疗",
-    "n": 239
+    "n": 240
    },
    {
     "id": "tax",
@@ -50,7 +50,7 @@
    {
     "id": "digital",
     "zh": "数字与数据",
-    "n": 120
+    "n": 121
    },
    {
     "id": "visa",
@@ -60,7 +60,7 @@
    {
     "id": "education",
     "zh": "教育",
-    "n": 38
+    "n": 39
    }
   ]
  },
@@ -69,7 +69,7 @@
    "domain": "biz",
    "label": "公司投资",
    "score": 0.08,
-   "n": 114,
+   "n": 119,
    "direction": "neutral"
   },
   {
@@ -82,15 +82,15 @@
   {
    "domain": "finance",
    "label": "金融外汇",
-   "score": 0.36,
-   "n": 44,
+   "score": 0.34,
+   "n": 47,
    "direction": "loose"
   },
   {
    "domain": "tax",
    "label": "税务",
    "score": 0.52,
-   "n": 34,
+   "n": 33,
    "direction": "loose"
   },
   {
@@ -104,14 +104,14 @@
    "domain": "health",
    "label": "医疗",
    "score": -0.12,
-   "n": 17,
+   "n": 18,
    "direction": "neutral"
   },
   {
    "domain": "digital",
    "label": "数字与数据",
    "score": 0.05,
-   "n": 15,
+   "n": 16,
    "direction": "neutral"
   },
   {
@@ -131,8 +131,8 @@
   {
    "domain": "education",
    "label": "教育",
-   "score": 0.35,
-   "n": 2,
+   "score": 0.31,
+   "n": 3,
    "direction": "loose"
   }
  ],
@@ -151,6 +151,285 @@
   }
  ],
  "policies": [
+  {
+   "uid": "TH-CABX-20261229-2570-2ADC033C",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "neutral",
+   "title_zh": "确定中期货币政策目标及2567年目标",
+   "title_th": "การกำหนดเป้าหมายของนโยบายการเงินสำหรับระยะปานกลาง และเป้าหมายสำหรับปี 2570",
+   "summary_zh": "内阁会议批准财政部提出的中期货币政策目标及2567年目标。财政部、泰国央行及相关机构须一并考虑预算办公室和国家经济与社会发展委员会的意见，在各自职责范围内落实。",
+   "key_points": [
+    "内阁批准财政部提出的中期货币政策目标及2567年目标",
+    "财政部、泰国央行及相关机构须考虑预算办公室与国家经济与社会发展委员会的意见",
+    "预算办公室、国家经济与社会发展委员会、泰国央行已提交意见供内阁审议"
+   ],
+   "org": "内阁 · 财政部 (MOF) · 泰国央行 (BOT)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF) · 泰国央行 (BOT)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417102",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417102_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    },
+    {
+     "id": "foreign_investor",
+     "party_id": "foreign_investor",
+     "stance": "neutral",
+     "label": "外资投资者"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261229-2570-4273399C",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "内政部2027年新年礼物项目（向民众赠送）",
+   "title_th": "โครงการของขวัญปีใหม่ของกระทรวงมหาดไทย เพื่อมอบให้ประชาชน ประจำปี พ.ศ. 2570",
+   "summary_zh": "内阁于2026年12月29日会议知悉内政部提交的2027年新年礼物项目，即内政部向民众赠送的新年礼物计划。该文件仅为内阁知悉该项目的通报，正文未列明具体项目内容、受益对象或实施期限。",
+   "key_points": [
+    "内阁2026年12月29日会议知悉内政部2027年新年礼物项目",
+    "项目由内政部提出，面向民众赠送新年礼物",
+    "正文未列明具体措施、金额或实施期限"
+   ],
+   "org": "内阁 · 内政部 (MOI)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "内政部 (MOI)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417094",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417094_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    }
+   ],
+   "featured": true
+  },
+  {
+   "uid": "TH-CABX-20261229-2570-A699E8D9",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "neutral",
+   "title_zh": "能源部为民众提供2027年新年礼物的措施、项目或活动",
+   "title_th": "มาตรการ โครงการ หรือกิจกรรมของกระทรวงพลังงาน เพื่อมอบเป็นของขวัญปีใหม่ พ.ศ. 2570 ให้แก่ประชาชน",
+   "summary_zh": "内阁于2026年12月29日会议知悉能源部提出的、作为2027年新年礼物向民众提供的措施、项目或活动。文件仅为内阁秘书处致能源部长的知悉通知，未列明具体措施内容。",
+   "key_points": [
+    "内阁2026年12月29日会议知悉能源部提交的2027年新年礼物措施",
+    "文件为内阁秘书处致能源部长的知悉通知，未载明具体措施内容"
+   ],
+   "org": "内阁 · 能源部 (MOEN)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "能源部 (MOEN)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417098",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417098_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261229-E60A775261",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "education",
+   "domain_label": "教育",
+   "direction": "neutral",
+   "title_zh": "教育部向民众赠送2560年新年礼物的措施、项目或活动",
+   "title_th": "มาตรการ โครงการ หรือกิจกรรมเพื่อมอบเป็นของขวัญปีใหม่ พ.ศ. ๒๕๗๐ ให้แก่ประชาชนของกระทรวงศึกษาธิการ",
+   "summary_zh": "内阁于2560年12月23日会议知悉教育部提出的2560年新年礼物措施、项目或活动方案。该文件为内阁秘书处致教育部长的知悉函，未列明具体措施内容。",
+   "key_points": [
+    "内阁于2560年12月23日知悉教育部提交的新年礼物措施、项目或活动方案",
+    "文件为内阁秘书处致教育部长的知悉函，未载明具体措施内容"
+   ],
+   "org": "内阁 · 教育部 (MOE)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "教育部 (MOE)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417090",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417090_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261229-LANDING-RIGHTS",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "digital",
+   "domain_label": "数字与数据",
+   "direction": "neutral",
+   "title_zh": "（草案）关于审议批准使用外国卫星在境内提供服务的政策（Landing Rights）",
+   "title_th": "(ร่าง) นโยบายการพิจารณาอนุญาตให้ใช้ดาวเทียมต่างชาติในการให้บริการในประเทศ (Landing Rights)",
+   "summary_zh": "内阁于2026年12月29日会议通过国家太空政策委员会提交的《关于审议批准使用外国卫星在境内提供服务的政策（Landing Rights）》草案。内阁同时要求国家太空政策委员会及相关机构，将个人资料保护委员会的意见纳入后续相关工作一并考虑。内阁秘书处已将此事通知国防部、交通部、数字经济与社会部、国家广播电视与电信委员会、国家网络安全委员会、个人资料保护委员会等相关机构。",
+   "key_points": [
+    "内阁通过使用外国卫星在境内提供服务的审批政策草案（Landing Rights）。",
+    "要求国家太空政策委员会及相关机构采纳个人资料保护委员会的意见。",
+    "已通知国防、交通、数字经济与社会等部委及广电电信、网络安全、个人资料保护等机构。"
+   ],
+   "org": "内阁 · 数字经济与社会部 (MDES) · 国家广播电视与电信委员会 (NBTC) · 个人资料保护委员会 (PDPC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "数字经济与社会部 (MDES) · 国家广播电视与电信委员会 (NBTC) · 个人资料保护委员会 (PDPC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417111",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417111_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "foreign_company",
+     "party_id": "foreign_company",
+     "stance": "neutral",
+     "label": "外资企业"
+    }
+   ],
+   "featured": false
+  },
   {
    "uid": "TH-CABX-20261222-1",
    "issue_id": null,
@@ -211,7 +490,7 @@
      "label": "府级与地方政府"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261222-2556",
@@ -272,7 +551,7 @@
      "label": "府级与地方政府"
     }
    ],
-   "featured": true
+   "featured": false
   },
   {
    "uid": "TH-CABX-20261222-2569",
@@ -165835,6 +166114,305 @@
      "label": "短期入境者"
     }
    ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261229-2570",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "关于向民众赠送2027年新年礼物的活动开展",
+   "title_th": "การดำเนินกิจกรรมเพื่อมอบเป็นของขวัญปีใหม่ พ.ศ. 2570 ให้แก่ประชาชน",
+   "summary_zh": "内阁于2026年12月29日会议知悉商务部提出的向民众赠送2027年新年礼物活动方案。该文件为内阁秘书处致商务部长的知悉函，正文未列明具体活动内容、优惠措施或实施期限。",
+   "key_points": [],
+   "org": "内阁 · 商务部 (MOC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "商务部 (MOC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417103",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417103_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261229-2570-01156A17",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "2027年新年向民众赠送礼物项目",
+   "title_th": "โครงการเพื่อมอบเป็นของขวัญปีใหม่ พ.ศ. 2570 ให้แก่ประชาชน",
+   "summary_zh": "内阁于2026年12月29日会议听取了中小企业促进办公室提出的「2027年新年向民众赠送礼物项目」报告，并作出知悉该报告的决议。文件未列明项目具体内容、优惠措施或实施期限。",
+   "key_points": [],
+   "org": "内阁 · 中小企业促进委员会",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "中小企业促进委员会",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417101",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417101_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "sme",
+     "party_id": "sme",
+     "stance": "neutral",
+     "label": "中小企业"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261229-2570-13BB20C2",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "工业部向民众赠送2027年新年礼物的措施、项目或活动",
+   "title_th": "มาตรการ โครงการ หรือกิจกรรมเพื่อมอบเป็นของขวัญปีใหม่ พ.ศ. 2570 ให้แก่ประชาชน ของกระทรวงอุตสาหกรรม",
+   "summary_zh": "内阁于2026年12月29日会议知悉工业部提出的、向民众赠送2027年新年礼物的措施、项目或活动。该文件为内阁秘书处致工业部长的知悉函，正文未列明具体措施内容。",
+   "key_points": [],
+   "org": "内阁 · 工业部 (MOI-IND)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "工业部 (MOI-IND)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417092",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417092_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "support",
+     "label": "消费者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261229-2570-8D86C5EF",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "finance",
+   "domain_label": "金融外汇",
+   "direction": "neutral",
+   "title_zh": "关于实施向民众赠送2027年新年礼物的措施、项目或活动的通报",
+   "title_th": "การดำเนินมาตรการ โครงการ หรือกิจกรรมเพื่อมอบเป็นของขวัญปีใหม่ พ.ศ. 2570 ให้แก่ประชาชน",
+   "summary_zh": "内阁于2026年12月29日会议知悉财政部提出的向民众赠送2027年新年礼物的措施、项目或活动方案。本文件为内阁秘书处致财政部长的知悉函，未列明具体措施内容。",
+   "key_points": [],
+   "org": "内阁 · 财政部 (MOF)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "财政部 (MOF)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417095",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417095_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261229-2570-E05E399A",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "health",
+   "domain_label": "医疗",
+   "direction": "neutral",
+   "title_zh": "公共卫生部2027年新年礼物项目",
+   "title_th": "โครงการของขวัญปีใหม่ ประจำปี พ.ศ. 2570 กระทรวงสาธารณสุข",
+   "summary_zh": "内阁于2026年12月29日会议知悉公共卫生部提出的2027年新年礼物项目。该文件为内阁秘书处致公共卫生部长的知悉函，正文未列明项目的具体内容、适用对象或办理方式。",
+   "key_points": [],
+   "org": "内阁 · 公共卫生部 (MOPH)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "公共卫生部 (MOPH)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417099",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417099_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [
+    {
+     "id": "consumer",
+     "party_id": "consumer",
+     "stance": "neutral",
+     "label": "消费者"
+    }
+   ],
+   "featured": false
+  },
+  {
+   "uid": "TH-CABX-20261229-2570-FCB4F0B9",
+   "issue_id": null,
+   "date": "2026-12-29",
+   "domain": "biz",
+   "domain_label": "公司投资",
+   "direction": "neutral",
+   "title_zh": "农业与合作社部2027年度「新年送幸福·赠予农民」项目",
+   "title_th": "โครงการส่งความสุขปีใหม่ มอบให้เกษตรกร กระทรวงเกษตรและสหกรณ์ประจำปี พ.ศ. 2570",
+   "summary_zh": "内阁于2026年12月29日会议知悉农业与合作社部提出的2027年度「新年送幸福·赠予农民」项目。该文件仅为内阁知悉该项目的通报，正文未载明项目具体内容、受益对象、金额或实施期限。",
+   "key_points": [],
+   "org": "内阁 · 农业与合作社部 (MOAC)",
+   "org_label": "发文机关",
+   "org_issuer": "内阁",
+   "org_related": "农业与合作社部 (MOAC)",
+   "org_shown": "内阁",
+   "org_issuer_ids": [
+    "cabinet"
+   ],
+   "doc_no": "417091",
+   "doc_no_label": "文号",
+   "legal_form": "内阁决议 · มติ ครม. 层级",
+   "stability": 1,
+   "effective_label": "未确认生效日",
+   "status": "draft",
+   "status_label": "内阁已作出决议",
+   "source_url": "https://resolution.soc.go.th/PDF_UPLOAD/2569/P_417091_1.pdf",
+   "verified": false,
+   "detail_ready": false,
+   "provenance": "cabinet_json",
+   "dates": {
+    "resolved_at": "2026-12-29",
+    "published_at": null,
+    "effective_from": null,
+    "effective_to": null,
+    "comment_deadline": null
+   },
+   "confidence": {
+    "dates": "high",
+    "doc_no": "high"
+   },
+   "parties": [],
    "featured": false
   },
   {

@@ -12,14 +12,14 @@
    "href": "feed/land.xml"
   },
   {
-   "id": "customs",
-   "zh": "海关贸易",
-   "href": "feed/customs.xml"
-  },
-  {
    "id": "finance",
    "zh": "金融外汇",
    "href": "feed/finance.xml"
+  },
+  {
+   "id": "customs",
+   "zh": "海关贸易",
+   "href": "feed/customs.xml"
   },
   {
    "id": "health",
@@ -54,6 +54,13 @@
  ],
  "weeks": [
   {
+   "id": "2026-W53",
+   "from": "2026-12-28",
+   "to": "2027-01-03",
+   "n": 11,
+   "href": "p/week/2026-W53.html"
+  },
+  {
    "id": "2026-W52",
    "from": "2026-12-21",
    "to": "2026-12-27",
@@ -87,13 +94,6 @@
    "to": "2026-11-29",
    "n": 27,
    "href": "p/week/2026-W48.html"
-  },
-  {
-   "id": "2026-W47",
-   "from": "2026-11-16",
-   "to": "2026-11-22",
-   "n": 24,
-   "href": "p/week/2026-W47.html"
   }
  ]
 }
