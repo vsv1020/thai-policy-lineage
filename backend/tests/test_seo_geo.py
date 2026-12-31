@@ -252,6 +252,19 @@ def test_landing_pages_link_back_to_their_collections(site):
             assert 'class="in-colls"' in page and f'href="{rel}"' in page, (rel, m)
 
 
+def test_guide_links_point_to_the_answer_or_guide_that_covers_the_page():
+    """BOI 公告页要链到解读它的指南:问答引用的直达那一问,其他 BOI 成员链到总页,无关条目不加。"""
+    from app import boi_faq, seo_guide
+    boi = [("t/boi.html", "BOI")]
+    for q in boi_faq.QUESTIONS:
+        assert (f"guide/boi-faq.html#{q.anchor}", q.question) in seo.guide_links(q.uid, boi, True, True)
+    assert seo.guide_links("TH-BOI-X", boi, True, True) == [("guide/boi-faq.html", boi_faq.HEADING)]
+    assert ("guide/boi-local-content.html", seo_guide.LOCAL_HEADING) in seo.guide_links(seo_guide.LOCAL_UID, boi, True, True)
+    # 指南没有生成时不留死链;不在 BOI 专题里的条目不加
+    assert seo.guide_links(seo_guide.LOCAL_UID, boi, False, False) == []
+    assert seo.guide_links("TH-GAZ-X", [("t/excise.html", "消费税")], True, True) == []
+
+
 def test_jsonld_cannot_break_out_of_script():
     assert "</script>" not in seo._ld({"x": "</script><b>"})[:-9]
 

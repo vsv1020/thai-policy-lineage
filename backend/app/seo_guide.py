@@ -200,6 +200,7 @@ def render(stats: dict) -> str:
 
 LOCAL_PATH = "p/guide/boi-local-content.html"
 LOCAL_UID = "TH-BOI-20250722-137196"
+LOCAL_HEADING = "泰国 BOI 电子产业税务优惠与供应链在地化条件"
 LOCAL_EDIT = "2026-12-19"
 GAZETTE_EDIT = "2026-12-19"
 
@@ -209,7 +210,7 @@ def local_content(doc: dict, clarification: dict | None = None) -> str:
     from .seo import SITE_NAME, _base, _crumbs_ld, _foot, _head, _lang, _og_image, e, slug
 
     url = f"{_base()}/{LOCAL_PATH}"
-    heading = "泰国 BOI 电子产业税务优惠与供应链在地化条件"
+    heading = LOCAL_HEADING
     desc = ("泰国 BOI 第 6/2568 号公告要求智能电子产品项目使用的泰国国内零部件价值至少占原材料总值的 40%。"
             "对照电器、电动车的门槛，核对 MiT 认证、申请期限和企业所得税减免条件。")
     author = {"@type": "Organization", "@id": f"{settings.site_url}/#org",
