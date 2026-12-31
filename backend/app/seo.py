@@ -505,18 +505,34 @@ def _lede(v: dict, gazetted: bool = True, issuer: bool = True, site: str = "") -
     return f"{what}{eff}。当前状态:{_status(v)}。"
 
 
+def guide_links(uid: str, collections: list[tuple[str, str]], faq: bool, local: bool) -> list[tuple[str, str]]:
+    """落地页「相关指南」的链接 [(相对 p/ 的地址, 文字)]。
+    问答引用的公告直达它回答的那一问;其余 BOI 专题成员链到问答总页;在地化指南解读的公告链到该指南。"""
+    out: list[tuple[str, str]] = []
+    if faq:
+        path = boi_faq.PATH.removeprefix("p/")
+        out = [(f"{path}#{q.anchor}", q.question) for q in boi_faq.QUESTIONS if q.uid == uid]
+        if not out and any(h == "t/boi.html" for h, _ in collections):
+            out = [(path, boi_faq.HEADING)]
+    if local and uid == seo_guide.LOCAL_UID:
+        out.append((seo_guide.LOCAL_PATH.removeprefix("p/"), seo_guide.LOCAL_HEADING))
+    return out
+
+
 def render_page(s: Session, doc: Document, today, titles: dict[str, str],
                 dom: tuple[str, str] = ("", ""), related: list[tuple[str, str, str]] = (),
                 series: list[tuple[str, str, str]] = (),
                 collections: list[tuple[str, str]] = (), dup_title: bool = False,
-                view: dict | None = None, issuer: tuple[str, str, str] | None = None, site: str = "") -> str:
+                view: dict | None = None, issuer: tuple[str, str, str] | None = None, site: str = "",
+                guides: list[tuple[str, str]] = ()) -> str:
     """dom = (领域 id, 领域中文名);related = 同领域相邻政策 [(uid, 日期, 标题)],做站内链接;
     series = 同一标题先后刊登的其他文件 [(uid, 日期, 标题)],按日期排列;
     collections = 收录本条的汇总页 [(相对 p/ 的地址, 名称)],专题页与影响对象页靠它拿到内链;
     dup_title = 还有别的条目与本条中文标题完全相同,<title> 要带上日期区分;
     view = 已算好的 A.document_view(简繁两遍渲染共用一份,省一半查询);
     issuer = (机关一栏的标签, 发文机关, 相关机关),即 document_view 里的 org_label / org_issuer / org_related;
-    site = source_site 的结果;不传就现算。"""
+    site = source_site 的结果;不传就现算;
+    guides = 解读本条的指南页 [(相对 p/ 的地址, 名称)],见 guide_links。"""
     v = view or A.document_view(s, doc, today)
     d = v["dates"]
     # 有公报卷期才说「刊登公报」;部门官网来源的条目,日期是官网发布日
@@ -545,6 +561,7 @@ def render_page(s: Session, doc: Document, today, titles: dict[str, str],
     near = "".join(f'<li><a href="{e(slug(u))}.html">{e(t)}</a> <span class="lib-date">{e(dt)}</span></li>'
                    for u, dt, t in related)
     colls = " · ".join(f'<a href="{e(h)}">{e(n)}</a>' for h, n in collections)
+    guide = " · ".join(f'<a href="{e(h)}">{e(n)}</a>' for h, n in guides)
     same = "".join(f'<li><a href="{e(slug(u))}.html">{e(t)}</a> <span class="lib-date">{e(dt)}</span></li>'
                    for u, dt, t in series)
     # 能生成落地页的都已有官方原文(入库规则保证),这里只负责列出原文与公报卷期
@@ -637,7 +654,7 @@ def render_page(s: Session, doc: Document, today, titles: dict[str, str],
     <h2 style="font-size:15px">要点速览</h2><dl class="facts">{facts_html}</dl>
     {f'<h2 style="font-size:15px">生命周期</h2><div class="timeline">{tl}</div>' if tl else ''}
     {f'<h2 style="font-size:15px">关联文件</h2><ul>{rels}</ul>' if rels else ''}
-    {f'<p class="in-colls"><b>收录于汇总页</b> {colls}</p>' if colls else ''}
+    {f'<p class="in-colls"><b>收录于汇总页</b> {colls}</p>' if colls else ''}{f'<p class="in-colls"><b>相关指南</b> {guide}</p>' if guide else ''}
   </div>
   <div class="origin">{origin}<br>字段可信度:日期 {e(CONF_ZH.get(v['confidence']['dates'], ''))}
     · 文号 {e(CONF_ZH.get(v['confidence']['doc_no'], ''))}</div>
@@ -1745,7 +1762,8 @@ def _build(s: Session, overview: dict | None = None) -> dict[str, int]:
             out[f"p/{slug(doc.uid)}.html"] = render_page(
                 s, doc, today, titles, dom, related, in_series.get(doc.uid, []),
                 member_of.get(doc.uid, []), dup_title=doc.title_zh in dup_titles, view=views[doc.uid],
-                issuer=issuers[doc.uid], site=sites[doc.uid])
+                issuer=issuers[doc.uid], site=sites[doc.uid],
+                guides=guide_links(doc.uid, member_of.get(doc.uid, []), bool(faq), bool(guide_doc)))
         for i, zh, _ in topics:
             out[f"p/topic/{i}.html"] = render_topic(i, zh, domains[i].en or "",
                                                     [x for x in ents if x["domain_id"] == i],

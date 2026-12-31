@@ -12,7 +12,7 @@
 | `p/week/<年-W周>.html` 周汇总 | 一周内刊登或发布的条目,逐条带摘要与原文链接。少于 3 条的周只是落地页的重复:`noindex, follow`,不进 sitemap |
 | `p/404.html` | `/p/` 下不存在的地址显示它(状态码仍是 404);其他页面类地址的 404 也用这一页,接口与资源文件的 404 仍是 JSON |
 | `assets/og.png` 分享图 | 微信、LINE、Telegram、Facebook、X 分享链接时显示的预览图(1200×630),全站页面的 `og:image` 都指向它(繁体页用 `assets/og-hant.png`);源文件 `tools/og.html` |
-| `p/t/<专题>.html`、`p/who/<对象>.html` 汇总页 | 配置专题(`config/topics.json`)与影响对象的汇编:最新 20 条带摘要、要点与原文链接,更早的按年份列标题(不超过 25 条的页整页带摘要);配置 `reading` 的专题用实际问题与答案开头，示例须属于该专题、具备正文要点及泰文来源;`CollectionPage` + `BreadcrumbList`。每个成员落地页的「收录于汇总页」一行链回它们,汇总页因此不只靠首页和目录两处入口 |
+| `p/t/<专题>.html`、`p/who/<对象>.html` 汇总页 | 配置专题(`config/topics.json`)与影响对象的汇编:最新 20 条带摘要、要点与原文链接,更早的按年份列标题(不超过 25 条的页整页带摘要);配置 `reading` 的专题用实际问题与答案开头，示例须属于该专题、具备正文要点及泰文来源;`CollectionPage` + `BreadcrumbList`。每个成员落地页的「收录于汇总页」一行链回它们,汇总页因此不只靠首页和目录两处入口。BOI 公告页另有「相关指南」一行(`guide_links`):投资问答引用的公告直达对应那一问,其他 BOI 专题成员链到问答总页,在地化公告链到在地化指南 |
 | `p/index.html` | 全部政策目录,按领域分组;H1 与 `<title>` 同名(「泰国政策中文目录」),描述开头写条数与最新一条的日期 |
 | `robots.txt` | 放行所有搜索引擎,并逐个点名放行 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等 AI 爬虫;屏蔽 `/api/`、`/admin` |
 | `sitemap.xml` | 仅列允许收录的页面，`lastmod` 取文件或正文实质修订日期 |
