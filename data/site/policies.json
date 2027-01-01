@@ -1,7 +1,7 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2026-12-31T13:52:20+07:00",
+ "updated_at": "2027-01-01T14:16:53+07:00",
  "stats": {
   "total": 2755,
   "research": 0,
@@ -89,8 +89,8 @@
   {
    "domain": "tax",
    "label": "税务",
-   "score": 0.52,
-   "n": 33,
+   "score": 0.47,
+   "n": 30,
    "direction": "loose"
   },
   {
@@ -110,8 +110,8 @@
   {
    "domain": "digital",
    "label": "数字与数据",
-   "score": 0.05,
-   "n": 16,
+   "score": -0.02,
+   "n": 15,
    "direction": "neutral"
   },
   {
@@ -10115,9 +10115,9 @@
    "doc_no_label": "文号",
    "legal_form": "公告 · ประกาศ 层级",
    "stability": 2,
-   "effective_label": "生效 2027-01-01",
+   "effective_label": "已生效",
    "status": "soon",
-   "status_label": "01-01 起施行",
+   "status_label": "官网已发布",
    "source_url": "https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dg472A.pdf",
    "verified": false,
    "detail_ready": false,
@@ -10177,9 +10177,9 @@
    "doc_no_label": "文号",
    "legal_form": "公告 · ประกาศ 层级",
    "stability": 2,
-   "effective_label": "生效 2027-01-01",
+   "effective_label": "已生效",
    "status": "soon",
-   "status_label": "01-01 起施行",
+   "status_label": "官网已发布",
    "source_url": "https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dg473A.pdf",
    "verified": false,
    "detail_ready": false,
