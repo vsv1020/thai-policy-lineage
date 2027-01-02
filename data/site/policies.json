@@ -1,7 +1,7 @@
 {
  "_generated": "由 backend/app/export.py 从数据库导出,请勿手改;改 data/policies/*.jsonl → python3 -m app.ingest → python3 -m app.export",
  "schema_version": 4,
- "updated_at": "2027-01-01T14:16:53+07:00",
+ "updated_at": "2027-01-02T13:47:45+07:00",
  "stats": {
   "total": 2755,
   "research": 0,
@@ -136,20 +136,7 @@
    "direction": "loose"
   }
  ],
- "calendar": [
-  {
-   "date": "2027-01-01",
-   "text": "税务厅厅长关于所得税的公告（第473号）：规定依据政党法向政党捐款的 · 生效",
-   "uid": "TH-RD-20261105-DG473A",
-   "kind": "document"
-  },
-  {
-   "date": "2027-01-01",
-   "text": "税务厅厅长关于所得税的公告（第472号）：规定向政党捐款或为支持政党 · 生效",
-   "uid": "TH-RD-20261105-DG472A",
-   "kind": "document"
-  }
- ],
+ "calendar": [],
  "policies": [
   {
    "uid": "TH-CABX-20261229-2570-2ADC033C",
